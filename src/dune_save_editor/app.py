@@ -19,11 +19,6 @@ from dune_save_editor.stats import (
     SPECIALIZATION_TRACKS,
     faction_minimum_reputation,
 )
-from dune_save_editor.unlockables import (
-    categorize_catalog_items,
-    load_unlockable_catalog,
-    unlockable_catalog_template_map,
-)
 from dune_save_editor.update_check import RELEASES_PAGE_URL, ReleaseInfo, check_for_update
 
 DARK_COLORS = {
@@ -171,10 +166,7 @@ class SaveEditorApp:
         self.inventories: list[Inventory] = []
         self.inventory_choices: dict[str, Inventory] = {}
         self.inventory_rows: dict[str, InventoryItem] = {}
-        self.unlockables = load_unlockable_catalog()
-        self.unlockable_by_key = {unlockable.key: unlockable for unlockable in self.unlockables}
-        self.unlockables_by_template = unlockable_catalog_template_map(self.unlockables)
-        self.catalog = categorize_catalog_items(load_catalog(), self.unlockables)
+        self.catalog = load_catalog()
         self.catalog_by_id = {item.template_id.casefold(): item for item in self.catalog}
         self.catalog_choices = tuple(
             CatalogChoice(item, quality_level)
@@ -1533,13 +1525,6 @@ class SaveEditorApp:
             messagebox.showinfo("Select an item", "Select an item from the catalog first.")
             return
         item = choice.item
-        if item.template_id.casefold() in self.unlockables_by_template:
-            messagebox.showinfo(
-                "Not an inventory item",
-                "This reward is granted by the player's account and cannot be added to an "
-                "inventory.",
-            )
-            return
         grade = choice.quality_level
         try:
             quantity = int(self.quantity.get())

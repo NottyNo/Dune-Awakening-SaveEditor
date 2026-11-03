@@ -12,6 +12,10 @@ prebuilt Windows executable is included yet.
 
 Python 3.11 or newer with Tk support is required.
 
+On Windows, double-click `Start Dune Save Editor.bat`. It starts the editor if Python 3.11+
+is installed; otherwise it first installs Python 3.12 for the current user (using `winget`,
+or the installer from python.org if `winget` is missing) and then starts the editor.
+
 ```
 python run_editor.py
 ```
@@ -62,16 +66,11 @@ Windows icon at `src/dune_save_editor/assets/app_icon.ico` for future executable
 
 The Quests tab bundles 1,798 localized journey nodes from 77 FModel JourneyCards. Search
 or filter by quest type and completion state, inspect the exact XP, item, specialization,
-and unlock-tag rewards defined by the game, then finish a selected quest/objective node.
+and tag rewards defined by the game, then finish a selected quest/objective node.
 The editor marks only that node complete and reveals its immediate successors whose
 prerequisite links were found in the assets. Reward definitions are shown for transparency,
 but the game remains responsible for delivery; the editor does not insert duplicate reward
 items directly.
-
-Account rewards (DLC, pre-order, and event cosmetics and building sets) are grouped under
-the `Unlockables` catalog category and cannot be added as inventory items. They cannot be
-granted through `game.db`: the installed game replaces its learned-building and new-piece
-tables with the server-provided account list on every start.
 
 Global harvesting, XP, and other single-player multipliers are not edited yet. They
 were not found as global settings in the inspected `game.db`; similarly named fields
@@ -124,7 +123,6 @@ For contributors or maintainers who have a new FModel export, rebuild the catalo
 
 ```
 python tools/build_item_catalog.py "C:\path\to\DuneSandbox\Content\Dune\Systems\Items"
-python tools/build_unlockable_catalog.py "C:\path\to\DuneSandbox\Content\Dune\Systems\Monetization\Data"
 ```
 
 The generator merges base item definitions, specialized item-table rows, explicit

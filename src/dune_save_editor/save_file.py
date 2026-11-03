@@ -558,45 +558,6 @@ class DuneSave:
         present = {str(row[1]) for row in self._db.execute(f'PRAGMA table_info("{table}")')}
         return columns <= present
 
-    @staticmethod
-    def _building_reward_cache_storage(storage: str) -> tuple[str, str] | None:
-        storage_columns = {
-            "learned_building_set": (
-                "building_progression_learned_building_sets",
-                "learned_building_set",
-            ),
-            "new_buildable_piece": (
-                "building_progression_new_buildable_pieces",
-                "new_buildable_piece",
-            ),
-        }
-        return storage_columns.get(storage)
-
-    def building_reward_cache_available(self, storage: str) -> bool:
-        cache = self._building_reward_cache_storage(storage)
-        if cache is None:
-            return False
-        table, target_column = cache
-        return self._table_has_columns(table, {"character_id", target_column})
-
-    def cached_building_reward_targets(self, player_row_id: int) -> set[tuple[str, str]]:
-        """Return account-synchronized building targets cached for this character."""
-
-        cached: set[tuple[str, str]] = set()
-        for storage in ("learned_building_set", "new_buildable_piece"):
-            cache = self._building_reward_cache_storage(storage)
-            if cache is None:
-                continue
-            table, target_column = cache
-            if not self._table_has_columns(table, {"character_id", target_column}):
-                continue
-            rows = self._db.execute(
-                f'SELECT "{target_column}" FROM "{table}" WHERE character_id = ?',
-                (player_row_id,),
-            ).fetchall()
-            cached.update((storage, str(row[0])) for row in rows)
-        return cached
-
     def journey_states(self, player_row_id: int) -> dict[str, JourneyState]:
         required = {
             "character_id",

@@ -72,14 +72,6 @@ def make_save(path):
             fail_condition_state BLOB,
             PRIMARY KEY (character_id, story_node_id)
         ) STRICT;
-        CREATE TABLE building_progression_learned_building_sets (
-            character_id INTEGER NOT NULL, learned_building_set TEXT NOT NULL,
-            PRIMARY KEY (character_id, learned_building_set)
-        ) STRICT;
-        CREATE TABLE building_progression_new_buildable_pieces (
-            character_id INTEGER NOT NULL, new_buildable_piece TEXT NOT NULL,
-            PRIMARY KEY (character_id, new_buildable_piece)
-        ) STRICT;
         INSERT INTO player_state VALUES (1, 'Test Character', 10, 11, 1);
         INSERT INTO factions VALUES (1, 'Atreides'), (2, 'Harkonnen'), (3, 'None'),
             (4, 'Smuggler');
@@ -93,10 +85,6 @@ def make_save(path):
             (id, actor_id, inventory_type, max_item_count, max_item_volume)
             VALUES (21, 30, 0, 2, 500.0), (22, 31, 0, 10, 500.0);
         INSERT INTO items_id_sequencer VALUES (1000);
-        INSERT INTO building_progression_learned_building_sets VALUES
-            (1, 'MTX_Existing_Patent');
-        INSERT INTO building_progression_new_buildable_pieces VALUES
-            (1, 'MTX_Existing_Placeable');
         INSERT INTO items (
             id, inventory_id, stack_size, position_index, template_id, stats, quality_level
         ) VALUES (900, 20, 2, 0, 'ExistingItem',
@@ -274,22 +262,6 @@ def test_complete_journey_nodes_and_reveal_follow_up(tmp_path):
     reopened = DuneSave.open(output)
     assert reopened.journey_states(1)["DA_MQ_Test.First"].completed
     reopened.close()
-
-
-def test_read_server_synchronized_building_reward_cache(tmp_path):
-    source = tmp_path / "game.db"
-    make_save(source)
-    save = DuneSave.open(source)
-
-    assert save.building_reward_cache_available("learned_building_set")
-    assert save.building_reward_cache_available("new_buildable_piece")
-    assert not save.building_reward_cache_available("customization")
-    assert save.cached_building_reward_targets(1) == {
-        ("learned_building_set", "MTX_Existing_Patent"),
-        ("new_buildable_piece", "MTX_Existing_Placeable"),
-    }
-    assert not save.dirty
-    save.close()
 
 
 def test_complete_journey_node_is_idempotent(tmp_path):

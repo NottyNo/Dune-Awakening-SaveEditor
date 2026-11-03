@@ -284,7 +284,7 @@ def quest_catalog_from_fmodel(
                     )
                 )
             unlock_rewards = tuple(
-                [f"Unlock tag: {tag}" for tag in props.get("m_TagsToAdd", []) if tag]
+                [f"Tag: {tag}" for tag in props.get("m_TagsToAdd", []) if tag]
                 + (
                     [f"Lore: {props['m_LoreToUnlock'].get('Name')}"]
                     if isinstance(props.get("m_LoreToUnlock"), dict)
