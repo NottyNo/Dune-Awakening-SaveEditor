@@ -6,7 +6,7 @@ A Python GUI for inspecting and editing a Dune: Awakening PC solo save. It
 understands the game's eight-byte wrapper, decompresses the zlib payload in memory,
 validates the SQLite database, and writes it back.
 
-**Release status:** Alpha 2 (`1.0.0a2`). Save-format support is experimental, and no
+**Release status:** Alpha 3 (`1.0.0a3`). Save-format support is experimental, and no
 prebuilt Windows executable is included yet.
 ## Run
 
