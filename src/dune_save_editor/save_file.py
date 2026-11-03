@@ -15,7 +15,12 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from dune_save_editor.stats import CHARACTER_STATS, SPECIALIZATION_TRACKS
+from dune_save_editor.stats import (
+    CHARACTER_STATS,
+    SPECIALIZATION_TRACKS,
+    faction_level_for_reputation,
+    faction_reputation_maxima,
+)
 
 SQLITE_HEADER = b"SQLite format 3\x00"
 WRAPPER_TAG = 1
@@ -41,6 +46,10 @@ class InventoryError(SaveError):
 
 class StatError(SaveError):
     """A character-stat edit is unavailable or invalid."""
+
+
+class JourneyError(SaveError):
+    """A quest/journey edit is unavailable or invalid."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,6 +109,18 @@ class FactionReputation:
     faction_id: int
     name: str
     reputation_amount: int
+    level: int
+    max_level: int
+    max_reputation: int
+
+
+@dataclass(frozen=True, slots=True)
+class JourneyState:
+    node_id: str
+    completed: bool
+    revealed: bool
+    reward_blocked: bool
+    has_pending_reward: bool
 
 
 def unpack_save(packed: bytes) -> tuple[int, bytes]:
@@ -297,7 +318,8 @@ class DuneSave:
         self.dirty = True
 
     def specializations(self, player_row_id: int) -> list[Specialization]:
-        pawn_id = self._player_actor_ids(player_row_id)["pawn"]
+        actor_ids = self._player_actor_ids(player_row_id)
+        controller_id = actor_ids["controller"]
         rows = {
             int(row[0]): (int(row[1]), float(row[2]))
             for row in self._db.execute(
@@ -305,9 +327,23 @@ class DuneSave:
                 SELECT track_type, xp_amount, level
                 FROM specialization_tracks WHERE player_id = ?
                 """,
-                (pawn_id,),
+                (controller_id,),
             )
         }
+        # Alpha 2 briefly wrote these rows to the pawn. Use them only when the
+        # authoritative controller row is absent so Apply can migrate the value safely.
+        legacy_rows = {
+            int(row[0]): (int(row[1]), float(row[2]))
+            for row in self._db.execute(
+                """
+                SELECT track_type, xp_amount, level
+                FROM specialization_tracks WHERE player_id = ?
+                """,
+                (actor_ids["pawn"],),
+            )
+        }
+        for track_type, values in legacy_rows.items():
+            rows.setdefault(track_type, values)
         return [
             Specialization(track_type, name, *rows.get(track_type, (0, 0.0)))
             for track_type, name in SPECIALIZATION_TRACKS
@@ -319,7 +355,7 @@ class DuneSave:
         valid_tracks = {track_type for track_type, _name in SPECIALIZATION_TRACKS}
         if not updates.keys() <= valid_tracks:
             raise StatError("Unknown specialization track")
-        pawn_id = self._player_actor_ids(player_row_id)["pawn"]
+        controller_id = self._player_actor_ids(player_row_id)["controller"]
         values: list[tuple[int, int, int, float]] = []
         for track_type, (xp_amount, level) in updates.items():
             if isinstance(xp_amount, bool) or isinstance(level, bool):
@@ -328,9 +364,9 @@ class DuneSave:
                 raise StatError("Specialization XP must be whole and level must be finite")
             if xp_amount < 0 or xp_amount > 2_147_483_647:
                 raise StatError("Specialization XP must be between 0 and 2,147,483,647")
-            if level < 0 or level > 1_000:
-                raise StatError("Specialization level must be between 0 and 1,000")
-            values.append((pawn_id, track_type, int(xp_amount), float(level)))
+            if level < 0 or level > 100:
+                raise StatError("Specialization level must be between 0 and 100")
+            values.append((controller_id, track_type, int(xp_amount), float(level)))
         with self._db:
             self._db.executemany(
                 """
@@ -345,48 +381,145 @@ class DuneSave:
         self.dirty = True
 
     def faction_reputations(self, player_row_id: int) -> list[FactionReputation]:
-        pawn_id = self._player_actor_ids(player_row_id)["pawn"]
-        rows = self._db.execute(
-            """
-            SELECT f.id, f.name, coalesce(r.reputation_amount, 0)
-            FROM factions AS f
-            LEFT JOIN player_faction_reputation AS r
-              ON r.faction_id = f.id AND r.actor_id = ?
-            WHERE lower(f.name) <> 'none'
-            ORDER BY f.id
-            """,
-            (pawn_id,),
-        ).fetchall()
-        return [FactionReputation(int(row[0]), str(row[1]), int(row[2])) for row in rows]
+        controller_id = self._player_actor_ids(player_row_id)["controller"]
+        table_amounts = {
+            int(row[0]): int(row[1])
+            for row in self._db.execute(
+                """
+                SELECT faction_id, reputation_amount
+                FROM player_faction_reputation WHERE actor_id = ?
+                """,
+                (controller_id,),
+            )
+        }
+        component_amounts = self._faction_component_amounts(controller_id)
+        factions: list[FactionReputation] = []
+        for row in self._db.execute(
+            "SELECT id, name FROM factions WHERE lower(name) <> 'none' ORDER BY id"
+        ):
+            faction_id, name = int(row[0]), str(row[1])
+            maxima = faction_reputation_maxima(name)
+            amount = table_amounts.get(faction_id, component_amounts.get(name.casefold(), 0))
+            factions.append(
+                FactionReputation(
+                    faction_id,
+                    name,
+                    amount,
+                    faction_level_for_reputation(name, amount),
+                    len(maxima) - 1,
+                    maxima[-1],
+                )
+            )
+        return factions
+
+    def _faction_component_amounts(self, controller_id: int) -> dict[str, int]:
+        properties = self._actor_documents(controller_id)["properties"]
+        component = properties.get("FactionPlayerComponent", {})
+        entries = component.get("m_FactionDataArray", []) if isinstance(component, dict) else []
+        amounts: dict[str, int] = {}
+        if not isinstance(entries, list):
+            return amounts
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            faction = entry.get("Faction", {})
+            name = faction.get("Name") if isinstance(faction, dict) else None
+            amount = entry.get("ReputationAmount")
+            if isinstance(name, str) and isinstance(amount, int) and not isinstance(amount, bool):
+                amounts[name.casefold()] = amount
+        return amounts
 
     def update_faction_reputations(self, player_row_id: int, updates: dict[int, int]) -> None:
-        pawn_id = self._player_actor_ids(player_row_id)["pawn"]
-        known_ids = {
-            int(row[0])
-            for row in self._db.execute("SELECT id FROM factions WHERE lower(name) <> 'none'")
+        controller_id = self._player_actor_ids(player_row_id)["controller"]
+        known_factions = {
+            int(row[0]): str(row[1])
+            for row in self._db.execute("SELECT id, name FROM factions WHERE lower(name) <> 'none'")
         }
-        if not updates.keys() <= known_ids:
+        if not updates.keys() <= known_factions.keys():
             raise StatError("Unknown faction")
+        existing_table = {
+            int(row[0]): int(row[1])
+            for row in self._db.execute(
+                """
+                SELECT faction_id, reputation_amount
+                FROM player_faction_reputation WHERE actor_id = ?
+                """,
+                (controller_id,),
+            )
+        }
+        documents = self._actor_documents(controller_id)
+        properties = documents["properties"]
+        component = properties.get("FactionPlayerComponent")
+        if component is not None and not isinstance(component, dict):
+            raise StatError("FactionPlayerComponent has an unsupported structure")
+        raw_entries = component.get("m_FactionDataArray") if component is not None else None
+        if raw_entries is not None and not isinstance(raw_entries, list):
+            raise StatError("FactionPlayerComponent faction data has an unsupported structure")
+        entries = raw_entries if raw_entries is not None else []
+        entries_by_name: dict[str, dict[str, Any]] = {}
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            faction = entry.get("Faction", {})
+            name = faction.get("Name") if isinstance(faction, dict) else None
+            if isinstance(name, str):
+                entries_by_name[name.casefold()] = entry
+
         values: list[tuple[int, int, int]] = []
+        properties_changed = False
         for faction_id, amount in updates.items():
+            name = known_factions[faction_id]
+            maximum = faction_reputation_maxima(name)[-1]
             if (
                 isinstance(amount, bool)
                 or int(amount) != amount
                 or amount < -2_147_483_648
-                or amount > 2_147_483_647
+                or amount > maximum
             ):
-                raise StatError("Faction reputation is outside the supported integer range")
-            values.append((pawn_id, faction_id, int(amount)))
+                raise StatError(
+                    f"{name} reputation must be a whole number no greater than {maximum:,}"
+                )
+            key = name.casefold()
+            entry = entries_by_name.get(key)
+            component_amount = entry.get("ReputationAmount") if entry is not None else None
+            if existing_table.get(faction_id) is None and component_amount is None and amount == 0:
+                continue
+            values.append((controller_id, faction_id, int(amount)))
+            if entry is None:
+                if component is None:
+                    component = {"m_FactionDataArray": entries}
+                    properties["FactionPlayerComponent"] = component
+                elif raw_entries is None:
+                    component["m_FactionDataArray"] = entries
+                    raw_entries = entries
+                entry = {
+                    "Faction": {"Name": name},
+                    "ReputationAmount": int(amount),
+                    "timestamp": time.time(),
+                }
+                entries.append(entry)
+                entries_by_name[key] = entry
+                properties_changed = True
+            elif component_amount != amount:
+                entry["ReputationAmount"] = int(amount)
+                entry["timestamp"] = time.time()
+                properties_changed = True
         with self._db:
-            self._db.executemany(
-                """
-                INSERT INTO player_faction_reputation (actor_id, faction_id, reputation_amount)
-                VALUES (?, ?, ?)
-                ON CONFLICT(actor_id, faction_id) DO UPDATE SET
-                    reputation_amount = excluded.reputation_amount
-                """,
-                values,
-            )
+            if values:
+                self._db.executemany(
+                    """
+                    INSERT INTO player_faction_reputation (actor_id, faction_id, reputation_amount)
+                    VALUES (?, ?, ?)
+                    ON CONFLICT(actor_id, faction_id) DO UPDATE SET
+                        reputation_amount = excluded.reputation_amount
+                    """,
+                    values,
+                )
+            if properties_changed:
+                self._db.execute(
+                    "UPDATE actors SET properties = jsonb(?) WHERE id = ?",
+                    (json.dumps(properties, separators=(",", ":")), controller_id),
+                )
         self.dirty = True
 
     def carried_inventories(self, player_row_id: int) -> list[Inventory]:
@@ -424,6 +557,155 @@ class DuneSave:
             return False
         present = {str(row[1]) for row in self._db.execute(f'PRAGMA table_info("{table}")')}
         return columns <= present
+
+    @staticmethod
+    def _building_reward_cache_storage(storage: str) -> tuple[str, str] | None:
+        storage_columns = {
+            "learned_building_set": (
+                "building_progression_learned_building_sets",
+                "learned_building_set",
+            ),
+            "new_buildable_piece": (
+                "building_progression_new_buildable_pieces",
+                "new_buildable_piece",
+            ),
+        }
+        return storage_columns.get(storage)
+
+    def building_reward_cache_available(self, storage: str) -> bool:
+        cache = self._building_reward_cache_storage(storage)
+        if cache is None:
+            return False
+        table, target_column = cache
+        return self._table_has_columns(table, {"character_id", target_column})
+
+    def cached_building_reward_targets(self, player_row_id: int) -> set[tuple[str, str]]:
+        """Return account-synchronized building targets cached for this character."""
+
+        cached: set[tuple[str, str]] = set()
+        for storage in ("learned_building_set", "new_buildable_piece"):
+            cache = self._building_reward_cache_storage(storage)
+            if cache is None:
+                continue
+            table, target_column = cache
+            if not self._table_has_columns(table, {"character_id", target_column}):
+                continue
+            rows = self._db.execute(
+                f'SELECT "{target_column}" FROM "{table}" WHERE character_id = ?',
+                (player_row_id,),
+            ).fetchall()
+            cached.update((storage, str(row[0])) for row in rows)
+        return cached
+
+    def journey_states(self, player_row_id: int) -> dict[str, JourneyState]:
+        required = {
+            "character_id",
+            "story_node_id",
+            "override_reward_block",
+            "complete_condition_state",
+            "reveal_condition_state",
+            "has_pending_reward",
+        }
+        if not self._table_has_columns("journey_story_node", required):
+            return {}
+        rows = self._db.execute(
+            """
+            SELECT story_node_id, override_reward_block,
+                   json(complete_condition_state), json(reveal_condition_state),
+                   has_pending_reward
+            FROM journey_story_node
+            WHERE character_id = ?
+            """,
+            (player_row_id,),
+        ).fetchall()
+
+        def is_true(value: Any) -> bool:
+            try:
+                return json.loads(value) is True
+            except (TypeError, json.JSONDecodeError):
+                return False
+
+        return {
+            str(row[0]): JourneyState(
+                node_id=str(row[0]),
+                completed=is_true(row[2]),
+                revealed=is_true(row[3]),
+                reward_blocked=bool(row[1]),
+                has_pending_reward=bool(row[4]),
+            )
+            for row in rows
+        }
+
+    def complete_journey_nodes(
+        self,
+        player_row_id: int,
+        node_ids: list[str] | tuple[str, ...],
+        reveal_ids: list[str] | tuple[str, ...] = (),
+        reset_group: int = 1,
+    ) -> tuple[int, int]:
+        """Complete journey nodes and reveal their verified successors in memory.
+
+        These statements mirror the game's SQLite completion/reveal helpers. They do not
+        fabricate item rewards; reward delivery remains owned by the game.
+        """
+
+        required = {
+            "character_id",
+            "story_node_id",
+            "override_reward_block",
+            "complete_condition_state",
+            "reveal_condition_state",
+            "has_pending_reward",
+            "metadata_state",
+            "reset_group",
+            "fail_condition_state",
+        }
+        if not self._table_has_columns("journey_story_node", required):
+            raise JourneyError("This save does not contain editable quest progress")
+        completed = tuple(dict.fromkeys(node_id for node_id in node_ids if node_id))
+        revealed = tuple(
+            dict.fromkeys(node_id for node_id in reveal_ids if node_id and node_id not in completed)
+        )
+        if not completed:
+            raise JourneyError("Select at least one quest node to complete")
+        if reset_group not in {1, 2}:
+            raise JourneyError("Unsupported quest reset group")
+        if any(not node_id.startswith("DA_") for node_id in (*completed, *revealed)):
+            raise JourneyError("Refusing an invalid quest node identifier")
+
+        complete_sql = """
+            INSERT INTO journey_story_node(
+                character_id, story_node_id, override_reward_block, has_pending_reward,
+                complete_condition_state, reveal_condition_state, fail_condition_state,
+                metadata_state, reset_group
+            ) VALUES (?, ?, 0, 0, jsonb('true'), jsonb('true'), jsonb('{}'), jsonb('{}'), ?)
+            ON CONFLICT(character_id, story_node_id) DO UPDATE SET
+                complete_condition_state = excluded.complete_condition_state,
+                reveal_condition_state = excluded.reveal_condition_state,
+                fail_condition_state = excluded.fail_condition_state,
+                metadata_state = excluded.metadata_state
+        """
+        reveal_sql = """
+            INSERT INTO journey_story_node(
+                character_id, story_node_id, override_reward_block, has_pending_reward,
+                complete_condition_state, reveal_condition_state, fail_condition_state,
+                metadata_state, reset_group
+            ) VALUES (?, ?, 0, 0, jsonb('{}'), jsonb('true'), jsonb('{}'), jsonb('{}'), ?)
+            ON CONFLICT(character_id, story_node_id) DO UPDATE SET
+                reveal_condition_state = excluded.reveal_condition_state,
+                metadata_state = excluded.metadata_state
+        """
+        with self._db:
+            self._db.executemany(
+                complete_sql,
+                ((player_row_id, node_id, reset_group) for node_id in completed),
+            )
+            self._db.executemany(
+                reveal_sql,
+                ((player_row_id, node_id, reset_group) for node_id in revealed),
+            )
+        self.dirty = True
+        return len(completed), len(revealed)
 
     @staticmethod
     def _vehicle_name(actor_class: str, actor_name: str) -> str:

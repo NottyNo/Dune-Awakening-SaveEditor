@@ -28,11 +28,14 @@ Close Dune: Awakening before opening or saving `game.db`. The navigation tabs pr
 - category filtering/sorting and separate Grade 1–5 choices for gradeable items;
 - character health, hydration, heat, spice, Eyes of Ibad, and intel-point values;
 - XP and levels for all five specialization tracks; and
-- Atreides, Harkonnen, and Smuggler reputation points.
+- faction level selectors and exact Atreides, Harkonnen, and Smuggler reputation points;
+- main, side, faction, DLC, and Landsraad quest progress with defined rewards and
+  verified follow-up objectives.
 
 The game derives overall player level from specialization progression and faction rank
 from reputation; those derived values are not independent fields in `game.db`. The
-editor works in memory until Save is pressed. Saving creates a timestamped backup
+current game assets define Levels 0–20 for Atreides and Harkonnen and Levels 0–5 for
+Smugglers. The editor works in memory until Save is pressed. Saving creates a timestamped backup
 inside a `Save Editor Backups` folder in the save directory and refuses to overwrite a
 file that changed after it was opened.
 
@@ -56,6 +59,19 @@ page; choosing No continues normally. Offline checks and GitHub errors are ignor
 
 The editor includes a matching toolbar logo, window/taskbar icon, and multi-resolution
 Windows icon at `src/dune_save_editor/assets/app_icon.ico` for future executable builds.
+
+The Quests tab bundles 1,798 localized journey nodes from 77 FModel JourneyCards. Search
+or filter by quest type and completion state, inspect the exact XP, item, specialization,
+and unlock-tag rewards defined by the game, then finish a selected quest/objective node.
+The editor marks only that node complete and reveals its immediate successors whose
+prerequisite links were found in the assets. Reward definitions are shown for transparency,
+but the game remains responsible for delivery; the editor does not insert duplicate reward
+items directly.
+
+Account rewards (DLC, pre-order, and event cosmetics and building sets) are grouped under
+the `Unlockables` catalog category and cannot be added as inventory items. They cannot be
+granted through `game.db`: the installed game replaces its learned-building and new-piece
+tables with the server-provided account list on every start.
 
 Global harvesting, XP, and other single-player multipliers are not edited yet. They
 were not found as global settings in the inspected `game.db`; similarly named fields
@@ -92,10 +108,12 @@ the list. Items covered by the game's quality rules appear as separate choices, 
 `Way of the Misr`, `Way of the Misr Grade 1`, through `Way of the Misr Grade 5`.
 Selecting one of those rows writes its grade to the save's `quality_level` field.
 
-Grade variants are generated only for the item tags listed by the game's
-`DA_StatChangesPerQuality` asset: ranged weapons, melee weapons, assault armor, heavy
-armor, scout armor, stillsuits, and utility clothing. Other templates are not assigned
-grades without source evidence.
+Grade variants are generated for the item tags listed by the game's
+`DA_StatChangesPerQuality` asset—ranged weapons, melee weapons, assault armor, heavy
+armor, scout armor, stillsuits, and utility clothing—and for augments linked to an
+`AugmentStatsPerQualityDataAsset`. Supported equipment also includes Holtzman shields
+and suspensor belts. Other templates are not assigned grades without evidence that the
+item family supports quality levels.
 
 When a game patch changes item IDs or item metadata, the bundled catalog must be refreshed
 before those changes can appear in the editor. The project maintainer will update and
@@ -106,6 +124,7 @@ For contributors or maintainers who have a new FModel export, rebuild the catalo
 
 ```
 python tools/build_item_catalog.py "C:\path\to\DuneSandbox\Content\Dune\Systems\Items"
+python tools/build_unlockable_catalog.py "C:\path\to\DuneSandbox\Content\Dune\Systems\Monetization\Data"
 ```
 
 The generator merges base item definitions, specialized item-table rows, explicit

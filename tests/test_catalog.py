@@ -216,6 +216,168 @@ def test_catalog_excludes_ability_and_gadget_definitions(tmp_path):
     )
 
 
+def test_catalog_adds_grades_to_augments_with_per_quality_data(tmp_path):
+    items_dir = tmp_path / "Items"
+    base_dir = items_dir / "BaseItems"
+    base_dir.mkdir(parents=True)
+    base_rows = {
+        "GradedAugment": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Graded Augment"},
+                "ItemTags": ["Items.Augment.Ranged"],
+            }
+        },
+        "DeprecatedAugment": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Deprecated Augment"},
+                "ItemTags": ["Items.Augment.Ranged"],
+            },
+            "bIsDeprecated": True,
+        },
+    }
+    base_table = {
+        "Properties": {"RowStruct": {"ObjectName": "Class'BaseItemTableRow'"}},
+        "Rows": base_rows,
+    }
+    (items_dir / "CDT_BaseItems.json").write_text(json.dumps(base_table), encoding="utf-8")
+    (base_dir / "DT_BaseItems_Augments.json").write_text(json.dumps(base_table), encoding="utf-8")
+    augment_data = {"ObjectName": "AugmentStatsPerQualityDataAsset'DA_TEST_GradedAugment'"}
+    (items_dir / "DT_ItemTable_Augments.json").write_text(
+        json.dumps(
+            {
+                "Properties": {"RowStruct": {"ObjectName": "Class'AugmentItemTableRow'"}},
+                "Rows": {
+                    "GradedAugment": {"AugmentStaticStats": {"AugmentData": augment_data}},
+                    "DeprecatedAugment": {"AugmentStaticStats": {"AugmentData": augment_data}},
+                    "ExportOnlyAugment": {"AugmentStaticStats": {"AugmentData": augment_data}},
+                    "---": {"AugmentStaticStats": {"AugmentData": None}},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    by_id = {item.template_id: item for item in catalog_from_fmodel(items_dir)}
+
+    assert by_id["GradedAugment"].quality_levels == (1, 2, 3, 4, 5)
+    assert by_id["ExportOnlyAugment"].quality_levels == (1, 2, 3, 4, 5)
+    assert by_id["DeprecatedAugment"].quality_levels == ()
+    assert by_id["---"].quality_levels == ()
+
+
+def test_catalog_adds_grades_only_to_supported_equipment_tags(tmp_path):
+    items_dir = tmp_path / "Items"
+    base_dir = items_dir / "BaseItems"
+    quality_dir = items_dir / "Quality"
+    base_dir.mkdir(parents=True)
+    quality_dir.mkdir()
+    base_rows = {
+        "ScoutArmor": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Scout Armor"},
+                "ItemTags": ["Items.Clothes.ScoutArmor.Head"],
+            }
+        },
+        "CosmeticJacket": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Cosmetic Jacket"},
+                "ItemTags": ["Items.Clothes.Social.Torso"],
+            }
+        },
+        "HoltzmanShield": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Holtzman Shield"},
+                "ItemTags": ["Items.Holsters.UtilityTools.Shield"],
+            }
+        },
+        "SuspensorBelt": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Suspensor Belt"},
+                "ItemTags": ["Items.Holsters.UtilityTools.Suspensor.Unique"],
+            }
+        },
+        "PowerPack": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Power Pack"},
+                "ItemTags": ["Items.Holsters.UtilityTools.Power"],
+            }
+        },
+        "QuestShield": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Quest Shield"},
+                "ItemTags": [
+                    "Items.Holsters.UtilityTools.Shield",
+                    "Items.ExcludeFromLootSystem",
+                ],
+            }
+        },
+        "UnlocalizedShield": {
+            "StaticData": {
+                "ItemTags": ["Items.Holsters.UtilityTools.Shield"],
+            }
+        },
+        "DeprecatedShield": {
+            "StaticData": {
+                "Name": {"LocalizedString": "Deprecated Shield"},
+                "ItemTags": ["Items.Holsters.UtilityTools.Shield"],
+            },
+            "bIsDeprecated": True,
+        },
+    }
+    base_table = {
+        "Properties": {"RowStruct": {"ObjectName": "Class'BaseItemTableRow'"}},
+        "Rows": base_rows,
+    }
+    (items_dir / "CDT_BaseItems.json").write_text(json.dumps(base_table), encoding="utf-8")
+    (base_dir / "DT_BaseItems_MiscEquipment.json").write_text(
+        json.dumps(base_table), encoding="utf-8"
+    )
+    (quality_dir / "DA_StatChangesPerQuality.json").write_text(
+        json.dumps(
+            {
+                "Properties": {
+                    "StatChangesPerItemTag": [
+                        {
+                            "Key": {"TagDictionary": [{"TagName": "Items.Clothes.ScoutArmor"}]},
+                            "Value": {
+                                "StatChangePercentagePerQuality": [
+                                    {
+                                        "StatChangePercentagesPerQualityCurve": {
+                                            "ObjectName": "CurveFloat'CF_ArmorQuality'"
+                                        }
+                                    }
+                                ]
+                            },
+                        }
+                    ]
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    (quality_dir / "CF_ArmorQuality.json").write_text(
+        json.dumps(
+            {
+                "Properties": {
+                    "FloatCurve": {"Keys": [{"Time": level, "Value": 1.0} for level in range(6)]}
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    by_id = {item.template_id: item for item in catalog_from_fmodel(items_dir)}
+
+    assert by_id["ScoutArmor"].quality_levels == (1, 2, 3, 4, 5)
+    assert by_id["CosmeticJacket"].quality_levels == ()
+    assert by_id["HoltzmanShield"].quality_levels == (1, 2, 3, 4, 5)
+    assert by_id["SuspensorBelt"].quality_levels == (1, 2, 3, 4, 5)
+    assert by_id["PowerPack"].quality_levels == ()
+    assert by_id["QuestShield"].quality_levels == ()
+    assert by_id["UnlocalizedShield"].quality_levels == ()
+    assert by_id["DeprecatedShield"].quality_levels == ()
+
+
 def test_catalog_cleans_placeholder_marker_but_keeps_source_name(tmp_path):
     source = tmp_path / "CDT_BaseItems.json"
     source.write_text(

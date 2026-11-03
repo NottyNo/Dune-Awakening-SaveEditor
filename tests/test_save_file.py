@@ -8,6 +8,7 @@ from dune_save_editor.save_file import (
     InventoryError,
     SaveChangedError,
     SaveFormatError,
+    StatError,
     pack_save,
     unpack_save,
 )
@@ -62,6 +63,23 @@ def make_save(path):
             reputation_amount INTEGER NOT NULL,
             PRIMARY KEY (actor_id, faction_id)
         ) STRICT;
+        CREATE TABLE journey_story_node (
+            character_id INTEGER NOT NULL, story_node_id TEXT NOT NULL,
+            override_reward_block INTEGER NOT NULL DEFAULT 0,
+            complete_condition_state BLOB, reveal_condition_state BLOB,
+            has_pending_reward INTEGER NOT NULL DEFAULT 0,
+            metadata_state BLOB, reset_group INTEGER NOT NULL DEFAULT 0,
+            fail_condition_state BLOB,
+            PRIMARY KEY (character_id, story_node_id)
+        ) STRICT;
+        CREATE TABLE building_progression_learned_building_sets (
+            character_id INTEGER NOT NULL, learned_building_set TEXT NOT NULL,
+            PRIMARY KEY (character_id, learned_building_set)
+        ) STRICT;
+        CREATE TABLE building_progression_new_buildable_pieces (
+            character_id INTEGER NOT NULL, new_buildable_piece TEXT NOT NULL,
+            PRIMARY KEY (character_id, new_buildable_piece)
+        ) STRICT;
         INSERT INTO player_state VALUES (1, 'Test Character', 10, 11, 1);
         INSERT INTO factions VALUES (1, 'Atreides'), (2, 'Harkonnen'), (3, 'None'),
             (4, 'Smuggler');
@@ -75,6 +93,10 @@ def make_save(path):
             (id, actor_id, inventory_type, max_item_count, max_item_volume)
             VALUES (21, 30, 0, 2, 500.0), (22, 31, 0, 10, 500.0);
         INSERT INTO items_id_sequencer VALUES (1000);
+        INSERT INTO building_progression_learned_building_sets VALUES
+            (1, 'MTX_Existing_Patent');
+        INSERT INTO building_progression_new_buildable_pieces VALUES
+            (1, 'MTX_Existing_Placeable');
         INSERT INTO items (
             id, inventory_id, stack_size, position_index, template_id, stats, quality_level
         ) VALUES (900, 20, 2, 0, 'ExistingItem',
@@ -108,7 +130,16 @@ def make_save(path):
             "SpiceTolerance": {"BaseValue": 5.0, "CurrentValue": 5.0}
         }
     }"""
-    controller_properties = '{"BP_JourneyComponent_C":{"CurrentSpiceExposureThresholdLevel":1}}'
+    controller_properties = """{
+        "BP_JourneyComponent_C": {"CurrentSpiceExposureThresholdLevel": 1},
+        "FactionPlayerComponent": {
+            "m_FactionDataArray": [{
+                "Faction": {"Name": "Atreides"},
+                "ReputationAmount": 101,
+                "timestamp": 1.0
+            }]
+        }
+    }"""
     db.execute(
         "INSERT INTO actors (id, class, properties, gas_attributes) "
         "VALUES (11, 'BP_DunePlayerCharacter_C', jsonb(?), jsonb(?))",
@@ -118,6 +149,14 @@ def make_save(path):
         "INSERT INTO actors (id, class, properties, gas_attributes) "
         "VALUES (10, 'BP_DunePlayerController_C', jsonb(?), jsonb('{}'))",
         (controller_properties,),
+    )
+    db.execute("INSERT INTO player_faction_reputation VALUES (10, 1, 101)")
+    db.executemany(
+        """
+        INSERT INTO journey_story_node VALUES
+        (?, ?, 0, jsonb('{}'), jsonb('true'), 0, jsonb('{}'), 1, jsonb('{}'))
+        """,
+        ((1, "DA_MQ_Test"), (1, "DA_MQ_Test.First")),
     )
     db.execute(
         "INSERT INTO actors (id, class, properties, gas_attributes) "
@@ -212,6 +251,61 @@ def test_edit_item_durability_and_round_trip(tmp_path):
     reopened.close()
 
 
+def test_complete_journey_nodes_and_reveal_follow_up(tmp_path):
+    source = tmp_path / "game.db"
+    output = tmp_path / "edited.db"
+    make_save(source)
+    save = DuneSave.open(source)
+
+    initial = save.journey_states(1)
+    assert initial["DA_MQ_Test.First"].revealed
+    assert not initial["DA_MQ_Test.First"].completed
+
+    assert save.complete_journey_nodes(1, ["DA_MQ_Test.First"], ["DA_MQ_Test.Second"]) == (1, 1)
+    edited = save.journey_states(1)
+    assert edited["DA_MQ_Test.First"].completed
+    assert edited["DA_MQ_Test.First"].revealed
+    assert edited["DA_MQ_Test.Second"].revealed
+    assert not edited["DA_MQ_Test.Second"].completed
+    assert not edited["DA_MQ_Test.First"].has_pending_reward
+
+    save.save(output)
+    save.close()
+    reopened = DuneSave.open(output)
+    assert reopened.journey_states(1)["DA_MQ_Test.First"].completed
+    reopened.close()
+
+
+def test_read_server_synchronized_building_reward_cache(tmp_path):
+    source = tmp_path / "game.db"
+    make_save(source)
+    save = DuneSave.open(source)
+
+    assert save.building_reward_cache_available("learned_building_set")
+    assert save.building_reward_cache_available("new_buildable_piece")
+    assert not save.building_reward_cache_available("customization")
+    assert save.cached_building_reward_targets(1) == {
+        ("learned_building_set", "MTX_Existing_Patent"),
+        ("new_buildable_piece", "MTX_Existing_Placeable"),
+    }
+    assert not save.dirty
+    save.close()
+
+
+def test_complete_journey_node_is_idempotent(tmp_path):
+    source = tmp_path / "game.db"
+    make_save(source)
+    save = DuneSave.open(source)
+
+    save.complete_journey_nodes(1, ["DA_MQ_Test.First"])
+    save.complete_journey_nodes(1, ["DA_MQ_Test.First"])
+
+    state = save.journey_states(1)["DA_MQ_Test.First"]
+    assert state.completed
+    assert not state.reward_blocked
+    save.close()
+
+
 def test_save_creates_backup_and_detects_external_change(tmp_path):
     source = tmp_path / "game.db"
     make_save(source)
@@ -278,13 +372,75 @@ def test_upsert_specializations_and_faction_reputation(tmp_path):
         ("Combat", 0.0),
         ("Sabotage", 0.0),
     ]
+    initial_factions = {row.name: row for row in save.faction_reputations(1)}
+    assert (
+        initial_factions["Atreides"].reputation_amount,
+        initial_factions["Atreides"].level,
+        initial_factions["Atreides"].max_level,
+    ) == (101, 1, 20)
+    assert initial_factions["Smuggler"].max_level == 5
     save.update_specializations(1, {1: (12_345, 12.0), 4: (54_321, 25.5)})
-    save.update_faction_reputations(1, {1: 5_000, 2: -25})
+    save.update_specializations(1, {2: (100_000, 100.0)})
+    with pytest.raises(StatError, match="between 0 and 100"):
+        save.update_specializations(1, {2: (100_001, 100.1)})
+    save.update_faction_reputations(1, {1: 5_000, 2: 12_475, 4: 2_000})
+    with pytest.raises(StatError, match="Atreides reputation must be a whole number"):
+        save.update_faction_reputations(1, {1: 12_476})
+    with pytest.raises(StatError, match="Smuggler reputation must be a whole number"):
+        save.update_faction_reputations(1, {4: 2_001})
 
     tracks = {row.track_type: row for row in save.specializations(1)}
     factions = {row.faction_id: row for row in save.faction_reputations(1)}
     assert (tracks[1].xp_amount, tracks[1].level) == (12_345, 12.0)
+    assert (tracks[2].xp_amount, tracks[2].level) == (100_000, 100.0)
     assert (tracks[4].xp_amount, tracks[4].level) == (54_321, 25.5)
-    assert factions[1].reputation_amount == 5_000
-    assert factions[2].reputation_amount == -25
+    assert save._db.execute("SELECT DISTINCT player_id FROM specialization_tracks").fetchall() == [
+        (10,)
+    ]
+    assert (
+        save._db.execute(
+            "SELECT count(*) FROM specialization_tracks WHERE player_id = 11"
+        ).fetchone()[0]
+        == 0
+    )
+    assert (factions[1].reputation_amount, factions[1].level) == (5_000, 11)
+    assert (factions[2].reputation_amount, factions[2].level) == (12_475, 20)
+    assert (factions[4].reputation_amount, factions[4].level) == (2_000, 5)
+    assert (
+        save._db.execute(
+            "SELECT count(*) FROM player_faction_reputation WHERE actor_id = 11"
+        ).fetchone()[0]
+        == 0
+    )
+    component_rows = save._db.execute(
+        """
+        SELECT json_extract(value, '$.Faction.Name'),
+               json_extract(value, '$.ReputationAmount')
+        FROM actors, json_each(json_extract(json(properties),
+             '$.FactionPlayerComponent.m_FactionDataArray'))
+        WHERE actors.id = 10
+        """
+    ).fetchall()
+    assert dict(component_rows) == {
+        "Atreides": 5_000,
+        "Harkonnen": 12_475,
+        "Smuggler": 2_000,
+    }
+    save.close()
+
+
+def test_legacy_pawn_specialization_is_read_then_migrated_to_controller(tmp_path):
+    source = tmp_path / "game.db"
+    make_save(source)
+    save = DuneSave.open(source)
+    save._db.execute("INSERT INTO specialization_tracks VALUES (?, ?, ?, ?)", (11, 3, 33_333, 33.0))
+
+    legacy = {row.track_type: row for row in save.specializations(1)}
+    assert (legacy[3].xp_amount, legacy[3].level) == (33_333, 33.0)
+
+    save.update_specializations(1, {3: (33_333, 33.0)})
+
+    assert save._db.execute(
+        "SELECT xp_amount, level FROM specialization_tracks WHERE player_id = 10 AND track_type = 3"
+    ).fetchone() == (33_333, 33.0)
     save.close()

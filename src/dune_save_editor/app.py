@@ -12,8 +12,18 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from dune_save_editor import __version__
 from dune_save_editor.catalog import CatalogItem, default_item_stats, load_catalog
+from dune_save_editor.quests import QuestNode, load_quest_catalog, quest_completion_plan
 from dune_save_editor.save_file import DuneSave, Inventory, InventoryItem, SaveError
-from dune_save_editor.stats import CHARACTER_STATS, SPECIALIZATION_TRACKS
+from dune_save_editor.stats import (
+    CHARACTER_STATS,
+    SPECIALIZATION_TRACKS,
+    faction_minimum_reputation,
+)
+from dune_save_editor.unlockables import (
+    categorize_catalog_items,
+    load_unlockable_catalog,
+    unlockable_catalog_template_map,
+)
 from dune_save_editor.update_check import RELEASES_PAGE_URL, ReleaseInfo, check_for_update
 
 DARK_COLORS = {
@@ -161,7 +171,10 @@ class SaveEditorApp:
         self.inventories: list[Inventory] = []
         self.inventory_choices: dict[str, Inventory] = {}
         self.inventory_rows: dict[str, InventoryItem] = {}
-        self.catalog = load_catalog()
+        self.unlockables = load_unlockable_catalog()
+        self.unlockable_by_key = {unlockable.key: unlockable for unlockable in self.unlockables}
+        self.unlockables_by_template = unlockable_catalog_template_map(self.unlockables)
+        self.catalog = categorize_catalog_items(load_catalog(), self.unlockables)
         self.catalog_by_id = {item.template_id.casefold(): item for item in self.catalog}
         self.catalog_choices = tuple(
             CatalogChoice(item, quality_level)
@@ -172,6 +185,16 @@ class SaveEditorApp:
         self.catalog_categories = (
             ALL_CATEGORIES,
             *sorted({item.category for item in self.catalog}, key=str.casefold),
+        )
+        self.quests = load_quest_catalog()
+        self.quest_by_id = {quest.node_id: quest for quest in self.quests}
+        self.quest_rows: dict[str, QuestNode] = {}
+        self.quest_search = tk.StringVar()
+        self.quest_category = tk.StringVar(value="All quest types")
+        self.quest_status = tk.StringVar(value="All states")
+        self.quest_categories = (
+            "All quest types",
+            *sorted({quest.category for quest in self.quests}, key=str.casefold),
         )
 
         self.status_text = tk.StringVar(
@@ -195,6 +218,7 @@ class SaveEditorApp:
             column: tk.BooleanVar(value=True)
             for column, _label, _width in CATALOG_COLUMN_DEFINITIONS
         }
+        self.tree_sorts: dict[ttk.Treeview, tuple[str, bool]] = {}
         self.catalog_sort_column = "category"
         self.catalog_sort_reverse = False
         self.quantity = tk.IntVar(value=1)
@@ -202,7 +226,7 @@ class SaveEditorApp:
         self.stat_widgets: dict[str, ttk.Widget] = {}
         self.available_stat_keys: set[str] = set()
         self.specialization_variables: dict[int, tuple[tk.StringVar, tk.StringVar]] = {}
-        self.faction_variables: dict[int, tk.StringVar] = {}
+        self.faction_variables: dict[int, tuple[tk.StringVar, tk.StringVar]] = {}
         self._update_results: queue.SimpleQueue[ReleaseInfo | None] = queue.SimpleQueue()
 
         self._build_ui()
@@ -464,15 +488,18 @@ class SaveEditorApp:
         stats_page = ttk.Frame(self.navigation, padding=12)
         specializations_page = ttk.Frame(self.navigation, padding=12)
         factions_page = ttk.Frame(self.navigation, padding=12)
+        quests_page = ttk.Frame(self.navigation, padding=8)
         self.navigation.add(inventory_page, text="Inventories")
         self.navigation.add(stats_page, text="Character Statistics")
         self.navigation.add(specializations_page, text="Specializations & Level")
         self.navigation.add(factions_page, text="Faction Reputation")
+        self.navigation.add(quests_page, text="Quests")
 
         self._build_inventory_page(inventory_page)
         self._build_stats_page(stats_page)
         self._build_specializations_page(specializations_page)
         self._build_factions_page(factions_page)
+        self._build_quests_page(quests_page)
 
         status = ttk.Label(
             self.root,
@@ -550,7 +577,9 @@ class SaveEditorApp:
         inventory_table.rowconfigure(0, weight=1)
         self.inventory_tree = ttk.Treeview(inventory_table, columns=inv_columns, show="headings")
         for column, label, width in INVENTORY_COLUMN_DEFINITIONS:
-            self.inventory_tree.heading(column, text=label)
+            self.inventory_tree.heading(
+                column, text=label, command=lambda c=column: self._sort_tree(self.inventory_tree, c)
+            )
             self.inventory_tree.column(column, width=width, minwidth=width, stretch=False)
         inv_vertical_scroll = ttk.Scrollbar(
             inventory_table, orient=tk.VERTICAL, command=self.inventory_tree.yview
@@ -754,8 +783,8 @@ class SaveEditorApp:
         ttk.Label(
             parent,
             text=(
-                "Edit persisted reputation points. Faction rank/level is calculated by the game "
-                "from these points and is not stored as a separate field."
+                "Faction level is derived from reputation points. Choose a level to set its "
+                "minimum required reputation, or enter an exact point total."
             ),
             wraplength=950,
         ).pack(anchor=tk.W, pady=(0, 14))
@@ -770,6 +799,351 @@ class SaveEditorApp:
             command=self.apply_factions,
             style="Accent.TButton",
         ).pack(anchor=tk.E, pady=(12, 0))
+
+    def _build_quests_page(self, parent: ttk.Frame) -> None:
+        ttk.Label(
+            parent,
+            text=(
+                "Quest names, rewards, and follow-up steps come from the bundled FModel "
+                "JourneyCards export. Completing a quest updates the same journey-node state "
+                "used by the game and reveals verified next steps."
+            ),
+            wraplength=1100,
+        ).pack(anchor=tk.W, pady=(0, 8))
+
+        filters = ttk.Frame(parent)
+        filters.pack(fill=tk.X, pady=(0, 8))
+        ttk.Label(filters, text="Search:").pack(side=tk.LEFT)
+        search = ttk.Entry(filters, textvariable=self.quest_search, width=36)
+        search.pack(side=tk.LEFT, padx=(6, 12))
+        search.bind("<KeyRelease>", lambda _event: self._populate_quests())
+        category = ttk.Combobox(
+            filters,
+            textvariable=self.quest_category,
+            values=self.quest_categories,
+            state="readonly",
+            width=18,
+        )
+        category.pack(side=tk.LEFT, padx=(0, 8))
+        category.bind("<<ComboboxSelected>>", lambda _event: self._populate_quests())
+        status = ttk.Combobox(
+            filters,
+            textvariable=self.quest_status,
+            values=("All states", "Available", "Completed", "Hidden"),
+            state="readonly",
+            width=14,
+        )
+        status.pack(side=tk.LEFT)
+        status.bind("<<ComboboxSelected>>", lambda _event: self._populate_quests())
+
+        panes = ttk.Panedwindow(parent, orient=tk.HORIZONTAL)
+        panes.pack(fill=tk.BOTH, expand=True)
+        list_frame = ttk.Labelframe(panes, text="Journey quests and objectives", padding=6)
+        detail_frame = ttk.Labelframe(panes, text="Selected quest", padding=10)
+        panes.add(list_frame, weight=3)
+        panes.add(detail_frame, weight=2)
+
+        tree_container = ttk.Frame(list_frame)
+        tree_container.pack(fill=tk.BOTH, expand=True)
+        self.quest_tree = ttk.Treeview(
+            tree_container,
+            columns=("type", "state", "reward"),
+            show="tree headings",
+            selectmode="browse",
+        )
+        self.quest_tree.heading(
+            "#0", text="Quest / objective", command=lambda: self._sort_tree(self.quest_tree, "#0")
+        )
+        self.quest_tree.column("#0", width=300, minwidth=120, stretch=True)
+        headings = {
+            "type": ("Type", 90),
+            "state": ("State", 78),
+            "reward": ("Direct rewards", 220),
+        }
+        for column, (label, width) in headings.items():
+            self.quest_tree.heading(
+                column, text=label, command=lambda c=column: self._sort_tree(self.quest_tree, c)
+            )
+            self.quest_tree.column(column, width=width, minwidth=60, stretch=True)
+        quest_y = ttk.Scrollbar(tree_container, orient=tk.VERTICAL, command=self.quest_tree.yview)
+        quest_x = ttk.Scrollbar(tree_container, orient=tk.HORIZONTAL, command=self.quest_tree.xview)
+        self.quest_tree.configure(yscrollcommand=quest_y.set, xscrollcommand=quest_x.set)
+        self.quest_tree.grid(row=0, column=0, sticky="nsew")
+        quest_y.grid(row=0, column=1, sticky="ns")
+        quest_x.grid(row=1, column=0, sticky="ew")
+        tree_container.rowconfigure(0, weight=1)
+        tree_container.columnconfigure(0, weight=1)
+        self.quest_tree.bind("<<TreeviewSelect>>", self._select_quest)
+
+        self.quest_name_text = tk.StringVar(value="Select a quest or objective.")
+        self.quest_path_text = tk.StringVar(value="")
+        ttk.Label(
+            detail_frame,
+            textvariable=self.quest_name_text,
+            font=("Segoe UI Semibold", 12),
+            wraplength=430,
+        ).pack(anchor=tk.W)
+        ttk.Label(
+            detail_frame,
+            textvariable=self.quest_path_text,
+            style="Muted.TLabel",
+            wraplength=430,
+        ).pack(anchor=tk.W, pady=(2, 8))
+
+        ttk.Label(detail_frame, text="Description").pack(anchor=tk.W)
+        self.quest_description = ttk.Label(detail_frame, text="", wraplength=430)
+        self.quest_description.pack(anchor=tk.W, fill=tk.X, pady=(2, 10))
+        ttk.Label(detail_frame, text="Direct rewards for selected node").pack(anchor=tk.W)
+        self.quest_rewards_text = self._quest_detail_text(detail_frame, height=7)
+        ttk.Label(detail_frame, text="Next quests / objectives").pack(anchor=tk.W, pady=(8, 0))
+        self.quest_next_text = self._quest_detail_text(detail_frame, height=5)
+        self.complete_quest_button = ttk.Button(
+            detail_frame,
+            text="Set Selected Node to Finished",
+            command=self._complete_selected_quest,
+            style="Accent.TButton",
+            state=tk.DISABLED,
+        )
+        self.complete_quest_button.pack(anchor=tk.E, pady=(10, 0))
+        self._populate_quests()
+
+    @staticmethod
+    def _quest_detail_text(parent: ttk.Frame, height: int) -> tk.Text:
+        widget = tk.Text(
+            parent,
+            height=height,
+            wrap=tk.WORD,
+            background=DARK_COLORS["field"],
+            foreground=DARK_COLORS["text"],
+            insertbackground=DARK_COLORS["text"],
+            relief=tk.FLAT,
+            padx=7,
+            pady=6,
+        )
+        widget.pack(fill=tk.BOTH, expand=True, pady=(2, 0))
+        widget.configure(state=tk.DISABLED)
+        return widget
+
+    @staticmethod
+    def _set_quest_text(widget: tk.Text, text: str) -> None:
+        widget.configure(state=tk.NORMAL)
+        widget.delete("1.0", tk.END)
+        widget.insert("1.0", text)
+        widget.configure(state=tk.DISABLED)
+
+    def _quest_state(self, quest: QuestNode) -> str:
+        if not self.save or self.player_row_id is None:
+            return "Open save"
+        state = self.save.journey_states(self.player_row_id).get(quest.node_id)
+        if state and state.completed:
+            return "Completed"
+        if state and state.revealed:
+            return "Available"
+        return "Hidden"
+
+    def _populate_quests(self) -> None:
+        if not hasattr(self, "quest_tree"):
+            return
+        selected = self.quest_tree.selection()
+        selected_id = self.quest_rows.get(selected[0]).node_id if selected else None
+        self.quest_tree.delete(*self.quest_tree.get_children())
+        self.quest_rows.clear()
+        query = self.quest_search.get().strip().casefold()
+        category = self.quest_category.get()
+        wanted_state = self.quest_status.get()
+        states = (
+            self.save.journey_states(self.player_row_id)
+            if self.save and self.player_row_id is not None
+            else {}
+        )
+        filtering = bool(query) or category != "All quest types" or wanted_state != "All states"
+        matches: set[str] = set()
+        for quest in self.quests:
+            state = states.get(quest.node_id)
+            state_label = (
+                "Completed"
+                if state and state.completed
+                else "Available"
+                if state and state.revealed
+                else "Hidden"
+                if self.save
+                else "Open save"
+            )
+            searchable = f"{quest.name} {quest.card_name} {quest.node_id}".casefold()
+            if query and query not in searchable:
+                continue
+            if category != "All quest types" and quest.category != category:
+                continue
+            if wanted_state != "All states" and state_label != wanted_state:
+                continue
+            matches.add(quest.node_id)
+        shown = set(matches)
+        for node_id in matches:  # keep ancestors so matches stay inside their questline
+            parent_id = self.quest_by_id[node_id].parent_id
+            while parent_id and parent_id not in shown:
+                shown.add(parent_id)
+                parent_id = self.quest_by_id[parent_id].parent_id
+        row_ids: dict[str, str] = {}
+        for quest in self.quests:  # catalog order puts every parent before its children
+            if quest.node_id not in shown:
+                continue
+            state = states.get(quest.node_id)
+            state_label = (
+                "Completed"
+                if state and state.completed
+                else "Available"
+                if state and state.revealed
+                else "Hidden"
+                if self.save
+                else "Open save"
+            )
+            row_id = self.quest_tree.insert(
+                row_ids.get(quest.parent_id or "", ""),
+                tk.END,
+                text=quest.name,
+                open=filtering,
+                values=(quest.category, state_label, quest.reward_summary),
+            )
+            row_ids[quest.node_id] = row_id
+            self.quest_rows[row_id] = quest
+            if quest.node_id == selected_id:
+                self.quest_tree.selection_set(row_id)
+                self.quest_tree.see(row_id)
+        self._sort_tree(self.quest_tree)
+
+    def _sort_tree(self, tree: ttk.Treeview, column: str | None = None) -> None:
+        """Sort a tree's rows (siblings only, so questlines keep their hierarchy).
+
+        Clicking a heading sorts by it, clicking again reverses; with no ``column`` the
+        tree's last chosen sort is re-applied after the rows were rebuilt.
+        """
+
+        last_column, last_reverse = self.tree_sorts.get(tree, (None, False))
+        if column is None:
+            if last_column is None:
+                return
+            column, reverse = last_column, last_reverse
+        else:
+            reverse = column == last_column and not last_reverse
+        self.tree_sorts[tree] = (column, reverse)
+
+        def sort_key(row_id: str) -> tuple[int, float, str]:
+            text = str(tree.set(row_id, column) if column != "#0" else tree.item(row_id, "text"))
+            try:
+                return (0, float(text.replace(",", "")), "")
+            except ValueError:
+                return (1, 0.0, text.casefold())
+
+        def sort_children(parent: str) -> None:
+            children = sorted(tree.get_children(parent), key=sort_key, reverse=reverse)
+            for index, row_id in enumerate(children):
+                tree.move(row_id, parent, index)
+                sort_children(row_id)
+
+        sort_children("")
+        headings = {
+            "#0": "Quest / objective",
+            **{name: str(tree.heading(name, "text")).rstrip(" ▲▼") for name in tree["columns"]},
+        }
+        for name, label in headings.items():
+            if name == "#0" and tree is not self.quest_tree:
+                continue
+            suffix = (" ▼" if reverse else " ▲") if name == column else ""
+            tree.heading(name, text=label + suffix)
+
+    def _selected_quest(self) -> QuestNode | None:
+        selected = self.quest_tree.selection()
+        return self.quest_rows.get(selected[0]) if selected else None
+
+    def _select_quest(self, _event: tk.Event | None = None) -> None:
+        quest = self._selected_quest()
+        if quest is None:
+            return
+        states = (
+            self.save.journey_states(self.player_row_id)
+            if self.save and self.player_row_id is not None
+            else {}
+        )
+        state = states.get(quest.node_id)
+        state_label = (
+            "Completed"
+            if state and state.completed
+            else "Available"
+            if state and state.revealed
+            else "Hidden"
+            if self.save
+            else "Open save"
+        )
+        self.quest_name_text.set(f"{quest.name} — {state_label}")
+        self.quest_path_text.set(f"{quest.card_name} · {quest.node_id}")
+        self.quest_description.configure(
+            text=quest.description or "No localized description is defined for this node."
+        )
+
+        self._set_quest_text(
+            self.quest_rewards_text,
+            quest.reward_summary
+            if quest.reward_summary != "None defined"
+            else "No explicit reward is defined for this node.",
+        )
+        next_lines = [
+            f"{self.quest_by_id[next_id].name} ({self.quest_by_id[next_id].card_name})"
+            if next_id in self.quest_by_id
+            else next_id
+            for next_id in quest.next_ids
+        ]
+        next_lines += [
+            f"{self.quest_by_id[next_id].name} ({self.quest_by_id[next_id].card_name})"
+            " — also needs other conditions"
+            for next_id in quest.conditional_next_ids
+            if next_id in self.quest_by_id
+        ]
+        self._set_quest_text(
+            self.quest_next_text,
+            "\n".join(next_lines) if next_lines else "No verified follow-up is defined.",
+        )
+        self.complete_quest_button.configure(
+            state=tk.NORMAL
+            if self.save and not quest.child_ids and not (state and state.completed)
+            else tk.DISABLED
+        )
+
+    def _complete_selected_quest(self) -> None:
+        if not self.save or self.player_row_id is None:
+            return
+        quest = self._selected_quest()
+        if quest is None:
+            return
+        states = self.save.journey_states(self.player_row_id)
+        complete_ids, reveal_ids = quest_completion_plan(
+            quest,
+            (node_id for node_id, state in states.items() if state.completed),
+        )
+        if not complete_ids:
+            return
+        if not messagebox.askyesno(
+            "Finish selected node?",
+            f"Finish only {quest.name}?\n\n"
+            f"This will reveal {len(reveal_ids)} verified follow-up quest/objective(s). "
+            f"Its defined rewards are: {quest.reward_summary}. The game remains "
+            "responsible for delivering them, so the editor will not duplicate them directly.",
+        ):
+            return
+        try:
+            completed, revealed = self.save.complete_journey_nodes(
+                self.player_row_id,
+                complete_ids,
+                reveal_ids,
+                reset_group=quest.reset_group,
+            )
+        except (SaveError, ValueError) as exc:
+            messagebox.showerror("Could not finish quest", str(exc))
+            return
+        self._populate_quests()
+        self.status_text.set(
+            f"Finished {quest.name}: {completed} node(s) completed, "
+            f"{revealed} follow-up node(s) revealed. Save to write the change."
+        )
 
     def _suggested_save_dir(self) -> Path:
         local = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
@@ -819,6 +1193,7 @@ class SaveEditorApp:
         self._populate_stats()
         self._populate_specializations()
         self._populate_factions()
+        self._populate_quests()
         self.status_text.set(
             f"Opened {opened.path.name} — player {players[0].character_name} — "
             f"{len(carried)} carried and {len(vehicles)} vehicle storage inventories"
@@ -896,18 +1271,43 @@ class SaveEditorApp:
             ttk.Label(self.faction_rows, text="Open a save to load factions.").grid(row=0, column=0)
             return
         ttk.Label(self.faction_rows, text="Faction").grid(row=0, column=0, sticky=tk.W)
+        ttk.Label(self.faction_rows, text="Level").grid(row=0, column=1, sticky=tk.W, padx=(30, 0))
         ttk.Label(self.faction_rows, text="Reputation points").grid(
-            row=0, column=1, sticky=tk.W, padx=(30, 0)
+            row=0, column=2, sticky=tk.W, padx=(20, 0)
+        )
+        ttk.Label(self.faction_rows, text="Maximum").grid(
+            row=0, column=3, sticky=tk.W, padx=(20, 0)
         )
         for row, faction in enumerate(self.save.faction_reputations(self.player_row_id), start=1):
-            variable = tk.StringVar(value=str(faction.reputation_amount))
-            self.faction_variables[faction.faction_id] = variable
+            amount = tk.StringVar(value=str(faction.reputation_amount))
+            level = tk.StringVar(value=str(faction.level))
+            self.faction_variables[faction.faction_id] = (amount, level)
             ttk.Label(self.faction_rows, text=faction.name).grid(
                 row=row, column=0, sticky=tk.W, pady=5
             )
-            ttk.Entry(self.faction_rows, textvariable=variable, width=20).grid(
-                row=row, column=1, padx=(30, 0), pady=5
+            level_selector = ttk.Combobox(
+                self.faction_rows,
+                textvariable=level,
+                values=tuple(range(faction.max_level + 1)),
+                state="readonly",
+                width=8,
             )
+            level_selector.grid(row=row, column=1, padx=(30, 0), pady=5)
+            level_selector.bind(
+                "<<ComboboxSelected>>",
+                lambda _event, faction_name=faction.name, level_var=level, amount_var=amount: (
+                    amount_var.set(
+                        str(faction_minimum_reputation(faction_name, int(level_var.get())))
+                    )
+                ),
+            )
+            ttk.Entry(self.faction_rows, textvariable=amount, width=20).grid(
+                row=row, column=2, padx=(20, 0), pady=5
+            )
+            ttk.Label(
+                self.faction_rows,
+                text=f"Level {faction.max_level} / {faction.max_reputation:,} points",
+            ).grid(row=row, column=3, sticky=tk.W, padx=(20, 0), pady=5)
 
     def apply_stats(self) -> None:
         if not self.save or self.player_row_id is None:
@@ -954,8 +1354,8 @@ class SaveEditorApp:
             return
         try:
             updates = {
-                faction_id: int(variable.get())
-                for faction_id, variable in self.faction_variables.items()
+                faction_id: int(amount.get())
+                for faction_id, (amount, _level) in self.faction_variables.items()
             }
             self.save.update_faction_reputations(self.player_row_id, updates)
         except (SaveError, TypeError, ValueError, tk.TclError) as exc:
@@ -999,6 +1399,7 @@ class SaveEditorApp:
                 ),
             )
             self.inventory_rows[row_id] = record
+        self._sort_tree(self.inventory_tree)
 
     def _populate_catalog(self) -> None:
         for row_id in self.catalog_tree.get_children():
@@ -1132,6 +1533,13 @@ class SaveEditorApp:
             messagebox.showinfo("Select an item", "Select an item from the catalog first.")
             return
         item = choice.item
+        if item.template_id.casefold() in self.unlockables_by_template:
+            messagebox.showinfo(
+                "Not an inventory item",
+                "This reward is granted by the player's account and cannot be added to an "
+                "inventory.",
+            )
+            return
         grade = choice.quality_level
         try:
             quantity = int(self.quantity.get())

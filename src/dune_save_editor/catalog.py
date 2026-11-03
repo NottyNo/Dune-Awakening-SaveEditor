@@ -9,6 +9,14 @@ from typing import Any
 
 LocalizationMap = dict[tuple[str, str], str]
 NON_INVENTORY_CATEGORIES = frozenset({"abilities", "gadgets", "vehicle abilities"})
+GRADE_QUALITY_LEVELS = (1, 2, 3, 4, 5)
+EQUIPMENT_QUALITY_TAGS = frozenset(
+    {
+        "Items.Holsters.UtilityTools.Shield",
+        "Items.Holsters.UtilityTools.Suspensor",
+    }
+)
+EQUIPMENT_QUALITY_EXCLUSION_TAGS = frozenset({"items.excludefromlootsystem"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -362,6 +370,43 @@ def _quality_levels_for_tags(
     return tuple(sorted(levels))
 
 
+def _equipment_quality_levels(item: CatalogItem) -> tuple[int, ...]:
+    if item.status != "current" or any(
+        tag.casefold() in EQUIPMENT_QUALITY_EXCLUSION_TAGS for tag in item.tags
+    ):
+        return ()
+    if any(
+        tag == equipment_tag or tag.startswith(f"{equipment_tag}.")
+        for equipment_tag in EQUIPMENT_QUALITY_TAGS
+        for tag in item.tags
+    ):
+        return GRADE_QUALITY_LEVELS
+    return ()
+
+
+def _augment_quality_template_ids(payload: dict[str, Any]) -> set[str]:
+    """Return augment IDs backed by per-quality augment data assets."""
+
+    if _row_struct(payload) != "Class'AugmentItemTableRow'":
+        return set()
+    rows = _table_rows(payload)
+    if rows is None:
+        return set()
+
+    template_ids: set[str] = set()
+    for template_id, raw_row in rows.items():
+        if not isinstance(raw_row, dict):
+            continue
+        static_stats = raw_row.get("AugmentStaticStats")
+        augment_data = static_stats.get("AugmentData") if isinstance(static_stats, dict) else None
+        object_name = augment_data.get("ObjectName") if isinstance(augment_data, dict) else None
+        if isinstance(object_name, str) and object_name.startswith(
+            "AugmentStatsPerQualityDataAsset'"
+        ):
+            template_ids.add(str(template_id).casefold())
+    return template_ids
+
+
 def _directory_catalog(source: Path) -> list[CatalogItem]:
     base_path = source / "CDT_BaseItems.json"
     if not base_path.is_file():
@@ -383,6 +428,7 @@ def _directory_catalog(source: Path) -> list[CatalogItem]:
     discovered: dict[str, tuple[str, set[str]]] = {}
     removed_ids: dict[str, str] = {}
     quality_rules = _quality_rules(source)
+    augment_quality_ids: set[str] = set()
     localizations = _load_localizations(source)
 
     def discover(template_id: str, category: str) -> None:
@@ -396,6 +442,7 @@ def _directory_catalog(source: Path) -> list[CatalogItem]:
             discovered[key][1].add(category)
 
     for json_path, payload in json_documents:
+        augment_quality_ids.update(_augment_quality_template_ids(payload))
         rows = _table_rows(payload)
         row_struct = _row_struct(payload)
         category = _category_from_table(json_path)
@@ -428,13 +475,19 @@ def _directory_catalog(source: Path) -> list[CatalogItem]:
         categories = sorted(base_categories.get(key, ()), key=str.casefold)
         category = categories[0] if categories else ""
         item = _item_from_base_row(str(template_id), raw_row, category, localizations)
+        quality_levels = tuple(
+            sorted(
+                {
+                    *_quality_levels_for_tags(item.tags, quality_rules),
+                    *_equipment_quality_levels(item),
+                }
+            )
+        )
+        if key in augment_quality_ids:
+            quality_levels = tuple(sorted({*quality_levels, *GRADE_QUALITY_LEVELS}))
         base_items[key] = replace(
             item,
-            quality_levels=(
-                _quality_levels_for_tags(item.tags, quality_rules)
-                if item.status in {"current", "unlocalized"}
-                else ()
-            ),
+            quality_levels=(quality_levels if item.status in {"current", "unlocalized"} else ()),
         )
 
     merged = dict(base_items)
@@ -462,7 +515,16 @@ def _directory_catalog(source: Path) -> list[CatalogItem]:
                 deprecated=paired.deprecated or status == "removed",
                 category_name=category,
                 quality_levels=(
-                    paired.quality_levels if status in {"current", "unlocalized"} else ()
+                    tuple(
+                        sorted(
+                            {
+                                *paired.quality_levels,
+                                *(GRADE_QUALITY_LEVELS if key in augment_quality_ids else ()),
+                            }
+                        )
+                    )
+                    if status in {"current", "unlocalized"}
+                    else ()
                 ),
                 status=status,
             )
@@ -479,6 +541,11 @@ def _directory_catalog(source: Path) -> list[CatalogItem]:
                 enabled=key not in removed_ids,
                 deprecated=key in removed_ids,
                 category_name=category,
+                quality_levels=(
+                    GRADE_QUALITY_LEVELS
+                    if key in augment_quality_ids and status == "unlocalized"
+                    else ()
+                ),
                 source_name=template_id,
                 status=status,
             )

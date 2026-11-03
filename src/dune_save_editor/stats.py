@@ -192,3 +192,56 @@ SPECIALIZATION_TRACKS: tuple[tuple[int, str], ...] = (
     (4, "Combat"),
     (5, "Sabotage"),
 )
+
+
+_MAJOR_FACTION_REPUTATION_MAXIMA = (
+    99,
+    249,
+    499,
+    999,
+    1_999,
+    2_224,
+    2_524,
+    2_899,
+    3_349,
+    3_874,
+    4_474,
+    5_149,
+    5_899,
+    6_724,
+    7_624,
+    8_599,
+    9_649,
+    10_774,
+    11_974,
+    12_474,
+    12_475,
+)
+
+FACTION_REPUTATION_MAXIMA: dict[str, tuple[int, ...]] = {
+    "atreides": _MAJOR_FACTION_REPUTATION_MAXIMA,
+    "harkonnen": _MAJOR_FACTION_REPUTATION_MAXIMA,
+    "smuggler": (99, 249, 499, 999, 1_999, 2_000),
+}
+
+
+def faction_reputation_maxima(name: str) -> tuple[int, ...]:
+    try:
+        return FACTION_REPUTATION_MAXIMA[name.casefold()]
+    except KeyError as exc:
+        raise ValueError(f"No faction progression data is available for {name}") from exc
+
+
+def faction_level_for_reputation(name: str, amount: int) -> int:
+    maxima = faction_reputation_maxima(name)
+    for level, maximum in enumerate(maxima):
+        if amount <= maximum:
+            return level
+    return len(maxima) - 1
+
+
+def faction_minimum_reputation(name: str, level: int) -> int:
+    maxima = faction_reputation_maxima(name)
+    if not 0 <= level < len(maxima):
+        raise ValueError(f"{name} faction level must be between 0 and {len(maxima) - 1}")
+    return 0 if level == 0 else maxima[level - 1] + 1
