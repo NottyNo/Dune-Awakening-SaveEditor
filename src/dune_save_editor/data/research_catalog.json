@@ -1,0 +1,4751 @@
+{
+ "format_version": 1,
+ "nodes": [
+  {
+   "key": "RCP_HealthPackRecipe",
+   "name": "Health Pack",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_ChoamMaulaPistolRecipe",
+   "name": "Improvised Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_AmmoRecipe",
+   "name": "Light Darts",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_SandtroutLeathersArmor",
+   "name": "Makeshift Clothing",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": [
+    "RCP_T1_Armor_BanditLeathers_Chest_Recipe",
+    "RCP_T1_Armor_BanditLeathers_Feet_Recipe",
+    "RCP_T1_Armor_BanditLeathers_Legs_Recipe",
+    "RCP_T1_Armor_BanditLeathers_Hands_Recipe",
+    "RCP_T1_Armor_BanditLeathers_Head_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T1_Armor_BanditLeathers_Hands_Recipe",
+   "name": "Makeshift Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Armor_BanditLeathers_Head_Recipe",
+   "name": "Makeshift Hood",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Armor_BanditLeathers_Chest_Recipe",
+   "name": "Makeshift Jacket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Armor_BanditLeathers_Legs_Recipe",
+   "name": "Makeshift Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Armor_BanditLeathers_Feet_Recipe",
+   "name": "Makeshift Shoes",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_BasicPistolAndAmmo",
+   "name": "Maula Pistol Kit",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 2,
+   "members": [
+    "RCP_ChoamMaulaPistolRecipe",
+    "RCP_AmmoRecipe"
+   ]
+  },
+  {
+   "key": "RCP_ScrapMetalKnifeRecipe",
+   "name": "Scrap Metal Knife",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_BaseBackupTool_Recipe",
+   "name": "Base Reconstruction Tool",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ConstructionStarterPack",
+   "name": "Basic Construction Kit",
+   "kind": "Set",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": [
+    "RCP_BuildingDroneRecipe",
+    "BLD_ChoamShelterSet",
+    "BLD_Totem_Small_Patent",
+    "BLD_PowerGenerator_Patent",
+    "BLD_BasicLighting_Patent",
+    "BLD_SpiceSilo_Patent"
+   ]
+  },
+  {
+   "key": "BLD_ChoamShelterSet",
+   "name": "Center Column",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_BasicContainer_Patent",
+   "name": "Chest",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "BLD_BasicLighting_Patent",
+   "name": "CHOAM Tall Standing Light",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_BuildingDroneRecipe",
+   "name": "Construction Tool",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_BasicFabricator_Patent",
+   "name": "Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_PowerGenerator_Patent",
+   "name": "Fuel-Powered Generator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_MiningTool_1h_StandardRecipe",
+   "name": "Improvised Cutteray",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_MiscEquipment_PowerPack_Recipe",
+   "name": "Improvised Power Pack",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_SmallOreRefinery_Patent",
+   "name": "Small Ore Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_SpiceSilo_Patent",
+   "name": "Small Storage Container",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_MiscEquipment_CopyDevice_Recipe",
+   "name": "Solido Replicator",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_Totem_Patent",
+   "name": "Sub-Fief Console",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "BLD_Totem_Small_Patent",
+   "name": "Totem Small",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Tool_Binoculars_Recipe",
+   "name": "Binoculars",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_HandHeldTorch_Recipe",
+   "name": "Glowtube",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Structure_RespawnBeacon1_Recipe",
+   "name": "Respawn Beacon",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelBoost_4_Recipe",
+   "name": "Treadwheel Boost Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelBoost_5_Recipe",
+   "name": "Treadwheel Boost Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelBoost_6_Recipe",
+   "name": "Treadwheel Boost Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelChassis_4_Recipe",
+   "name": "Treadwheel Chassis Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelChassis_5_Recipe",
+   "name": "Treadwheel Chassis Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelChassis_6_Recipe",
+   "name": "Treadwheel Chassis Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelEngine_4_Recipe",
+   "name": "Treadwheel Engine Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelEngine_5_Recipe",
+   "name": "Treadwheel Engine Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelEngine_6_Recipe",
+   "name": "Treadwheel Engine Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelHull_4_Recipe",
+   "name": "Treadwheel Hull Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelHull_5_Recipe",
+   "name": "Treadwheel Hull Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelHull_6_Recipe",
+   "name": "Treadwheel Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelInventory_2_Recipe",
+   "name": "Treadwheel Inventory Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Treadwheel4",
+   "name": "Treadwheel MK4 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": [
+    "RCP_TreadwheelHull_4_Recipe",
+    "RCP_TreadwheelChassis_4_Recipe",
+    "RCP_TreadwheelGenerator_4_Recipe",
+    "RCP_TreadwheelEngine_4_Recipe",
+    "RCP_TreadwheelLocomotion_4_Recipe",
+    "RCP_TreadwheelPassenger_1_Recipe",
+    "RCP_TreadwheelScanner_2_Recipe",
+    "RCP_TreadwheelBoost_4_Recipe",
+    "RCP_TreadwheelInventory_2_Recipe"
+   ]
+  },
+  {
+   "key": "DA_GRP_Treadwheel5",
+   "name": "Treadwheel Mk5 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 45,
+   "members": [
+    "RCP_TreadwheelHull_5_Recipe",
+    "RCP_TreadwheelChassis_5_Recipe",
+    "RCP_TreadwheelGenerator_5_Recipe",
+    "RCP_TreadwheelEngine_5_Recipe",
+    "RCP_TreadwheelLocomotion_5_Recipe"
+   ]
+  },
+  {
+   "key": "DA_GRP_Treadwheel6",
+   "name": "Treadwheel MK6 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": [
+    "RCP_TreadwheelHull_6_Recipe",
+    "RCP_TreadwheelChassis_6_Recipe",
+    "RCP_TreadwheelGenerator_6_Recipe",
+    "RCP_TreadwheelEngine_6_Recipe",
+    "RCP_TreadwheelLocomotion_6_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_TreadwheelPassenger_1_Recipe",
+   "name": "Treadwheel Passenger Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelGenerator_4_Recipe",
+   "name": "Treadwheel PSU Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelGenerator_5_Recipe",
+   "name": "Treadwheel PSU Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelGenerator_6_Recipe",
+   "name": "Treadwheel PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelScanner_2_Recipe",
+   "name": "Treadwheel Scanner Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelLocomotion_4_Recipe",
+   "name": "Treadwheel Tread Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelLocomotion_5_Recipe",
+   "name": "Treadwheel Tread Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelLocomotion_6_Recipe",
+   "name": "Treadwheel Tread Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_SteelWelding",
+   "name": "Welding Kit Mk3",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_DuraluminumWelding",
+   "name": "Welding Kit Mk5",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_WaterStarterPack",
+   "name": "Basic Exsanguination Kit",
+   "kind": "Set",
+   "category": "WaterDiscipline",
+   "tier": 0,
+   "cost": 0,
+   "members": [
+    "RCP_Exsanguination_Recipe",
+    "RCP_BloodSack_Recipe"
+   ]
+  },
+  {
+   "key": "BLD_BloodWaterExtraction_Patent",
+   "name": "Blood Purifier",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Exsanguination_Recipe",
+   "name": "Improvised Blood Extractor",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_BloodSack_Recipe",
+   "name": "Small Blood Sack",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_AssaultRifleRecipe",
+   "name": "Karpov 38",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_RangedWeapon_MaulaPistol2_Recipe",
+   "name": "Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "RCP_ScavengerRags_Boots_Recipe",
+   "name": "Scavenger Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_ScavengerRags_Top_Recipe",
+   "name": "Scavenger Chestpiece",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_ScavengerRags_Gloves_Recipe",
+   "name": "Scavenger Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_ScavengerRags_Helmet_Recipe",
+   "name": "Scavenger Hood",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_ScavengerRags_Bottom_Recipe",
+   "name": "Scavenger Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ScavengerRagsArmor",
+   "name": "Scavenger Rags",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 1,
+   "cost": 2,
+   "members": [
+    "RCP_ScavengerRags_Top_Recipe",
+    "RCP_ScavengerRags_Gloves_Recipe",
+    "RCP_ScavengerRags_Helmet_Recipe",
+    "RCP_ScavengerRags_Boots_Recipe",
+    "RCP_ScavengerRags_Bottom_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_MiningTool_1h_HeavyRecipe",
+   "name": "Cutteray Mk1",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 1,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_PowerPack5_Recipe",
+   "name": "Power Pack Mk1",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 1,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "BLD_SmallChemicalRefinery",
+   "name": "Small Chemical Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_MiscEquipment_PassiveReductionSuspensorBelt_Recipe",
+   "name": "Passive Suspensor Belt",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 1,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Tool_SurveyProbeAmmo_Recipe",
+   "name": "Survey Probe",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Tool_SurveyProbeLauncher_Recipe",
+   "name": "Survey Probe Launcher",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_SurveyProbePack",
+   "name": "Surveying Kit",
+   "kind": "Set",
+   "category": "Exploration",
+   "tier": 1,
+   "cost": 0,
+   "members": [
+    "RCP_T3_Tool_SurveyProbeLauncher_Recipe",
+    "RCP_T3_Tool_SurveyProbeAmmo_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_SandbikeChoamPassengerSeatRecipe",
+   "name": "Sandbike Backseat Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Vehicle(Ground)_SandBikeChassis_Recipe",
+   "name": "Sandbike Chassis Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_SandbikeEngine_Recipe",
+   "name": "Sandbike Engine Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Vehicle(Ground)_SandBikeBodyHull_Recipe",
+   "name": "Sandbike Hull Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Vehicle(Ground)_SandBikeInventoryModule_Recipe",
+   "name": "Sandbike Inventory Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_SandbikePack",
+   "name": "Sandbike Mk1 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 0,
+   "members": [
+    "RCP_T2_Vehicle(Ground)_SandBikeBodyHull_Recipe",
+    "RCP_T2_Vehicle(Ground)_SandBikeChassis_Recipe",
+    "RCP_T2_SandbikeEngine_Recipe",
+    "RCP_T2_Vehicle(Ground)_SandBikeTreads_Recipe",
+    "RCP_PowerUnitVeryLightRecipe",
+    "RCP_RepairToolRecipe",
+    "RCP_WeldingMaterialRecipe",
+    "RCP_T2_Vehicle(Ground)_SandBikeInventoryModule_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_PowerUnitVeryLightRecipe",
+   "name": "Sandbike PSU Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Vehicle(Ground)_SandBikeTreads_Recipe",
+   "name": "Sandbike Tread Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_VehicleBackupToolRecipe",
+   "name": "Vehicle Backup Tool",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "RCP_RepairToolRecipe",
+   "name": "Welding Torch Mk1",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_WeldingMaterialRecipe",
+   "name": "Welding Wire",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 1,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Consumables_Literjon_Recipe",
+   "name": "Literjon",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 1,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_CrudeStillsuit",
+   "name": "Scavenger Stillsuit",
+   "kind": "Set",
+   "category": "WaterDiscipline",
+   "tier": 1,
+   "cost": 0,
+   "members": [
+    "RCP_LeakyStillsuit_Top_Recipe",
+    "RCP_LeakyStillsuit_Boots_Recipe",
+    "RCP_LeakyStillsuit_Gloves_Recipe",
+    "RCP_LeakyStillsuit_Mask_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_LeakyStillsuit_Top_Recipe",
+   "name": "Scavenger Stillsuit Body",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_LeakyStillsuit_Boots_Recipe",
+   "name": "Scavenger Stillsuit Boots",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_LeakyStillsuit_Gloves_Recipe",
+   "name": "Scavenger Stillsuit Gloves",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_LeakyStillsuit_Mask_Recipe",
+   "name": "Scavenger Stillsuit Mask",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 1,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_WaterCistern_Patent",
+   "name": "Water Cistern",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 1,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "RCP_HealthPack_Channeled_2_Recipe",
+   "name": "Healkit Mk2",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_MeleeKindjal0_Recipe",
+   "name": "Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_HeavyArmorT2",
+   "name": "Kirab Heavy Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 0,
+   "members": [
+    "RCP_T2_Combat_Choam_Heavy02_Top_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Boots_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Bottom_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Gloves_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Boots_Recipe",
+   "name": "Kirab Heavy Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Gloves_Recipe",
+   "name": "Kirab Heavy Gauntlet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Helmet_Recipe",
+   "name": "Kirab Heavy Headwrap",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Top_Recipe",
+   "name": "Kirab Heavy Jerkin",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Bottom_Recipe",
+   "name": "Kirab Heavy Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_LightArmorT2",
+   "name": "Kirab Scout Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 0,
+   "members": [
+    "RCP_T2_Combat_Choam_Light02_Top_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Bottom_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Gloves_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Helmet_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Boots_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Boots_Recipe",
+   "name": "Kirab Scout Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Gloves_Recipe",
+   "name": "Kirab Scout Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Helmet_Recipe",
+   "name": "Kirab Scout Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Top_Recipe",
+   "name": "Kirab Scout Jacket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Bottom_Recipe",
+   "name": "Kirab Scout Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_RangedWeapon_SMG_Recipe",
+   "name": "Standard Disruptor M11",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_RangedWeapon_Scattergun1_Recipe",
+   "name": "Standard GRDA 44",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_HarkAr3_Recipe",
+   "name": "Standard Karpov 38",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_KindjalRecipe",
+   "name": "Standard Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_MaulaPistol3_Recipe",
+   "name": "Standard Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_MeleeWeapon_ChoamSword_Recipe",
+   "name": "Standard Sword",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_Crysknife_Recipe",
+   "name": "Unfixed Crysknife",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 2,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_MiningTool_1h_LightRecipe",
+   "name": "Cutteray Mk2",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_MiscEquipment_PowerPack2_Recipe",
+   "name": "Power Pack Mk2",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "BLD_Recycler_Patent",
+   "name": "Recycler",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 2,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "BLD_RepairStation_Patent",
+   "name": "Repair Station",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 2,
+   "cost": 3,
+   "members": []
+  },
+  {
+   "key": "RCP_ChoamStaticCompactorRecipe",
+   "name": "Static Compactor",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 2,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Scanner_Recipe",
+   "name": "Handheld Resource Scanner",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_MiscEquipment_SuspensorBelt_Recipe",
+   "name": "Leap Suspensor Belt",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Consumables_SpiceLow",
+   "name": "Melange Spiced Food",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_PortableLight_Recipe",
+   "name": "Personal Light",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 2,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle(Ground)_SandBikeBoostModule_Recipe",
+   "name": "Sandbike Booster Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeChassis_2_Recipe",
+   "name": "Sandbike Chassis Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 7,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeEngine_2_Recipe",
+   "name": "Sandbike Engine Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 7,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeHull_2_Recipe",
+   "name": "Sandbike Hull Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 7,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_SandbikeChoamBackInventory2_Recipe",
+   "name": "Sandbike Inventory Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Sandbike2",
+   "name": "Sandbike Mk2 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 7,
+   "members": [
+    "RCP_SandbikeHull_2_Recipe",
+    "RCP_SandbikeChassis_2_Recipe",
+    "RCP_SandbikeGenerator_2_Recipe",
+    "RCP_SandbikeEngine_2_Recipe",
+    "RCP_SandbikeLocomotion_2_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_SandbikeGenerator_2_Recipe",
+   "name": "Sandbike PSU Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 7,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_SandbikeChoamScanner2_Recipe",
+   "name": "Sandbike Scanner Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeLocomotion_2_Recipe",
+   "name": "Sandbike Tread Mk2",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 2,
+   "cost": 7,
+   "members": []
+  },
+  {
+   "key": "RCP_BodyFluidExtractor_2_Recipe",
+   "name": "Blood Extractor Mk2",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "BLD_BloodWaterExtractionAdvanced_Patent",
+   "name": "Blood Water Extraction Advanced",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_DewReaper1Recipe",
+   "name": "Dew Reaper1",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_SimpleStillsuit",
+   "name": "Kirab Stillsuit",
+   "kind": "Set",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 0,
+   "members": [
+    "RCP_T2_Stillsuit_ChoamTop_Recipe",
+    "RCP_T2_Stillsuit_ChoamBoots_Recipe",
+    "RCP_T2_Stillsuit_ChoamGloves_Recipe",
+    "RCP_T2_Stillsuit_ChoamMask_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T2_Stillsuit_ChoamTop_Recipe",
+   "name": "Kirab Stillsuit Body",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Stillsuit_ChoamBoots_Recipe",
+   "name": "Kirab Stillsuit Boots",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Stillsuit_ChoamGloves_Recipe",
+   "name": "Kirab Stillsuit Gloves",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Stillsuit_ChoamMask_Recipe",
+   "name": "Kirab Stillsuit Mask",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_Bloodsack_2_Recipe",
+   "name": "Medium Blood Sack",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 2,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_DirkRecipe",
+   "name": "Artisan Dirk",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_RangedWeapon_SMG2_Recipe",
+   "name": "Artisan Disruptor M11",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_Scattergun2_Recipe",
+   "name": "Artisan GRDA 44",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_SmugglerRifleRecipe",
+   "name": "Artisan JABAL Spitdart",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_HarkAr4_Recipe",
+   "name": "Artisan Karpov 38",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_MeleeWeapon_Kindjal2_Recipe",
+   "name": "Artisan Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_MaulaPistol4_Recipe",
+   "name": "Artisan Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_RangedWeapon_HeavyPistol1_Recipe",
+   "name": "Artisan Rafiq Snubnose",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_MeleeWeapon_ChoamSword0_Recipe",
+   "name": "Artisan Sword",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ChoamScoutArmor",
+   "name": "Duneman Scout Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 0,
+   "members": [
+    "RCP_T3_Armor_CHOAM_Scout_Chest_Recipe",
+    "RCP_T3_Armor_CHOAM_Scout_Feet_Recipe",
+    "RCP_T3_Armor_CHOAM_Scout_Legs_Recipe",
+    "RCP_T3_Armor_CHOAM_Scout_Hands_Recipe",
+    "RCP_T3_Armor_CHOAM_Scout_Head_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T3_Armor_CHOAM_Scout_Feet_Recipe",
+   "name": "Duneman Scout Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Armor_CHOAM_Scout_Hands_Recipe",
+   "name": "Duneman Scout Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Armor_CHOAM_Scout_Head_Recipe",
+   "name": "Duneman Scout Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Armor_CHOAM_Scout_Chest_Recipe",
+   "name": "Duneman Scout Jacket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Armor_CHOAM_Scout_Legs_Recipe",
+   "name": "Duneman Scout Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_HeavyAmmoRecipe",
+   "name": "Heavy Darts",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_RadiationSuitRecipe",
+   "name": "Radiation Suit Mk4",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_HeavyArmorT3",
+   "name": "Slaver Heavy Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 0,
+   "members": [
+    "RCP_T3_Combat_Choam_Heavy03_Top_Recipe",
+    "RCP_T3_Combat_Choam_Heavy03_Bottom_Recipe",
+    "RCP_T3_Combat_Choam_Heavy03_Gloves_Recipe",
+    "RCP_T3_Combat_Choam_Heavy03_Helmet_Recipe",
+    "RCP_T3_Combat_Choam_Heavy03_Boots_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Heavy03_Boots_Recipe",
+   "name": "Slaver Heavy Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Heavy03_Gloves_Recipe",
+   "name": "Slaver Heavy Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Heavy03_Helmet_Recipe",
+   "name": "Slaver Heavy Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Heavy03_Top_Recipe",
+   "name": "Slaver Heavy Jerkin",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Heavy03_Bottom_Recipe",
+   "name": "Slaver Heavy Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_LightArmorT3",
+   "name": "Slaver Scout Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 0,
+   "members": [
+    "RCP_T3_Combat_Choam_Light03_Top_Recipe",
+    "RCP_T3_Combat_Choam_Light03_Bottom_Recipe",
+    "RCP_T3_Combat_Choam_Light03_Gloves_Recipe",
+    "RCP_T3_Combat_Choam_Light03_Helmet_Recipe",
+    "RCP_T3_Combat_Choam_Light03_Boots_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Light03_Boots_Recipe",
+   "name": "Slaver Scout Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Light03_Gloves_Recipe",
+   "name": "Slaver Scout Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Light03_Top_Recipe",
+   "name": "Slaver Scout Jacket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Light03_Helmet_Recipe",
+   "name": "Slaver Scout Mask",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Combat_Choam_Light03_Bottom_Recipe",
+   "name": "Slaver Scout Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_AdvSubFief+Choam2",
+   "name": "Advanced Construction Kit",
+   "kind": "Set",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 2,
+   "members": [
+    "BLD_ChoamLevel2Set",
+    "BLD_Totem_Patent"
+   ]
+  },
+  {
+   "key": "BLD_ChoamLevel2Set",
+   "name": "Center Column",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_MiningTool_2h_StandardRecipe",
+   "name": "Cutteray Mk3",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "BLD_WearablesFabricator_Patent",
+   "name": "Garment Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "BLD_MediumStorageContainer_Patent",
+   "name": "Medium Storage Container",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_PentashieldSurfacePack",
+   "name": "Pentashield Set",
+   "kind": "Set",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 0,
+   "members": [
+    "BLD_ChoamPentashieldSurfaceHorizontal_Patent",
+    "BLD_ChoamPentashieldSurfaceVertical_Patent"
+   ]
+  },
+  {
+   "key": "BLD_ChoamPentashieldSurfaceHorizontal_Patent",
+   "name": "Pentashield Surface Horizontal",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "BLD_ChoamPentashieldSurfaceVertical_Patent",
+   "name": "Pentashield Surface Vertical",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_PowerPack6_Recipe",
+   "name": "Power Pack Mk3",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "BLD_SmallSpiceRefinery",
+   "name": "Spice Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Structure_Stakingunit_Recipe",
+   "name": "Staking Unit",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_StakingUnits",
+   "name": "Staking Unit Set",
+   "kind": "Set",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 0,
+   "members": [
+    "RCP_T4_Structure_Stakingunit_Recipe",
+    "RCP_T4_Structure_StakingunitVertical_Recipe"
+   ]
+  },
+  {
+   "key": "BLD_StorageContainer_Patent",
+   "name": "Storage Container",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "BLD_SurvivalFabricator_Patent",
+   "name": "Survival Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "BLD_VehicleFabricator_Patent",
+   "name": "Vehicles Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Structure_StakingunitVertical_Recipe",
+   "name": "Vertical Staking Unit",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "BLD_WeaponsFabricator_Patent",
+   "name": "Weapons Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "BLD_WindTurbineOmni_Patent",
+   "name": "Wind Turbine Omnidirectional",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_Consumables_SpiceHigh",
+   "name": "Melange Spiced Beer",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_MiscEquipment_PartialStabilizationBelt_Recipe",
+   "name": "Planar Suspensor Belt",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_StilltentRecipe",
+   "name": "Stilltent",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 3,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamBoost_Recipe",
+   "name": "Buggy Booster Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamChassis_Recipe",
+   "name": "Buggy Chassis Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_BuggyChoamMiningTurret_Recipe",
+   "name": "Buggy Cutteray Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamEngine_Recipe",
+   "name": "Buggy Engine Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamFrontHull_Recipe",
+   "name": "Buggy Hull Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_BuggyPack",
+   "name": "Buggy Mk3 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": [
+    "RCP_T3_Vehicle_BuggyChoamBackHull_Recipe",
+    "RCP_T3_Vehicle_BuggyChoamChassis_Recipe",
+    "RCP_T3_Vehicle_BuggyChoamFrontHull_Recipe",
+    "RCP_T3_Vehicle_BuggyChoamEngine_Recipe",
+    "RCP_T3_Vehicle_BuggyChoamPSU_Recipe",
+    "RCP_T3_Vehicle_BuggyChoamTreads_Recipe",
+    "RCP_T4_Vehicle_BuggyChoamArmoredTurretBackHull2_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamPSU_Recipe",
+   "name": "Buggy PSU Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamBackHull_Recipe",
+   "name": "Buggy Rear Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamBackInventory_Recipe",
+   "name": "Buggy Storage Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_BuggyChoamTreads_Recipe",
+   "name": "Buggy Tread Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_BuggyChoamArmoredTurretBackHull2_Recipe",
+   "name": "Buggy Utility Rear Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeBoost_3_Recipe",
+   "name": "Sandbike Booster Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeChassis_3_Recipe",
+   "name": "Sandbike Chassis Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeEngine_3_Recipe",
+   "name": "Sandbike Engine Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeHull_3_Recipe",
+   "name": "Sandbike Hull Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Sandbike3",
+   "name": "Sandbike Mk3 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 0,
+   "members": [
+    "RCP_SandbikeHull_3_Recipe",
+    "RCP_SandbikeChassis_3_Recipe",
+    "RCP_SandbikeGenerator_3_Recipe",
+    "RCP_SandbikeEngine_3_Recipe",
+    "RCP_SandbikeLocomotion_3_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_SandbikeGenerator_3_Recipe",
+   "name": "Sandbike PSU Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeLocomotion_3_Recipe",
+   "name": "Sandbike Tread Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 15,
+   "members": []
+  },
+  {
+   "key": "RCP_WeldingMaterial3Recipe",
+   "name": "Steel Welding Wire",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_RepairTool3_Recipe",
+   "name": "Welding Torch Mk3",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "BLD_Fremen_Deathstill_Patent",
+   "name": "Fremen Deathstill",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_MediumWaterCistern_Patent",
+   "name": "Medium Water Cistern",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ChoamStillsuit",
+   "name": "Slaver Stillsuit",
+   "kind": "Set",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 0,
+   "members": [
+    "RCP_T3_ChoamStillsuitTop_Recipe",
+    "RCP_T3_ChoamStillsuitBoots_Recipe",
+    "RCP_T3_ChoamStillsuitGloves_Recipe",
+    "RCP_T3_ChoamStillsuitMask_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T3_ChoamStillsuitTop_Recipe",
+   "name": "Slaver Stillsuit Body",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_ChoamStillsuitBoots_Recipe",
+   "name": "Slaver Stillsuit Boots",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_ChoamStillsuitGloves_Recipe",
+   "name": "Slaver Stillsuit Gloves",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_ChoamStillsuitMask_Recipe",
+   "name": "Slaver Stillsuit Mask",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "BLD_Windtrap_Patent",
+   "name": "Windtrap Patent",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 3,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_HeavyArmorT4",
+   "name": "Duneman Heavy Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 0,
+   "members": [
+    "RCP_T4_Combat_Choam_Heavy04_Top_Recipe",
+    "RCP_T4_Combat_Choam_Heavy04_Boots_Recipe",
+    "RCP_T4_Combat_Choam_Heavy04_Bottom_Recipe",
+    "RCP_T4_Combat_Choam_Heavy04_Gloves_Recipe",
+    "RCP_T4_Combat_Choam_Heavy04_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T4_Combat_Choam_Heavy04_Boots_Recipe",
+   "name": "Duneman Heavy Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Combat_Choam_Heavy04_Gloves_Recipe",
+   "name": "Duneman Heavy Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Combat_Choam_Heavy04_Top_Recipe",
+   "name": "Duneman Heavy Jacket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Combat_Choam_Heavy04_Helmet_Recipe",
+   "name": "Duneman Heavy Mask",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Combat_Choam_Heavy04_Bottom_Recipe",
+   "name": "Duneman Heavy Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_HealthPack_Channeled_3_Recipe",
+   "name": "Healkit Mk4",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_MiscEquipment_HoltzmanShield_Recipe",
+   "name": "Holtzman Shield Mk2",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_MeleeWeapon_Dirk1_Recipe",
+   "name": "House Dirk",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_RangedWeapon_SMG4_Recipe",
+   "name": "House Disruptor M11",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_RangedWeapon_Shotgun1_Recipe",
+   "name": "House Drillshot FK7",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_RangedWeapon_Scattergun3_Recipe",
+   "name": "House GRDA 44",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_SmugglerRifle2_Recipe",
+   "name": "House JABAL Spitdart",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_HarkAr5_Recipe",
+   "name": "House Karpov 38",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_MeleeWeapon_Kindjal3_Recipe",
+   "name": "House Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_ChoamSda5_Recipe",
+   "name": "House Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_HeavyPistol2_Recipe",
+   "name": "House Rafiq Snubnose",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_MeleeWeapon_Rapier_Recipe",
+   "name": "House Rapier",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_CHOAMSword_1_Recipe",
+   "name": "House Sword",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_RangedWeapon_LMG1_Recipe",
+   "name": "House Vulcan GAU-92",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_SpiceMask_Recipe",
+   "name": "Spice Mask",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_MiningTool_2h_HeavyRecipe",
+   "name": "Cutteray Mk4",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Tool_HeavyStaticCompactor_Recipe",
+   "name": "Industrial Static Compactor",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "BLD_MediumOreRefinery_Patent",
+   "name": "Medium Ore Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 4,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_MiscEquipment_PowerPack3_Recipe",
+   "name": "Power Pack Mk4",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_MiscEquipment_FullSuspensorBelt_Recipe",
+   "name": "Full Suspensor Belt",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_SpiceConsumables_Recipe",
+   "name": "Melange Spiced Coffee",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Structure_Thumper1_Recipe",
+   "name": "Thumper",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 4,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyBoost_4_Recipe",
+   "name": "Buggy Booster Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyChassis_4_Recipe",
+   "name": "Buggy Chassis Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyMining_4_Recipe",
+   "name": "Buggy Cutteray Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyEngine_4_Recipe",
+   "name": "Buggy Engine Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullFront_4_Recipe",
+   "name": "Buggy Hull Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Buggy4",
+   "name": "Buggy Mk4 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 0,
+   "members": [
+    "RCP_BuggyHullFront_4_Recipe",
+    "RCP_BuggyHullBack_4_Recipe",
+    "RCP_BuggyChassis_4_Recipe",
+    "RCP_BuggyGenerator_4_Recipe",
+    "RCP_BuggyEngine_4_Recipe",
+    "RCP_BuggyLocomotion_4_Recipe",
+    "RCP_BuggyHullBackExtra_4_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_BuggyGenerator_4_Recipe",
+   "name": "Buggy PSU Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBack_4_Recipe",
+   "name": "Buggy Rear Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyInventory_4_Recipe",
+   "name": "Buggy Storage Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyLocomotion_4_Recipe",
+   "name": "Buggy Tread Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBackExtra_4_Recipe",
+   "name": "Buggy Utility Rear Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeBoost_4_Recipe",
+   "name": "Sandbike Booster Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeChassis_4_Recipe",
+   "name": "Sandbike Chassis Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeEngine_4_Recipe",
+   "name": "Sandbike Engine Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeHull_4_Recipe",
+   "name": "Sandbike Hull Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Sandbike4",
+   "name": "Sandbike Mk4 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 0,
+   "members": [
+    "RCP_SandbikeHull_4_Recipe",
+    "RCP_SandbikeChassis_4_Recipe",
+    "RCP_SandbikeGenerator_4_Recipe",
+    "RCP_SandbikeEngine_4_Recipe",
+    "RCP_SandbikeLocomotion_4_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_SandbikeGenerator_4_Recipe",
+   "name": "Sandbike PSU Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeLocomotion_4_Recipe",
+   "name": "Sandbike Tread Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_LightOrniChoamChassis1_Recipe",
+   "name": "Scout Ornithopter Chassis Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_LightOrniChoamCockpit1_Recipe",
+   "name": "Scout Ornithopter Cockpit Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_LightOrniChoamEngine1_Recipe",
+   "name": "Scout Ornithopter Engine Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_LightOrniChoamPSU1_Recipe",
+   "name": "Scout Ornithopter Generator Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_LightOrniChoamBody1_Recipe",
+   "name": "Scout Ornithopter Hull Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_LightOrniPack",
+   "name": "Scout Ornithopter Mk4 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 0,
+   "members": [
+    "RCP_T3_Vehicle_LightOrniChoamBody1_Recipe",
+    "RCP_T3_Vehicle_LightOrniChoamChassis1_Recipe",
+    "RCP_T3_Vehicle_LightOrniChoamCockpit1_Recipe",
+    "RCP_T3_Vehicle_LightOrniChoamEngine1_Recipe",
+    "RCP_T3_Vehicle_LightOrniChoamPSU1_Recipe",
+    "RCP_T3_Vehicle_LightOrniChoamWings1_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T4_Vehicle_LightOrniChoamCombatScanner2_Recipe",
+   "name": "Scout Ornithopter Scan Module",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_LightOrniChoamInventory1_Recipe",
+   "name": "Scout Ornithopter Storage Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_LightOrniChoamBoost2_Recipe",
+   "name": "Scout Ornithopter Thruster Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_Vehicle_LightOrniChoamWings1_Recipe",
+   "name": "Scout Ornithopter Wing Mk4",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 4,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BodyFluidExtractor_3_Recipe",
+   "name": "Blood Extractor Mk4",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_Decajon_Recipe",
+   "name": "Decaliterjon",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_DewReaper_3_Recipe",
+   "name": "Dew Reaper Mk4",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_DewReaperScythe_Recipe",
+   "name": "Dew Scythe Mk4",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_Bloodsack_3_Recipe",
+   "name": "Large Blood Sack",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ArrakeenStillsuit",
+   "name": "Native Stillsuit",
+   "kind": "Set",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 0,
+   "members": [
+    "RCP_T4_Stillsuit_ChoamTop_Recipe",
+    "RCP_T4_Stillsuit_ChoamBoots_Recipe",
+    "RCP_T4_Stillsuit_ChoamGloves_Recipe",
+    "RCP_T4_Stillsuit_ChoamMask_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T4_Stillsuit_ChoamTop_Recipe",
+   "name": "Native Stillsuit Body",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Stillsuit_ChoamBoots_Recipe",
+   "name": "Native Stillsuit Boots",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Stillsuit_ChoamGloves_Recipe",
+   "name": "Native Stillsuit Gloves",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Stillsuit_ChoamMask_Recipe",
+   "name": "Native Stillsuit Mask",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 4,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_MeleeWeapon_Dirk2_Recipe",
+   "name": "Adept Dirk",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5-RangedWeapon_SMG5_Recipe",
+   "name": "Adept Disruptor M11",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_RangedWeapon_Shotgun2_Recipe",
+   "name": "Adept Drillshot FK7",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_DualBlades_1_Recipe",
+   "name": "Adept Dual Blades",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_Scattergun4_Recipe",
+   "name": "Adept GRDA 44",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_SmugglerRifle3_Recipe",
+   "name": "Adept JABAL Spitdart",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_HarkAr6_Recipe",
+   "name": "Adept Karpov 38",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_Kindjal_3_Recipe",
+   "name": "Adept Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_ChoamSda6_Recipe",
+   "name": "Adept Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_RocketLauncher_3_Recipe",
+   "name": "Adept Missile Launcher",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_HeavyPistol3_Recipe",
+   "name": "Adept Rafiq Snubnose",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_MeleeWeapon_Blade2_Recipe",
+   "name": "Adept Rapier",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_CHOAMSword_2_Recipe",
+   "name": "Adept Sword",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_LMG2_Recipe",
+   "name": "Adept Vulcan GAU-92",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_ChoamHeavyLasgunRecipe",
+   "name": "Arhun K-28 Lasgun",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Unique_Sword_BleedyBlocky_5_Recipe",
+   "name": "Bite Back Blade",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Stillsuit_Choam_Unique_Dashed05_Top_Recipe",
+   "name": "Dune Dancer Stillsuit Garment",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ChoamHeavyArmor",
+   "name": "Mercenary Heavy Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": [
+    "RCP_T4_Armor_CHOAM_Heavy_Chest_Recipe",
+    "RCP_T4_Armor_CHOAM_Heavy_Legs_Recipe",
+    "RCP_T4_Armor_CHOAM_Heavy_Hands_Recipe",
+    "RCP_T4_Armor_CHOAM_Heavy_Head_Recipe",
+    "RCP_T4_Armor_CHOAM_Heavy_Feet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T4_Armor_CHOAM_Heavy_Feet_Recipe",
+   "name": "Mercenary Heavy Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Armor_CHOAM_Heavy_Chest_Recipe",
+   "name": "Mercenary Heavy Chestplate",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Armor_CHOAM_Heavy_Hands_Recipe",
+   "name": "Mercenary Heavy Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Armor_CHOAM_Heavy_Head_Recipe",
+   "name": "Mercenary Heavy Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Armor_CHOAM_Heavy_Legs_Recipe",
+   "name": "Mercenary Heavy Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_LightArmorT5",
+   "name": "Mercenary Scout Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": [
+    "RCP_T5_Combat_Choam_Light05_Top_Recipe",
+    "RCP_T5_Combat_Choam_Light05_Boots_Recipe",
+    "RCP_T5_Combat_Choam_Light05_Bottom_Recipe",
+    "RCP_T5_Combat_Choam_Light05_Gloves_Recipe",
+    "RCP_T5_Combat_Choam_Light05_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T5_Combat_Choam_Light05_Boots_Recipe",
+   "name": "Mercenary Scout Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Combat_Choam_Light05_Gloves_Recipe",
+   "name": "Mercenary Scout Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Combat_Choam_Light05_Helmet_Recipe",
+   "name": "Mercenary Scout Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Combat_Choam_Light05_Bottom_Recipe",
+   "name": "Mercenary Scout Leggings",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Combat_Choam_Light05_Top_Recipe",
+   "name": "Mercenary Scout Top",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_RadiationSuit5Recipe",
+   "name": "Radiation Suit Mk5",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Ammo_Rockets_Recipe",
+   "name": "Rocket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_FlameThrower1Recipie",
+   "name": "Scorchbolt",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelBoost_Unique_LessHeat_5_Recipe",
+   "name": "Steady Treadwheel Boost Module Mk5",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelEngine_Unique_Speed_5_Recipe",
+   "name": "Swift Treadwheel Engine Mk5",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 5,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_MiningTool_2h_LightRecipe",
+   "name": "Cutteray Mk5",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "BLD_MediumSpiceRefinery_Patent",
+   "name": "Medium Spice Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 5,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_PowerPack7_Recipe",
+   "name": "Power Pack Mk5",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "BLD_WindturbineDirectional_Patent",
+   "name": "Wind Turbine Directional",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_AntiRadiationPill_Recipe",
+   "name": "Iodine Pill",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_SpiceConsuambles_Recipe",
+   "name": "Melange Spiced Wine",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_MiscEquipment_FullStabilizationBelt_Recipe",
+   "name": "Responsive Planar Suspensor Belt",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_MediumOrniChoamBody_Recipe",
+   "name": "Assault Ornithopter Cabin Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_MediumOrniChoamChassis_Recipe",
+   "name": "Assault Ornithopter Chassis Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_MediumOrniChoamCockpit_Recipe",
+   "name": "Assault Ornithopter Cockpit Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_MediumOrniChoamEngine_Recipe",
+   "name": "Assault Ornithopter Engine Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_MediumOrniChoamPSU_Recipe",
+   "name": "Assault Ornithopter Generator Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_MediumOrniPack",
+   "name": "Assault Ornithopter Mk5 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 0,
+   "members": [
+    "RCP_T4_Vehicle_MediumOrniChoamBody_Recipe",
+    "RCP_T4_Vehicle_MediumOrniChoamChassis_Recipe",
+    "RCP_T4_Vehicle_MediumOrniChoamCockpit_Recipe",
+    "RCP_T4_Vehicle_MediumOrniChoamEngine_Recipe",
+    "RCP_T4_Vehicle_MediumOrniChoamPSU_Recipe",
+    "RCP_T4_Vehicle_MediumOrniChoamTail_Recipe",
+    "RCP_T4_Vehicle_MediumOrniChoamWings_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_OrnithopterMediumLauncher_5_Recipe",
+   "name": "Assault Ornithopter Rocket Launcher Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_MediumThopterInventory_Recipe",
+   "name": "Assault Ornithopter Storage Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_MediumOrniChoamTail_Recipe",
+   "name": "Assault Ornithopter Tail Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Vehicle_MediumOrniChoamBoost1_Recipe",
+   "name": "Assault Ornithopter Thruster Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T4_Vehicle_MediumOrniChoamWings_Recipe",
+   "name": "Assault Ornithopter Wing Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyBoost_5_Recipe",
+   "name": "Buggy Booster Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyChassis_5_Recipe",
+   "name": "Buggy Chassis Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyMining_5_Recipe",
+   "name": "Buggy Cutteray Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyEngine_5_Recipe",
+   "name": "Buggy Engine Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullFront_5_Recipe",
+   "name": "Buggy Hull Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Buggy5",
+   "name": "Buggy Mk5 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 0,
+   "members": [
+    "RCP_BuggyHullFront_5_Recipe",
+    "RCP_BuggyHullBack_5_Recipe",
+    "RCP_BuggyChassis_5_Recipe",
+    "RCP_BuggyGenerator_5_Recipe",
+    "RCP_BuggyEngine_5_Recipe",
+    "RCP_BuggyLocomotion_5_Recipe",
+    "RCP_BuggyHullBackExtra_5_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_BuggyGenerator_5_Recipe",
+   "name": "Buggy PSU Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBack_5_Recipe",
+   "name": "Buggy Rear Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Vehicle_BuggyChoamRocketTurret2_Recipe",
+   "name": "Buggy Rocket Launcher Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyInventory_5_Recipe",
+   "name": "Buggy Storage Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyLocomotion_5_Recipe",
+   "name": "Buggy Tread Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBackExtra_5_Recipe",
+   "name": "Buggy Utility Rear Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_WeldingMaterial5Recipe",
+   "name": "Duraluminum Welding Wire",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeBoost_5_Recipe",
+   "name": "Sandbike Booster Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeChassis_5_Recipe",
+   "name": "Sandbike Chassis Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeEngine_5_Recipe",
+   "name": "Sandbike Engine Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeHull_5_Recipe",
+   "name": "Sandbike Hull Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Sandbike5",
+   "name": "Sandbike Mk5 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 0,
+   "members": [
+    "RCP_SandbikeHull_5_Recipe",
+    "RCP_SandbikeChassis_5_Recipe",
+    "RCP_SandbikeGenerator_5_Recipe",
+    "RCP_SandbikeEngine_5_Recipe",
+    "RCP_SandbikeLocomotion_5_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_SandbikeGenerator_5_Recipe",
+   "name": "Sandbike PSU Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeLocomotion_5_Recipe",
+   "name": "Sandbike Tread Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightChassis_5_Recipe",
+   "name": "Scout Ornithopter Chassis Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightHullFront_5_Recipe",
+   "name": "Scout Ornithopter Cockpit Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightEngine_5_Recipe",
+   "name": "Scout Ornithopter Engine Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightGenerator_5_Recipe",
+   "name": "Scout Ornithopter Generator Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightHullBack_5_Recipe",
+   "name": "Scout Ornithopter Hull Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_T5LightOrnithopter",
+   "name": "Scout Ornithopter Mk5 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": [
+    "RCP_OrnithopterLightChassis_5_Recipe",
+    "RCP_OrnithopterLightLocomotion_5_Recipe",
+    "RCP_OrnithopterLightGenerator_5_Recipe",
+    "RCP_OrnithopterLightEngine_5_Recipe",
+    "RCP_OrnithopterLightHullFront_5_Recipe",
+    "RCP_OrnithopterLightHullBack_5_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T5_Vehicle_LightOrniChoamRocketLauncher2_Recipe",
+   "name": "Scout Ornithopter Rocket Launcher Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightBoost_5_Recipe",
+   "name": "Scout Ornithopter Thruster Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightLocomotion_5_Recipe",
+   "name": "Scout Ornithopter Wing Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 45,
+   "members": []
+  },
+  {
+   "key": "RCP_RepairTool5_Recipe",
+   "name": "Welding Torch Mk5",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "BLD_Deathstill_Patent",
+   "name": "Advanced Fremen Deathstill",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "BLD_LargeWaterCistern_Patent",
+   "name": "Large Water Cistern",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "BLD_LargeWindTrap_Patent",
+   "name": "Large Windtrap",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_FremenExileStillsuit",
+   "name": "Mercenary Stillsuit",
+   "kind": "Set",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 0,
+   "members": [
+    "RCP_T5_Stillsuit_ChoamTop_Recipe",
+    "RCP_T5_Stillsuit_ChoamBoots_Recipe",
+    "RCP_T5_Stillsuit_ChoamGloves_Recipe",
+    "RCP_T5_Stillsuit_ChoamMask_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T5_Stillsuit_ChoamTop_Recipe",
+   "name": "Mercenary Stillsuit Body",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Stillsuit_ChoamBoots_Recipe",
+   "name": "Mercenary Stillsuit Boots",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Stillsuit_ChoamGloves_Recipe",
+   "name": "Mercenary Stillsuit Gloves",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Stillsuit_ChoamMask_Recipe",
+   "name": "Mercenary Stillsuit Mask",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 5,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_T5RocketLauncher",
+   "name": "Adept Missile Launcher Kit",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_RocketLauncher_3_Recipe",
+    "RCP_T6_RocketAmmoRecipe"
+   ]
+  },
+  {
+   "key": "DA_GRP_T6HeavyArmor",
+   "name": "CHOAM Heavy Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_T6_Combat_Choam_Heavy06_Top_Recipe",
+    "RCP_T6_Combat_Choam_Heavy06_Boots_Recipe",
+    "RCP_T6_Combat_Choam_Heavy06_Bottom_Recipe",
+    "RCP_T6_Combat_Choam_Heavy06_Gloves_Recipe",
+    "RCP_T6_Combat_Choam_Heavy06_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Heavy06_Boots_Recipe",
+   "name": "CHOAM Heavy Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Heavy06_Top_Recipe",
+   "name": "CHOAM Heavy Chestplate",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Heavy06_Gloves_Recipe",
+   "name": "CHOAM Heavy Gauntlets",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Heavy06_Bottom_Recipe",
+   "name": "CHOAM Heavy Greaves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Heavy06_Helmet_Recipe",
+   "name": "CHOAM Heavy Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_T6LightArmor",
+   "name": "CHOAM Scout Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_T6_Combat_Choam_Light06_Top_Recipe",
+    "RCP_T6_Combat_Choam_Light06_Boots_Recipe",
+    "RCP_T6_Combat_Choam_Light06_Bottom_Recipe",
+    "RCP_T6_Combat_Choam_Light06_Gloves_Recipe",
+    "RCP_T6_Combat_Choam_Light06_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Light06_Boots_Recipe",
+   "name": "CHOAM Scout Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Light06_Top_Recipe",
+   "name": "CHOAM Scout Chestplate",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Light06_Gloves_Recipe",
+   "name": "CHOAM Scout Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Light06_Helmet_Recipe",
+   "name": "CHOAM Scout Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Combat_Choam_Light06_Bottom_Recipe",
+   "name": "CHOAM Scout Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_HealthPack_Channeled_4_Recipe",
+   "name": "Healkit Mk6",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_HoltzmanShieldActiveDrain2_Recipe",
+   "name": "Holtzman Shield Mk3",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 10,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_HoltzmanShieldActiveDrain3_Recipe",
+   "name": "Holtzman Shield Mk5",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 30,
+   "members": []
+  },
+  {
+   "key": "RCP_NapalmRecipe",
+   "name": "Incendiary Gel",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_RocketAmmoRecipe",
+   "name": "Missile",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_RadiationSuit6Recipe",
+   "name": "Radiation Suit Mk6",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Dirk_3_Recipe",
+   "name": "Regis Dirk",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_AtreSmg6_Recipe",
+   "name": "Regis Disruptor M11",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_SmugShot5_Recipe",
+   "name": "Regis Drillshot FK7",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_DualBlades_2_Recipe",
+   "name": "Regis Dual Blades",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Scattergun_Prototype3_Recipe",
+   "name": "Regis GRDA 44",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_SmugDmr6_Recipe",
+   "name": "Regis JABAL Spitdart",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_HarkAr7_Recipe",
+   "name": "Regis Karpov 38",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Kindjal_4_Recipe",
+   "name": "Regis Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_ChoamSda7_Recipe",
+   "name": "Regis Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_RocketLauncher_2_Recipe",
+   "name": "Regis Missile Launcher",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_HarkHeavyPistol5_Recipe",
+   "name": "Regis Rafiq Snubnose",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Rapier_3_Recipe",
+   "name": "Regis Rapier",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_CHOAMSword_3_Recipe",
+   "name": "Regis Sword",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_AtreLMG5_Recipe",
+   "name": "Regis Vulcan GAU-92",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "BLD_AdvancedWearablesFabricator_Patent",
+   "name": "Advanced Garment Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "BLD_AdvancedSurvivalFabricator_Patent",
+   "name": "Advanced Survival Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "BLD_AdvancedVehiclesFabricator_Patent",
+   "name": "Advanced Vehicles Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_AdvancedWeaponFabricator+Ammo",
+   "name": "Advanced Weapons Fabricator",
+   "kind": "Set",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": [
+    "BLD_AdvancedWeaponsFabricator_Patent",
+    "RCP_T6_RocketAmmoRecipe"
+   ]
+  },
+  {
+   "key": "BLD_AdvancedWeaponsFabricator_Patent",
+   "name": "Advanced Weapons Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "BLD_AugmentStation_Patent",
+   "name": "Augmentation Station",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_MiningTool_2h_Advanced_Recipe",
+   "name": "Cutteray Mk6",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "BLD_LargeOreRefinery_Patent",
+   "name": "Large Ore Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "BLD_LargeSpiceRefinery_Patent",
+   "name": "Large Spice Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "BLD_MediumChemicalRefinery_Patent",
+   "name": "Medium Chemical Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_StaticCompactorTier6_Recipe",
+   "name": "Omni Static Compactor",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_PowerPack4_Recipe",
+   "name": "Power Pack Mk6",
+   "kind": "Schematic",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "BLD_SpiceGenerator_Patent",
+   "name": "Spice Generator Patent",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 20,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_WeaponFabricator+Ammo",
+   "name": "Weapons Fabricator",
+   "kind": "Set",
+   "category": "Construction",
+   "tier": 6,
+   "cost": 5,
+   "members": [
+    "BLD_WeaponsFabricator_Patent",
+    "RCP_HeavyAmmoRecipe",
+    "RCP_T4_Ammo_Rockets_Recipe",
+    "RCP_NapalmRecipe"
+   ]
+  },
+  {
+   "key": "RCP_T6_SpiceAddictionConsumable_T6_Recipe",
+   "name": "Melange Spiced Liquor",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumHull_6_Recipe",
+   "name": "Assault Ornithopter Cabin Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumChassis_6_Recipe",
+   "name": "Assault Ornithopter Chassis Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumHullFront_6_Recipe",
+   "name": "Assault Ornithopter Cockpit Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumEngine_6_Recipe",
+   "name": "Assault Ornithopter Engine Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumGenerator_6_Recipe",
+   "name": "Assault Ornithopter Generator Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_T6MediumOrnithopter",
+   "name": "Assault Ornithopter Mk6 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": [
+    "RCP_OrnithopterMediumChassis_6_Recipe",
+    "RCP_OrnithopterMediumGenerator_6_Recipe",
+    "RCP_OrnithopterMediumEngine_6_Recipe",
+    "RCP_OrnithopterMediumLocomotion_6_Recipe",
+    "RCP_OrnithopterMediumHull_6_Recipe",
+    "RCP_OrnithopterMediumHullFront_6_Recipe",
+    "RCP_OrnithopterMediumHullBack_6_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_OrnithopterMediumLauncher_6_Recipe",
+   "name": "Assault Ornithopter Rocket Launcher Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumHullBack_6_Recipe",
+   "name": "Assault Ornithopter Tail Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumBoost_6_Recipe",
+   "name": "Assault Ornithopter Thruster Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumLocomotion_6_Recipe",
+   "name": "Assault Ornithopter Wing Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyBoost_6_Recipe",
+   "name": "Buggy Booster Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyChassis_6_Recipe",
+   "name": "Buggy Chassis Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyMining_6_Recipe",
+   "name": "Buggy Cutteray Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyEngine_6_Recipe",
+   "name": "Buggy Engine Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullFront_6_Recipe",
+   "name": "Buggy Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Buggy6",
+   "name": "Buggy Mk6 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_BuggyHullFront_6_Recipe",
+    "RCP_BuggyHullBack_6_Recipe",
+    "RCP_BuggyChassis_6_Recipe",
+    "RCP_BuggyGenerator_6_Recipe",
+    "RCP_BuggyEngine_6_Recipe",
+    "RCP_BuggyLocomotion_6_Recipe",
+    "RCP_BuggyHullBackExtra_6_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_BuggyGenerator_6_Recipe",
+   "name": "Buggy PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBack_6_Recipe",
+   "name": "Buggy Rear Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyLauncher_6_Recipe",
+   "name": "Buggy Rocket Launcher Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyInventory_6_Recipe",
+   "name": "Buggy Storage Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyLocomotion_6_Recipe",
+   "name": "Buggy Tread Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBackExtra_6_Recipe",
+   "name": "Buggy Utility Rear Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_ContainerVehicle_Recipe",
+   "name": "Carrier Ornithopter Cargo Container",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterTrnspChassisRecipe",
+   "name": "Carrier Ornithopter Chassis Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TransportOrniEngine_Recipe",
+   "name": "Carrier Ornithopter Engine Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TransportOrniPowerUnitRecipe",
+   "name": "Carrier Ornithopter Generator Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterTrnspCockpitRecipe",
+   "name": "Carrier Ornithopter Main Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_TransportOrnithopter",
+   "name": "Carrier Ornithopter Mk6 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_OrnithopterTrnspCockpitRecipe",
+    "RCP_OrnithopterTrnspChassisRecipe",
+    "RCP_TransportOrniEngine_Recipe",
+    "RCP_TransportOrniPowerUnitRecipe",
+    "RCP_OrnithopterTrnspBodyRecipe",
+    "RCP_OrnithopterTrnspTailRecipe",
+    "RCP_OrnithopterTrnspWingsRecipe"
+   ]
+  },
+  {
+   "key": "RCP_OrnithopterTrnspBodyRecipe",
+   "name": "Carrier Ornithopter Side Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterTrnspTailRecipe",
+   "name": "Carrier Ornithopter Tail Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_Vehicle_TransportOrniChoamThruster1_Recipe",
+   "name": "Carrier Ornithopter Thruster Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterTrnspWingsRecipe",
+   "name": "Carrier Ornithopter Wing Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Tank",
+   "name": "Regis CHOAM Tank Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_TankBodyRecipe",
+    "RCP_TankChassisRecipe",
+    "RCP_TankCockpitRecipe",
+    "RCP_TankEngine_Recipe",
+    "RCP_TankPSURecipe",
+    "RCP_TankTreadsRecipe"
+   ]
+  },
+  {
+   "key": "RCP_TankChassisRecipe",
+   "name": "Regis Tank Chassis",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TankCockpitRecipe",
+   "name": "Regis Tank Cockpit",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TankEngine_Recipe",
+   "name": "Regis Tank Engine",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TankBodyRecipe",
+   "name": "Regis Tank Hull",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TankPSURecipe",
+   "name": "Regis Tank Power Supply Unit",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_TankTreadsRecipe",
+   "name": "Regis Tank Tread",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeBoost_6_Recipe",
+   "name": "Sandbike Booster Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeChassis_6_Recipe",
+   "name": "Sandbike Chassis Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeEngine_6_Recipe",
+   "name": "Sandbike Engine Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeHull_6_Recipe",
+   "name": "Sandbike Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Sandbike6",
+   "name": "Sandbike Mk6 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_SandbikeHull_6_Recipe",
+    "RCP_SandbikeChassis_6_Recipe",
+    "RCP_SandbikeGenerator_6_Recipe",
+    "RCP_SandbikeEngine_6_Recipe",
+    "RCP_SandbikeLocomotion_6_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_SandbikeGenerator_6_Recipe",
+   "name": "Sandbike PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeLocomotion_6_Recipe",
+   "name": "Sandbike Tread Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandCrawlerCockpitRecipe",
+   "name": "Sandcrawler Cabin Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandCrawlerBodyRecipe",
+   "name": "Sandcrawler Centrifuge Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandCrawlerChassisRecipe",
+   "name": "Sandcrawler Chassis Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandcrawlerEngine_Recipe",
+   "name": "Sandcrawler Engine Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Sandcrawler",
+   "name": "Sandcrawler Mk6 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_SandCrawlerBodyRecipe",
+    "RCP_SandCrawlerChassisRecipe",
+    "RCP_SandcrawlerEngine_Recipe",
+    "RCP_SandCrawlerHeaderRecipe",
+    "RCP_PowerUnitMediumRecipe",
+    "RCP_SandCrawlerTreadsRecipe",
+    "RCP_SandCrawlerCockpitRecipe"
+   ]
+  },
+  {
+   "key": "RCP_PowerUnitMediumRecipe",
+   "name": "Sandcrawler PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandCrawlerTreadsRecipe",
+   "name": "Sandcrawler Tread Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_SandCrawlerHeaderRecipe",
+   "name": "Sandcrawler Vacuum Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightChassis_6_Recipe",
+   "name": "Scout Ornithopter Chassis Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightHullFront_6_Recipe",
+   "name": "Scout Ornithopter Cockpit Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightEngine_6_Recipe",
+   "name": "Scout Ornithopter Engine Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightGenerator_6_Recipe",
+   "name": "Scout Ornithopter Generator Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightHullBack_6_Recipe",
+   "name": "Scout Ornithopter Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_T6LightOrnithopter",
+   "name": "Scout Ornithopter Mk6 Assembly",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": [
+    "RCP_OrnithopterLightChassis_6_Recipe",
+    "RCP_OrnithopterLightLocomotion_6_Recipe",
+    "RCP_OrnithopterLightGenerator_6_Recipe",
+    "RCP_OrnithopterLightEngine_6_Recipe",
+    "RCP_OrnithopterLightHullFront_6_Recipe",
+    "RCP_OrnithopterLightHullBack_6_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_OrnithopterLightLauncher_6_Recipe",
+   "name": "Scout Ornithopter Rocket Launcher Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightBoost_6_Recipe",
+   "name": "Scout Ornithopter Thruster Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightLocomotion_6_Recipe",
+   "name": "Scout Ornithopter Wing Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 6,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_BodyFluidExtractor_2h_tier6_Recipe",
+   "name": "Blood Extractor Mk6",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_T6Stillsuit",
+   "name": "CHOAM Stillsuit",
+   "kind": "Set",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_T6_Stillsuit_ChoamTop_Recipe",
+    "RCP_T6_Stillsuit_ChoamBoots_Recipe",
+    "RCP_T6_Stillsuit_ChoamGloves_Recipe",
+    "RCP_T6_Stillsuit_ChoamMask_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T6_Stillsuit_ChoamTop_Recipe",
+   "name": "CHOAM Stillsuit Body",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Stillsuit_ChoamBoots_Recipe",
+   "name": "CHOAM Stillsuit Boots",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Stillsuit_ChoamGloves_Recipe",
+   "name": "CHOAM Stillsuit Gloves",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Stillsuit_ChoamMask_Recipe",
+   "name": "CHOAM Stillsuit Mask",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_DewReaper_1h_Tier6_Recipe",
+   "name": "Dew Reaper Mk6",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_DewReaper_2h_Tier6_Recipe",
+   "name": "Dew Scythe Mk6",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Literjon_T6_Recipe",
+   "name": "Literjon Mk6",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_T6_Bloodsack_T6_Recipe",
+   "name": "Massive Blood Sack",
+   "kind": "Schematic",
+   "category": "WaterDiscipline",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  }
+ ]
+}

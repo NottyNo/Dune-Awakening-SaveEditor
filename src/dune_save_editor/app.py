@@ -12,8 +12,21 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from dune_save_editor import __version__
 from dune_save_editor.catalog import CatalogItem, default_item_stats, load_catalog
+from dune_save_editor.dialogs import BackupsDialog, ModsDialog, ScrollFrame, tip
+from dune_save_editor.loadouts import (
+    load_augment_catalog,
+    restore_backup,
+)
 from dune_save_editor.quests import QuestNode, load_quest_catalog, quest_completion_plan
+from dune_save_editor.research import (
+    CATEGORY_LABELS,
+    RESEARCH_CATEGORIES,
+    TIER_LABELS,
+    ResearchNode,
+    load_research_catalog,
+)
 from dune_save_editor.save_file import DuneSave, Inventory, InventoryItem, SaveError
+from dune_save_editor.specialization import load_specialization_catalog, total_bonuses
 from dune_save_editor.stats import (
     CHARACTER_STATS,
     SPECIALIZATION_TRACKS,
@@ -39,6 +52,8 @@ DARK_COLORS = {
 
 ASSET_DIRECTORY = Path(__file__).with_name("assets")
 ALL_CATEGORIES = "All categories"
+ALL_GRADES = "All grades"
+RESEARCH_CATEGORY_LABELS = tuple(CATEGORY_LABELS.get(name, name) for name in RESEARCH_CATEGORIES)
 CATALOG_COLUMN_DEFINITIONS = (
     ("name", "Name", 190),
     ("template", "Template ID", 170),
@@ -58,6 +73,13 @@ INVENTORY_COLUMN_DEFINITIONS = (
     ("weight", "Unit Weight", 78),
     ("total_weight", "Stack Weight", 85),
 )
+
+
+def grade_matches(selection: str, quality_level: int) -> bool:
+    """True when a grade filter choice ('All grades', 'Base (0)', '1'..'5') allows the level."""
+    if selection == ALL_GRADES:
+        return True
+    return quality_level == (0 if selection.startswith("Base") else int(selection))
 
 
 def _display_number(value: float) -> str:
@@ -154,7 +176,7 @@ class SaveEditorApp:
         self.root = root
         self.root.title(f"Dune: Awakening Save Editor — v{__version__}")
         self.root.geometry("1220x760")
-        self.root.minsize(980, 620)
+        self.root.minsize(640, 420)
         self._configure_theme()
         self.app_icon_image: tk.PhotoImage | None = None
         self.toolbar_logo_image: tk.PhotoImage | None = None
@@ -178,6 +200,13 @@ class SaveEditorApp:
             ALL_CATEGORIES,
             *sorted({item.category for item in self.catalog}, key=str.casefold),
         )
+        self.augment_catalog = load_augment_catalog()
+        self.specialization_catalog = load_specialization_catalog()
+        self.research_catalog = load_research_catalog()
+        self.catalog_grade = tk.StringVar(value=ALL_GRADES)
+        self.inventory_category = tk.StringVar(value=ALL_CATEGORIES)
+        self.inventory_grade = tk.StringVar(value=ALL_GRADES)
+        self.grade_choices = (ALL_GRADES, "Base (0)", "1", "2", "3", "4", "5")
         self.quests = load_quest_catalog()
         self.quest_by_id = {quest.node_id: quest for quest in self.quests}
         self.quest_rows: dict[str, QuestNode] = {}
@@ -455,6 +484,10 @@ class SaveEditorApp:
             style="Accent.TButton",
         )
         self.save_button.pack(side=tk.LEFT, padx=(8, 0))
+        backups_button = ttk.Button(toolbar, text="Backups...", command=self.show_backups)
+        backups_button.pack(side=tk.LEFT, padx=(8, 0))
+        tip(backups_button, "Every save makes a backup first. Use this to restore an earlier one.")
+        tip(self.save_button, "Writes your edits to the save. A backup is made automatically.")
         ttk.Label(toolbar, textvariable=self.path_text).pack(side=tk.LEFT, padx=14)
         ttk.Label(
             toolbar,
@@ -476,22 +509,19 @@ class SaveEditorApp:
         self.navigation = ttk.Notebook(self.root)
         self.navigation.pack(fill=tk.BOTH, expand=True, padx=10)
 
-        inventory_page = ttk.Frame(self.navigation)
-        stats_page = ttk.Frame(self.navigation, padding=12)
-        specializations_page = ttk.Frame(self.navigation, padding=12)
-        factions_page = ttk.Frame(self.navigation, padding=12)
-        quests_page = ttk.Frame(self.navigation, padding=8)
-        self.navigation.add(inventory_page, text="Inventories")
-        self.navigation.add(stats_page, text="Character Statistics")
-        self.navigation.add(specializations_page, text="Specializations & Level")
-        self.navigation.add(factions_page, text="Faction Reputation")
-        self.navigation.add(quests_page, text="Quests")
-
-        self._build_inventory_page(inventory_page)
-        self._build_stats_page(stats_page)
-        self._build_specializations_page(specializations_page)
-        self._build_factions_page(factions_page)
-        self._build_quests_page(quests_page)
+        pages = (
+            ("Inventories", 0, (1000, 520), self._build_inventory_page),
+            ("Character Statistics", 12, None, self._build_stats_page),
+            ("Specializations & Level", 12, None, self._build_specializations_page),
+            ("Faction Reputation", 12, None, self._build_factions_page),
+            ("Quests", 8, (900, 520), self._build_quests_page),
+            ("Research", 8, (900, 520), self._build_unlocks_page),
+        )
+        for title, padding, min_size, build in pages:
+            # Each page scrolls like a web page when the window is smaller than its content.
+            page = ScrollFrame(self.navigation, DARK_COLORS["background"], padding, min_size)
+            self.navigation.add(page, text=title)
+            build(page.body)
 
         status = ttk.Label(
             self.root,
@@ -552,9 +582,47 @@ class SaveEditorApp:
         entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(6, 0))
         self.inventory_search.trace_add("write", lambda *_: self._populate_inventory())
 
+        inv_filter2 = ttk.Frame(left)
+        inv_filter2.pack(fill=tk.X, pady=(0, 6))
+        ttk.Label(inv_filter2, text="Category:").pack(side=tk.LEFT)
+        inv_category_box = ttk.Combobox(
+            inv_filter2,
+            textvariable=self.inventory_category,
+            values=self.catalog_categories,
+            state="readonly",
+            width=18,
+        )
+        inv_category_box.pack(side=tk.LEFT, padx=(6, 10))
+        ttk.Label(inv_filter2, text="Grade:").pack(side=tk.LEFT)
+        inv_grade_box = ttk.Combobox(
+            inv_filter2,
+            textvariable=self.inventory_grade,
+            values=self.grade_choices,
+            state="readonly",
+            width=10,
+        )
+        inv_grade_box.pack(side=tk.LEFT, padx=6)
+        for box in (inv_category_box, inv_grade_box):
+            box.bind("<<ComboboxSelected>>", lambda _event: self._populate_inventory())
+        tip(inv_grade_box, "Show only items of one grade (tier).")
+
         inv_actions = ttk.Frame(left)
         inv_actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(8, 0))
-        ttk.Button(inv_actions, text="Change Quantity", command=self.edit_quantity).pack(fill=tk.X)
+        quantity_button = ttk.Button(
+            inv_actions, text="Change Quantity (all selected)", command=self.edit_quantity
+        )
+        quantity_button.pack(fill=tk.X)
+        tip(quantity_button, "Hold Ctrl or Shift to select several stacks, then set one quantity.")
+        fill_button = ttk.Button(
+            inv_actions, text="Fill Selected to Max Stack", command=self.fill_to_max_stack
+        )
+        fill_button.pack(fill=tk.X, pady=(6, 0))
+        tip(fill_button, "Raises every selected stack to its maximum stack size.")
+        mods_button = ttk.Button(
+            inv_actions, text="Mods & Loadouts (weapon/armor)...", command=self.edit_mods
+        )
+        mods_button.pack(fill=tk.X, pady=(6, 0))
+        tip(mods_button, "Attach Grade 1-5 mods to the selected weapon or armor, or use a preset.")
         ttk.Button(inv_actions, text="Change Durability", command=self.edit_durability).pack(
             fill=tk.X, pady=(6, 0)
         )
@@ -567,7 +635,9 @@ class SaveEditorApp:
         inventory_table.pack(fill=tk.BOTH, expand=True)
         inventory_table.columnconfigure(0, weight=1)
         inventory_table.rowconfigure(0, weight=1)
-        self.inventory_tree = ttk.Treeview(inventory_table, columns=inv_columns, show="headings")
+        self.inventory_tree = ttk.Treeview(
+            inventory_table, columns=inv_columns, show="headings", selectmode="extended"
+        )
         for column, label, width in INVENTORY_COLUMN_DEFINITIONS:
             self.inventory_tree.heading(
                 column, text=label, command=lambda c=column: self._sort_tree(self.inventory_tree, c)
@@ -610,6 +680,18 @@ class SaveEditorApp:
         )
         category_box.pack(side=tk.LEFT, padx=(6, 10))
         category_box.bind("<<ComboboxSelected>>", lambda _event: self._populate_catalog())
+        ttk.Label(category_row, text="Grade:").pack(side=tk.LEFT)
+        grade_box = ttk.Combobox(
+            category_row,
+            textvariable=self.catalog_grade,
+            values=self.grade_choices,
+            state="readonly",
+            width=10,
+        )
+        grade_box.pack(side=tk.LEFT, padx=(6, 10))
+        grade_box.bind("<<ComboboxSelected>>", lambda _event: self._populate_catalog())
+        tip(category_box, "Show only one kind of item, such as Weapons or Armor.")
+        tip(grade_box, "Grade is the item tier (1-5). 'Base' is the ungraded version.")
         self.catalog_columns_button = ttk.Menubutton(category_row, text="Columns")
         self.catalog_columns_button.pack(side=tk.LEFT)
         self.catalog_columns_menu = tk.Menu(
@@ -733,6 +815,13 @@ class SaveEditorApp:
             self.stat_variables[definition.key] = variable
             self.stat_widgets[definition.key] = widget
 
+        overview = ttk.Labelframe(content, text="Save overview (read-only)", padding=10)
+        slot = len(group_order)
+        overview.grid(row=slot // 2, column=slot % 2, sticky="nsew", padx=5, pady=5)
+        overview.columnconfigure(1, weight=1)
+        self.overview_frame = overview
+        tip(overview, "Facts read from your save. Edit them on the other pages.")
+
         ttk.Button(
             parent,
             text="Apply Character Statistics",
@@ -764,12 +853,226 @@ class SaveEditorApp:
             ttk.Entry(table, textvariable=level, width=18).grid(
                 row=row, column=2, padx=(12, 0), pady=5
             )
+        tools = ttk.Frame(parent)
+        tools.pack(fill=tk.X, pady=(10, 0))
+        max_button = ttk.Button(tools, text="Fill Level 100", command=self.max_specializations)
+        max_button.pack(side=tk.LEFT)
+        tip(max_button, "Sets every track to level 100 with the XP the game needs for it.")
+        sync_button = ttk.Button(
+            tools, text="Match XP to Level", command=self.sync_specialization_xp
+        )
+        sync_button.pack(side=tk.LEFT, padx=8)
+        tip(
+            sync_button,
+            "Fills each XP box with the exact XP the game needs for the level you typed, so "
+            "XP and level agree.",
+        )
+        ttk.Label(tools, text="Preview perks at level:").pack(side=tk.LEFT, padx=(24, 4))
+        self.preview_level = tk.IntVar(value=100)
+        preview = ttk.Spinbox(
+            tools, from_=0, to=100, width=5, textvariable=self.preview_level,
+            command=self._populate_perk_overview,
+        )  # fmt: skip
+        preview.pack(side=tk.LEFT)
+        preview.bind("<KeyRelease>", lambda _e: self._populate_perk_overview())
+        tip(preview, "Shows the passive bonuses and perks every specialization has at this level.")
+        self.perk_tree = ttk.Treeview(
+            parent, columns=("level", "cost", "owned"), height=12, selectmode="extended"
+        )
+        self.perk_sort = ("cost", False)
+        for column, label in (
+            ("#0", "Specialization / bonus / perk"),
+            ("level", "Unlocks at"),
+            ("cost", "Points"),
+            ("owned", "Unlocked"),
+        ):
+            self.perk_tree.heading(column, text=label, command=lambda c=column: self._sort_perks(c))
+        self.perk_labels = {
+            "#0": "Specialization / bonus / perk",
+            "level": "Unlocks at",
+            "cost": "Points",
+            "owned": "Unlocked",
+        }
+        self.perk_rows: dict[str, tuple[str, ...]] = {}
+        self.perk_tree.column("#0", width=520)
+        for column in ("level", "cost", "owned"):
+            self.perk_tree.column(column, width=80, stretch=False, anchor=tk.CENTER)
         ttk.Button(
             parent,
             text="Apply Specializations",
             command=self.apply_specializations,
             style="Accent.TButton",
-        ).pack(anchor=tk.E, pady=(12, 0))
+        ).pack(side=tk.BOTTOM, anchor=tk.E, pady=(4, 0))
+        perk_actions = ttk.Frame(parent)
+        perk_actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(0, 8))
+        for text, command, hint in (
+            (
+                "Unlock Selected Perk",
+                self.unlock_selected_perks,
+                "Select a perk (or a whole specialization) below. Costs no skill points.",
+            ),
+            (
+                "Unlock All Perks Up To Preview Level",
+                lambda: self.unlock_perks(upto_preview=True),
+                "Unlocks every perk of all five specializations at or below the preview level.",
+            ),
+            ("Unlock All Perks", self.unlock_perks, "Unlocks all 205 perks."),
+        ):
+            button = ttk.Button(perk_actions, text=text, command=command)
+            button.pack(side=tk.LEFT, padx=(0, 8))
+            tip(button, hint)
+        self.perk_tree.pack(fill=tk.BOTH, expand=True, pady=(8, 0))
+        tip(
+            self.perk_tree,
+            "Per specialization: passive bonuses at the preview level, the total of all perk "
+            "bonuses up to that level, and each perk. 'Bought' is read from your save and is "
+            "not edited here.",
+        )
+
+    def _build_unlocks_page(self, parent: ttk.Frame) -> None:
+        ttk.Label(
+            parent,
+            text=(
+                "The Research tree: every schematic, building and set you can research with Intel "
+                "Points. Unlocking adds it to your research as already purchased and does not "
+                "spend Intel Points. Items found as unique drops are not part of this tree."
+            ),
+            wraplength=950,
+        ).pack(anchor=tk.W, pady=(0, 8))
+        filters = ttk.Frame(parent)
+        filters.pack(fill=tk.X, pady=(0, 6))
+        self.research_search = tk.StringVar()
+        self.research_category = tk.StringVar(value=ALL_CATEGORIES)
+        self.research_tier = tk.StringVar(value="All tiers")
+        self.research_status = tk.StringVar(value="All states")
+        ttk.Label(filters, text="Search:").pack(side=tk.LEFT)
+        search = ttk.Entry(filters, textvariable=self.research_search)
+        search.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(6, 10))
+        tip(search, "Filter the research list by name.")
+        self.research_search.trace_add("write", lambda *_: self._populate_research())
+        choices = (
+            (self.research_category, (ALL_CATEGORIES, *RESEARCH_CATEGORY_LABELS), 16),
+            (self.research_tier, ("All tiers", *TIER_LABELS.values()), 20),
+            (self.research_status, ("All states", "Not unlocked", "Unlocked"), 13),
+        )
+        for variable, values, width in choices:
+            box = ttk.Combobox(
+                filters, textvariable=variable, values=values, state="readonly", width=width
+            )
+            box.pack(side=tk.LEFT, padx=(0, 6))
+            box.bind("<<ComboboxSelected>>", lambda _event: self._populate_research())
+        actions = ttk.Frame(parent)
+        actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(8, 0))
+        self.research_count = tk.StringVar()
+        ttk.Label(actions, textvariable=self.research_count, style="Muted.TLabel").pack(
+            side=tk.RIGHT
+        )
+        selected_button = ttk.Button(
+            actions, text="Unlock Selected", command=self.unlock_selected_research
+        )
+        selected_button.pack(side=tk.LEFT)
+        tip(
+            selected_button,
+            "Hold Ctrl or Shift to pick several. Unlocking a Set also unlocks its items.",
+        )
+        shown_button = ttk.Button(
+            actions,
+            text="Unlock Everything Shown",
+            command=self.unlock_shown_research,
+            style="Accent.TButton",
+        )
+        shown_button.pack(side=tk.LEFT, padx=8)
+        tip(shown_button, "Unlocks every row the filters currently show, for example a whole tier.")
+        columns = ("name", "kind", "category", "tier", "cost", "state")
+        self.research_tree = ttk.Treeview(
+            parent, columns=columns, show="headings", selectmode="extended"
+        )
+        for column, label, width in (
+            ("name", "Name", 280),
+            ("kind", "Type", 80),
+            ("category", "Category", 120),
+            ("tier", "Tier", 150),
+            ("cost", "Intel Cost", 80),
+            ("state", "Status", 100),
+        ):
+            self.research_tree.heading(
+                column,
+                text=label,
+                command=lambda c=column: self._sort_tree(self.research_tree, c),
+            )
+            self.research_tree.column(column, width=width, stretch=column == "name")
+        scroll = ttk.Scrollbar(parent, orient=tk.VERTICAL, command=self.research_tree.yview)
+        self.research_tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        self.research_tree.pack(fill=tk.BOTH, expand=True)
+        self.research_rows: dict[str, ResearchNode] = {}
+        self.research_state: dict[str, str] = {}
+
+    def _populate_research(self) -> None:
+        self.research_tree.delete(*self.research_tree.get_children())
+        self.research_rows.clear()
+        needle = self.research_search.get().strip().casefold()
+        category = self.research_category.get()
+        tier = self.research_tier.get()
+        status = self.research_status.get()
+        for node in self.research_catalog:
+            unlocked = self.research_state.get(node.key) == "Purchased"
+            if (
+                (needle and needle not in node.name.casefold())
+                or (category != ALL_CATEGORIES and node.category_label != category)
+                or (tier != "All tiers" and TIER_LABELS[node.tier] != tier)
+                or (status == "Unlocked" and not unlocked)
+                or (status == "Not unlocked" and unlocked)
+            ):
+                continue
+            row = self.research_tree.insert(
+                "",
+                tk.END,
+                values=(
+                    node.name,
+                    node.kind,
+                    node.category_label,
+                    TIER_LABELS[node.tier],
+                    node.cost,
+                    "Unlocked" if unlocked else "Not unlocked",
+                ),
+            )
+            self.research_rows[row] = node
+        self.research_count.set(
+            f"Showing {len(self.research_rows):,} of {len(self.research_catalog):,}"
+        )
+        self._sort_tree(self.research_tree)
+
+    def _refresh_research(self) -> None:
+        if self.save and self.player_row_id is not None:
+            self.research_state = self.save.research_states(self.player_row_id)
+        self._populate_research()
+
+    def _unlock_research(self, nodes: list[ResearchNode]) -> None:
+        if not self.save or self.player_row_id is None or not nodes:
+            return
+        keys = [key for node in nodes for key in (node.key, *node.members)]
+        try:
+            changed = self.save.unlock_research(self.player_row_id, keys)
+        except SaveError as exc:
+            messagebox.showerror("Could not unlock research", str(exc))
+            return
+        self._refresh_research()
+        self.status_text.set(f"Unlocked {changed} research entries (not saved yet)")
+
+    def unlock_selected_research(self) -> None:
+        nodes = [self.research_rows[row] for row in self.research_tree.selection()]
+        if not nodes:
+            messagebox.showinfo("Select research", "Select one or more rows first.")
+            return
+        self._unlock_research(nodes)
+
+    def unlock_shown_research(self) -> None:
+        nodes = list(self.research_rows.values())
+        if nodes and messagebox.askyesno(
+            "Unlock everything shown?", f"Unlock all {len(nodes)} rows currently shown?"
+        ):
+            self._unlock_research(nodes)
 
     def _build_factions_page(self, parent: ttk.Frame) -> None:
         ttk.Label(
@@ -1159,8 +1462,10 @@ class SaveEditorApp:
             initialdir=self._suggested_save_dir(),
             filetypes=(("Dune save", "*.db"), ("All files", "*.*")),
         )
-        if not filename:
-            return
+        if filename:
+            self._open_path(filename)
+
+    def _open_path(self, filename: str | Path) -> None:
         try:
             opened = DuneSave.open(filename)
             players = opened.players()
@@ -1186,6 +1491,7 @@ class SaveEditorApp:
         self._populate_specializations()
         self._populate_factions()
         self._populate_quests()
+        self._refresh_research()
         self.status_text.set(
             f"Opened {opened.path.name} — player {players[0].character_name} — "
             f"{len(carried)} carried and {len(vehicles)} vehicle storage inventories"
@@ -1222,9 +1528,22 @@ class SaveEditorApp:
         self._populate_inventory()
         self.status_text.set(f"Editing {self._inventory_label(inventory)}")
 
+    def _populate_overview(self) -> None:
+        for child in self.overview_frame.winfo_children():
+            child.destroy()
+        if not self.save or self.player_row_id is None:
+            return
+        overview = self.save.character_overview(self.player_row_id)
+        for row, (label, value) in enumerate(overview.items()):
+            ttk.Label(self.overview_frame, text=label).grid(row=row, column=0, sticky=tk.W, pady=2)
+            ttk.Label(self.overview_frame, text=value, style="Muted.TLabel").grid(
+                row=row, column=1, sticky=tk.E, padx=(12, 0), pady=2
+            )
+
     def _populate_stats(self) -> None:
         if not self.save or self.player_row_id is None:
             return
+        self._populate_overview()
         values = self.save.character_stats(self.player_row_id)
         self.available_stat_keys.clear()
         for definition in CHARACTER_STATS:
@@ -1247,9 +1566,106 @@ class SaveEditorApp:
             else:
                 variable.set(str(value))
 
+    def max_specializations(self) -> None:
+        for (_track_type, name), (xp, level) in zip(
+            SPECIALIZATION_TRACKS, self.specialization_variables.values(), strict=True
+        ):
+            track = self.specialization_catalog[name]
+            xp.set(str(track.xp_for_level(track.max_level)))
+            level.set(str(track.max_level))
+
+    def sync_specialization_xp(self) -> None:
+        for (_track_type, name), (xp, level) in zip(
+            SPECIALIZATION_TRACKS, self.specialization_variables.values(), strict=True
+        ):
+            try:
+                value = float(level.get())
+            except ValueError:
+                continue
+            xp.set(str(self.specialization_catalog[name].xp_for_level(int(value))))
+
+    def _sort_perks(self, column: str) -> None:
+        reverse = self.perk_sort == (column, False)
+        self.perk_sort = (column, reverse)
+        self._populate_perk_overview()
+
+    def _preview(self) -> int:
+        try:
+            return max(0, min(100, int(self.preview_level.get())))
+        except (tk.TclError, ValueError):
+            return 100
+
+    def _populate_perk_overview(self) -> None:
+        self.perk_tree.delete(*self.perk_tree.get_children())
+        self.perk_rows.clear()
+        level = self._preview()
+        owned = (
+            self.save.purchased_keystones(self.player_row_id)
+            if self.save and self.player_row_id is not None
+            else set()
+        )
+        column, reverse = self.perk_sort
+        keys = {
+            "#0": lambda perk: ", ".join(perk.effects).casefold(),
+            "level": lambda perk: (perk.level, perk.cost),
+            "cost": lambda perk: (perk.cost, perk.level),
+            "owned": lambda perk: (perk.perk_id in owned, perk.cost),
+        }
+        for column_id, label in self.perk_labels.items():
+            arrow = (" ▼" if reverse else " ▲") if column_id == column else ""
+            self.perk_tree.heading(column_id, text=label + arrow)
+        for _track_type, name in SPECIALIZATION_TRACKS:
+            track = self.specialization_catalog[name]
+            unlocked = sorted(track.perks_up_to(level), key=keys[column], reverse=reverse)
+            root = self.perk_tree.insert(
+                "", tk.END, text=name, values=("", sum(p.cost for p in unlocked), ""), open=True
+            )
+            self.perk_rows[root] = tuple(p.perk_id for p in unlocked)
+            for passive in track.passives:
+                self.perk_tree.insert(root, tk.END, text="Passive: " + passive.text_at(level))
+            totals = self.perk_tree.insert(root, tk.END, text="Total from perks:", open=True)
+            for text in total_bonuses(unlocked):
+                self.perk_tree.insert(totals, tk.END, text=text)
+            for perk in unlocked:
+                row = self.perk_tree.insert(
+                    root,
+                    tk.END,
+                    text=", ".join(perk.effects),
+                    values=(perk.level, perk.cost, "yes" if perk.perk_id in owned else ""),
+                )
+                self.perk_rows[row] = (perk.perk_id,)
+
+    def unlock_perks(self, upto_preview: bool = False) -> None:
+        level = self._preview() if upto_preview else 100
+        names = [
+            perk.perk_id
+            for track in self.specialization_catalog.values()
+            for perk in track.perks_up_to(level)
+        ]
+        self._unlock_perk_ids(names)
+
+    def unlock_selected_perks(self) -> None:
+        names = [name for row in self.perk_tree.selection() for name in self.perk_rows.get(row, ())]
+        if not names:
+            messagebox.showinfo("Select a perk", "Select one or more perks first.")
+            return
+        self._unlock_perk_ids(names)
+
+    def _unlock_perk_ids(self, names: list[str]) -> None:
+        if not self.save or self.player_row_id is None:
+            return
+        try:
+            added = self.save.unlock_keystones(self.player_row_id, list(dict.fromkeys(names)))
+        except SaveError as exc:
+            messagebox.showerror("Could not unlock perks", str(exc))
+            return
+        self._populate_perk_overview()
+        self.status_text.set(f"Unlocked {added} perks (not saved yet)")
+
     def _populate_specializations(self) -> None:
         if not self.save or self.player_row_id is None:
             return
+        self._populate_perk_overview()
         for specialization in self.save.specializations(self.player_row_id):
             xp, level = self.specialization_variables[specialization.track_type]
             xp.set(str(specialization.xp_amount))
@@ -1374,6 +1790,11 @@ class SaveEditorApp:
             if needle and needle not in f"{name} {record.template_id}".casefold():
                 continue
             category = catalog_item.category if catalog_item else ""
+            selected_category = self.inventory_category.get()
+            if selected_category != ALL_CATEGORIES and category != selected_category:
+                continue
+            if not grade_matches(self.inventory_grade.get(), record.quality_level):
+                continue
             weight = catalog_item.item_size if catalog_item else None
             row_id = self.inventory_tree.insert(
                 "",
@@ -1404,6 +1825,7 @@ class SaveEditorApp:
             for choice in self.catalog_choices
             if (not needle or needle in choice.search_text)
             and (selected_category == ALL_CATEGORIES or choice.item.category == selected_category)
+            and grade_matches(self.catalog_grade.get(), choice.quality_level)
         ]
         key_functions = {
             "name": lambda choice: (
@@ -1561,34 +1983,87 @@ class SaveEditorApp:
         grade_text = f", Grade {grade}" if grade else ""
         self.status_text.set(f"Added {quantity} × {item.display_name}{grade_text} (not saved yet)")
 
+    def _selected_inventory_items(self) -> list[InventoryItem]:
+        return [
+            self.inventory_rows[row_id]
+            for row_id in self.inventory_tree.selection()
+            if row_id in self.inventory_rows
+        ]
+
+    def _max_stack(self, record: InventoryItem) -> int:
+        catalog_item = catalog_item_for_template(self.catalog_by_id, record.template_id)
+        return catalog_item.max_stack_size if catalog_item else 1_000_000
+
+    def _set_quantities(self, targets: list[tuple[InventoryItem, int]]) -> None:
+        changed = 0
+        for record, value in targets:
+            if value == record.stack_size:
+                continue
+            if not self._volume_allowed(record.template_id, value, replacing=record):
+                break
+            try:
+                self.save.update_stack_size(record.item_id, value)
+            except SaveError as exc:
+                messagebox.showerror("Could not change quantity", str(exc))
+                break
+            changed += 1
+        self._populate_inventory()
+        self.status_text.set(f"Changed quantity on {changed} stack(s) (not saved yet)")
+
     def edit_quantity(self) -> None:
         if not self.save:
             return
-        record = self._selected_inventory_item()
-        if not record:
-            messagebox.showinfo("Select an item", "Select an inventory stack first.")
+        records = self._selected_inventory_items()
+        if not records:
+            messagebox.showinfo("Select an item", "Select one or more inventory stacks first.")
             return
-        catalog_item = catalog_item_for_template(self.catalog_by_id, record.template_id)
-        maximum = catalog_item.max_stack_size if catalog_item else 1_000_000
+        maximum = min(self._max_stack(record) for record in records)
+        label = records[0].template_id if len(records) == 1 else f"{len(records)} stacks"
         value = simpledialog.askinteger(
             "Change quantity",
-            f"New quantity for {record.template_id} (maximum {maximum}):",
-            initialvalue=record.stack_size,
+            f"New quantity for {label} (maximum {maximum}):",
+            initialvalue=min(records[0].stack_size, maximum),
             minvalue=1,
             maxvalue=maximum,
             parent=self.root,
         )
-        if value is None:
+        if value is not None:
+            self._set_quantities([(record, value) for record in records])
+
+    def fill_to_max_stack(self) -> None:
+        if not self.save:
             return
-        if not self._volume_allowed(record.template_id, value, replacing=record):
+        records = self._selected_inventory_items()
+        if not records:
+            messagebox.showinfo("Select an item", "Select one or more inventory stacks first.")
             return
-        try:
-            self.save.update_stack_size(record.item_id, value)
-        except SaveError as exc:
-            messagebox.showerror("Could not change quantity", str(exc))
+        self._set_quantities([(record, self._max_stack(record)) for record in records])
+
+    def edit_mods(self) -> None:
+        if not self.save:
             return
-        self._populate_inventory()
-        self.status_text.set(f"Changed {record.template_id} quantity to {value} (not saved yet)")
+        record = self._selected_inventory_item()
+        item = catalog_item_for_template(self.catalog_by_id, record.template_id) if record else None
+        if not record or not item:
+            messagebox.showinfo("Select gear", "Select a weapon or armor piece first.")
+            return
+        if not any(tag.startswith(("Items.Holsters", "Items.Clothes")) for tag in item.tags):
+            messagebox.showinfo("No mod slots", "Only weapons and armor can hold mods.")
+            return
+
+        def names(key: str) -> str:
+            found = self.catalog_by_id.get(key.casefold())
+            return found.display_name if found else key
+
+        ModsDialog(
+            self.root,
+            self.save,
+            record,
+            item,
+            self.augment_catalog,
+            names,
+            lambda: self.status_text.set(f"Updated mods on {item.display_name} (not saved yet)"),
+        )
 
     def edit_durability(self) -> None:
         if not self.save:
@@ -1646,6 +2121,25 @@ class SaveEditorApp:
             return
         self._populate_inventory()
         self.status_text.set(f"Removed {record.template_id} (not saved yet)")
+
+    def show_backups(self) -> None:
+        if not self.save:
+            messagebox.showinfo("No save open", "Open a save first.")
+            return
+        BackupsDialog(self.root, self.save.path, self._restore_backup)
+
+    def _restore_backup(self, backup: Path) -> None:
+        if not self.save or not self._discard_allowed():
+            return
+        path = self.save.path
+        self.save.close()
+        self.save = None
+        try:
+            restore_backup(backup, path)
+        except OSError as exc:
+            messagebox.showerror("Restore failed", str(exc))
+        self._open_path(path)
+        self.status_text.set(f"Restored {backup.name}")
 
     def save_changes(self) -> None:
         if not self.save:

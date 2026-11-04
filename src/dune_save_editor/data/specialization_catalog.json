@@ -1,0 +1,2300 @@
+{
+ "format_version": 1,
+ "tracks": [
+  {
+   "name": "Combat",
+   "xp_curve": [
+    0,
+    100,
+    205,
+    315,
+    431,
+    553,
+    681,
+    816,
+    958,
+    1107,
+    1264,
+    1428,
+    1599,
+    1777,
+    1963,
+    2157,
+    2359,
+    2570,
+    2790,
+    3019,
+    3258,
+    3504,
+    3757,
+    4017,
+    4285,
+    4561,
+    4845,
+    5137,
+    5438,
+    5748,
+    6067,
+    6393,
+    6727,
+    7069,
+    7419,
+    7777,
+    8143,
+    8518,
+    8902,
+    9295,
+    9697,
+    10107,
+    10525,
+    10951,
+    11385,
+    11827,
+    12277,
+    12736,
+    13204,
+    13681,
+    14167,
+    14661,
+    15163,
+    15673,
+    16191,
+    16717,
+    17251,
+    17794,
+    18346,
+    18907,
+    19477,
+    20052,
+    20632,
+    21217,
+    21807,
+    22402,
+    23002,
+    23608,
+    24220,
+    24838,
+    25462,
+    26086,
+    26710,
+    27334,
+    27958,
+    28582,
+    29206,
+    29830,
+    30454,
+    31078,
+    31702,
+    32326,
+    32950,
+    33574,
+    34198,
+    34822,
+    35446,
+    36070,
+    36694,
+    37318,
+    37942,
+    38566,
+    39190,
+    39814,
+    40438,
+    41062,
+    41686,
+    42310,
+    42934,
+    43558,
+    44182
+   ],
+   "passives": [
+    {
+     "name": "Damage",
+     "percentage": true,
+     "decimals": 0,
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       100.0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "name": "Damage Mitigation",
+     "percentage": true,
+     "decimals": 1,
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       100.0,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "perks": [
+    {
+     "id": "Combat_CombatKeystone_SkillPoint1",
+     "level": 1,
+     "cost": 2,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint4",
+     "level": 4,
+     "cost": 2,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint8",
+     "level": 8,
+     "cost": 2,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint11",
+     "level": 11,
+     "cost": 5,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint14",
+     "level": 14,
+     "cost": 5,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint18",
+     "level": 18,
+     "cost": 5,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint21",
+     "level": 21,
+     "cost": 5,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint24",
+     "level": 24,
+     "cost": 10,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint28",
+     "level": 28,
+     "cost": 10,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint31",
+     "level": 31,
+     "cost": 10,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint34",
+     "level": 34,
+     "cost": 10,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint38",
+     "level": 38,
+     "cost": 15,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint41",
+     "level": 41,
+     "cost": 15,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint44",
+     "level": 44,
+     "cost": 15,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint48",
+     "level": 48,
+     "cost": 15,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint51",
+     "level": 51,
+     "cost": 20,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint54",
+     "level": 54,
+     "cost": 20,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint58",
+     "level": 58,
+     "cost": 20,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint61",
+     "level": 61,
+     "cost": 20,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint64",
+     "level": 64,
+     "cost": 25,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint68",
+     "level": 68,
+     "cost": 25,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint71",
+     "level": 71,
+     "cost": 25,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint74",
+     "level": 74,
+     "cost": 25,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint79",
+     "level": 79,
+     "cost": 30,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint82",
+     "level": 82,
+     "cost": 30,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint85",
+     "level": 85,
+     "cost": 30,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint89",
+     "level": 89,
+     "cost": 35,
+     "effects": [
+      "+3 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint93",
+     "level": 93,
+     "cost": 35,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint97",
+     "level": 97,
+     "cost": 35,
+     "effects": [
+      "+1 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SkillPoint100",
+     "level": 100,
+     "cost": 40,
+     "effects": [
+      "+5 Skill Points"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxHealth6",
+     "level": 6,
+     "cost": 2,
+     "effects": [
+      "+15 Max Health"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxHealth26",
+     "level": 26,
+     "cost": 10,
+     "effects": [
+      "+5 Max Health"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxHealth56",
+     "level": 56,
+     "cost": 20,
+     "effects": [
+      "+5 Max Health"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxHealth77",
+     "level": 77,
+     "cost": 30,
+     "effects": [
+      "+25 Max Health"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxHealth91",
+     "level": 91,
+     "cost": 35,
+     "effects": [
+      "+5 Max Health"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxStamina2",
+     "level": 2,
+     "cost": 2,
+     "effects": [
+      "+5 Max Stamina"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxStamina16",
+     "level": 16,
+     "cost": 5,
+     "effects": [
+      "+20 Max Stamina"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxStamina36",
+     "level": 36,
+     "cost": 15,
+     "effects": [
+      "+5 Max Stamina"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxStamina66",
+     "level": 66,
+     "cost": 25,
+     "effects": [
+      "+5 Max Stamina"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_MaxStamina95",
+     "level": 95,
+     "cost": 35,
+     "effects": [
+      "+20 Max Stamina"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_Hat",
+     "level": 75,
+     "cost": 30,
+     "effects": [
+      "Combatant's Helm Variant"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Crafting",
+   "xp_curve": [
+    0,
+    100,
+    205,
+    315,
+    431,
+    553,
+    681,
+    816,
+    958,
+    1107,
+    1264,
+    1428,
+    1599,
+    1777,
+    1963,
+    2157,
+    2359,
+    2570,
+    2790,
+    3019,
+    3258,
+    3504,
+    3757,
+    4017,
+    4285,
+    4561,
+    4845,
+    5137,
+    5438,
+    5748,
+    6067,
+    6393,
+    6727,
+    7069,
+    7419,
+    7777,
+    8143,
+    8518,
+    8902,
+    9295,
+    9697,
+    10107,
+    10525,
+    10951,
+    11385,
+    11827,
+    12277,
+    12736,
+    13204,
+    13681,
+    14167,
+    14661,
+    15163,
+    15673,
+    16191,
+    16717,
+    17251,
+    17794,
+    18346,
+    18907,
+    19477,
+    20052,
+    20632,
+    21217,
+    21807,
+    22402,
+    23002,
+    23608,
+    24220,
+    24838,
+    25462,
+    26086,
+    26710,
+    27334,
+    27958,
+    28582,
+    29206,
+    29830,
+    30454,
+    31078,
+    31702,
+    32326,
+    32950,
+    33574,
+    34198,
+    34822,
+    35446,
+    36070,
+    36694,
+    37318,
+    37942,
+    38566,
+    39190,
+    39814,
+    40438,
+    41062,
+    41686,
+    42310,
+    42934,
+    43558,
+    44182
+   ],
+   "passives": [
+    {
+     "name": "Crafted Item Durability",
+     "percentage": true,
+     "decimals": 0,
+     "points": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       100.0,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "perks": [
+    {
+     "id": "Crafting_CraftingKeystone_ArmoirAugmentSlots10",
+     "level": 10,
+     "cost": 2,
+     "effects": [
+      "+1 Garment Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_ArmoirAugmentSlots42",
+     "level": 42,
+     "cost": 15,
+     "effects": [
+      "+1 Garment Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MeleeWeaponAugmentSlots3",
+     "level": 3,
+     "cost": 2,
+     "effects": [
+      "+1 Melee Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MeleeWeaponAugmentSlots32",
+     "level": 30,
+     "cost": 10,
+     "effects": [
+      "+1 Melee Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MeleeWeaponAugmentSlots88",
+     "level": 88,
+     "cost": 35,
+     "effects": [
+      "+1 Melee Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RangedWeaponAugmentSlots1",
+     "level": 1,
+     "cost": 0,
+     "effects": [
+      "+1 Ranged Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RangedWeaponAugmentSlots33",
+     "level": 31,
+     "cost": 10,
+     "effects": [
+      "+1 Ranged Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RangedWeaponAugmentSlots87",
+     "level": 87,
+     "cost": 35,
+     "effects": [
+      "+1 Ranged Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_ConsumableBatchCrafting8",
+     "level": 8,
+     "cost": 2,
+     "effects": [
+      "+25% Batch Crafting Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingJackpot20",
+     "level": 20,
+     "cost": 5,
+     "effects": [
+      "+5% Improved Augment Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingJackpot33",
+     "level": 33,
+     "cost": 15,
+     "effects": [
+      "+2.5% Improved Augment Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingJackpot55",
+     "level": 55,
+     "cost": 20,
+     "effects": [
+      "+2.5% Improved Augment Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingJackpot78",
+     "level": 78,
+     "cost": 30,
+     "effects": [
+      "+5% Improved Augment Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingJackpot96",
+     "level": 96,
+     "cost": 35,
+     "effects": [
+      "+5% Improved Augment Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingSpeedIncrease18",
+     "level": 18,
+     "cost": 5,
+     "effects": [
+      "Crafting Speed Increase"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingSpeedIncrease93",
+     "level": 93,
+     "cost": 35,
+     "effects": [
+      "Crafting Speed Increase"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_GhostData100",
+     "level": 100,
+     "cost": 40,
+     "effects": [
+      "+15% Schematic Doubling Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_AugmentCraftingCostDecrease25",
+     "level": 25,
+     "cost": 10,
+     "effects": [
+      "-10% Augment Fabrication Cost"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingSpeedIncrease38",
+     "level": 38,
+     "cost": 15,
+     "effects": [
+      "Crafting Speed Increase"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_AugmentCraftingCostDecrease59",
+     "level": 59,
+     "cost": 20,
+     "effects": [
+      "-10% Augment Fabrication Cost"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_CraftingSpeedIncrease72",
+     "level": 72,
+     "cost": 25,
+     "effects": [
+      "Crafting Speed Increase"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_AugmentCraftingCostDecrease90",
+     "level": 90,
+     "cost": 35,
+     "effects": [
+      "-10% Augment Fabrication Cost"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RecyclingJackpot16",
+     "level": 16,
+     "cost": 5,
+     "effects": [
+      "+5% Recycle Jackpot Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RecyclingJackpot35",
+     "level": 35,
+     "cost": 15,
+     "effects": [
+      "+5% Recycle Jackpot Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RecyclingJackpot69",
+     "level": 69,
+     "cost": 25,
+     "effects": [
+      "+5% Recycle Jackpot Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RecyclingYield14",
+     "level": 14,
+     "cost": 5,
+     "effects": [
+      "+33% Recycling Yield"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RecyclingYield40",
+     "level": 40,
+     "cost": 15,
+     "effects": [
+      "+33% Recycling Yield"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RecyclingYield80",
+     "level": 80,
+     "cost": 30,
+     "effects": [
+      "+33% Recycling Yield"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RefiningYield12",
+     "level": 12,
+     "cost": 5,
+     "effects": [
+      "+10% Bonus Yield Chance (Spice Refining)"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RefiningYield22",
+     "level": 22,
+     "cost": 10,
+     "effects": [
+      "+30% Bonus Yield Chance (Chemical Refining)"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RefiningYield45",
+     "level": 45,
+     "cost": 20,
+     "effects": [
+      "+10% Bonus Yield Chance (Spice Refining)"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RefiningYield63",
+     "level": 63,
+     "cost": 25,
+     "effects": [
+      "+30% Bonus Yield Chance (Ore Refining)"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_RefiningYield85",
+     "level": 85,
+     "cost": 30,
+     "effects": [
+      "+10% Bonus Yield Chance (Spice Refining)"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MaxDurabilityLossReduction5",
+     "level": 5,
+     "cost": 2,
+     "effects": [
+      "-5% Max Durability Loss"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MaxDurabilityLossReduction28",
+     "level": 28,
+     "cost": 10,
+     "effects": [
+      "-5% Max Durability Loss"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MaxDurabilityLossReduction48",
+     "level": 48,
+     "cost": 20,
+     "effects": [
+      "-5% Max Durability Loss"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MaxDurabilityLossReduction66",
+     "level": 66,
+     "cost": 25,
+     "effects": [
+      "-10% Max Durability Loss"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_MaxDurabilityLossReduction83",
+     "level": 83,
+     "cost": 30,
+     "effects": [
+      "-5% Max Durability Loss"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_SchematicsOnRecycling61",
+     "level": 61,
+     "cost": 25,
+     "effects": [
+      "+15% Schematic Recovery Chance"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_Hat75",
+     "level": 75,
+     "cost": 30,
+     "effects": [
+      "Crafter\u2019s Helm Variant"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_FragmentUpgrade52",
+     "level": 52,
+     "cost": 20,
+     "effects": [
+      "Fragment Upgrading"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Exploration",
+   "xp_curve": [
+    0,
+    100,
+    205,
+    315,
+    431,
+    553,
+    681,
+    816,
+    958,
+    1107,
+    1264,
+    1428,
+    1599,
+    1777,
+    1963,
+    2157,
+    2359,
+    2570,
+    2790,
+    3019,
+    3258,
+    3504,
+    3757,
+    4017,
+    4285,
+    4561,
+    4845,
+    5137,
+    5438,
+    5748,
+    6067,
+    6393,
+    6727,
+    7069,
+    7419,
+    7777,
+    8143,
+    8518,
+    8902,
+    9295,
+    9697,
+    10107,
+    10525,
+    10951,
+    11385,
+    11827,
+    12277,
+    12736,
+    13204,
+    13681,
+    14167,
+    14661,
+    15163,
+    15673,
+    16191,
+    16717,
+    17251,
+    17794,
+    18346,
+    18907,
+    19477,
+    20052,
+    20632,
+    21217,
+    21807,
+    22402,
+    23002,
+    23608,
+    24220,
+    24838,
+    25462,
+    26086,
+    26710,
+    27334,
+    27958,
+    28582,
+    29206,
+    29830,
+    30454,
+    31078,
+    31702,
+    32326,
+    32950,
+    33574,
+    34198,
+    34822,
+    35446,
+    36070,
+    36694,
+    37318,
+    37942,
+    38566,
+    39190,
+    39814,
+    40438,
+    41062,
+    41686,
+    42310,
+    42934,
+    43558,
+    44182
+   ],
+   "passives": [
+    {
+     "name": "Backpack Volume Capacity",
+     "percentage": true,
+     "decimals": 0,
+     "points": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       100.0,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "perks": [
+    {
+     "id": "Exploration_ExplorationKeystone_CrashedShipBonusLoot10",
+     "level": 10,
+     "cost": 2,
+     "effects": [
+      "Crashed Ship Bonus Loot"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ClimbingStaminaBonus42",
+     "level": 42,
+     "cost": 15,
+     "effects": [
+      "-20% Climbing Stamina Cost"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleHeatDiddipation23",
+     "level": 23,
+     "cost": 10,
+     "effects": [
+      "+5% Heat Dissipation Rate"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleHeatDiddipation62",
+     "level": 62,
+     "cost": 25,
+     "effects": [
+      "+5% Heat Dissipation Rate"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleHeatDiddipation95",
+     "level": 95,
+     "cost": 35,
+     "effects": [
+      "+5% Heat Dissipation Rate"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_FogOfWarRadius38",
+     "level": 38,
+     "cost": 15,
+     "effects": [
+      "+50% Fog of War Radius"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_WormThreatReduction74",
+     "level": 74,
+     "cost": 25,
+     "effects": [
+      "-10% Sandworm Threat"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_WormThreatReduction98",
+     "level": 98,
+     "cost": 35,
+     "effects": [
+      "-10% Sandworm Threat"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_LootPoolAlterations40",
+     "level": 40,
+     "cost": 15,
+     "effects": [
+      "Loot Pool Alterations"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_PlayerInventorySlots1",
+     "level": 1,
+     "cost": 2,
+     "effects": [
+      "+5 Inventory Slot Capacity"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_PlayerInventorySlots25",
+     "level": 25,
+     "cost": 10,
+     "effects": [
+      "+5 Inventory Slot Capacity"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_PlayerInventorySlots50",
+     "level": 50,
+     "cost": 20,
+     "effects": [
+      "+5 Inventory Slot Capacity"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_PlayerInventorySlots77",
+     "level": 77,
+     "cost": 30,
+     "effects": [
+      "+5 Inventory Slot Capacity"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_PlayerInventorySlots100",
+     "level": 100,
+     "cost": 40,
+     "effects": [
+      "+5 Inventory Slot Capacity"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleRecoveryCostReduction18",
+     "level": 18,
+     "cost": 5,
+     "effects": [
+      "-25% Vehicle Recovery Cost"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleRecoveryCostReduction52",
+     "level": 52,
+     "cost": 20,
+     "effects": [
+      "-25% Vehicle Recovery Cost"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleSandstormDamageReduction8",
+     "level": 8,
+     "cost": 2,
+     "effects": [
+      "-15% Vehicle Sandstorm Damage"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleSandstormDamageReduction45",
+     "level": 45,
+     "cost": 15,
+     "effects": [
+      "-15% Vehicle Sandstorm Damage"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleSandstormDamageReduction80",
+     "level": 80,
+     "cost": 30,
+     "effects": [
+      "-15% Vehicle Sandstorm Damage"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ScanningRange17",
+     "level": 17,
+     "cost": 5,
+     "effects": [
+      "+15% Scanning Range"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ScanningRange71",
+     "level": 71,
+     "cost": 25,
+     "effects": [
+      "+35% Scanning Range"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_SurveyTimeDecrease13",
+     "level": 13,
+     "cost": 5,
+     "effects": [
+      "-50% Survey Time"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_SuspensorDrainReduction28",
+     "level": 28,
+     "cost": 10,
+     "effects": [
+      "-10% Suspensor Power Drain"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_SuspensorDrainReduction93",
+     "level": 93,
+     "cost": 35,
+     "effects": [
+      "-20% Suspensor Power Drain"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleBoostHeatReduction3",
+     "level": 3,
+     "cost": 2,
+     "effects": [
+      "-10% Boost Heat Generation"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleBoostHeatReduction15",
+     "level": 15,
+     "cost": 5,
+     "effects": [
+      "-10% Boost Heat Generation"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleBoostHeatReduction30",
+     "level": 30,
+     "cost": 10,
+     "effects": [
+      "-10% Boost Heat Generation"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleBoostHeatReduction59",
+     "level": 59,
+     "cost": 20,
+     "effects": [
+      "-10% Boost Heat Generation"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleBoostHeatReduction90",
+     "level": 90,
+     "cost": 35,
+     "effects": [
+      "-10% Boost Heat Generation"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleDamageResistance33",
+     "level": 33,
+     "cost": 10,
+     "effects": [
+      "+10% Vehicle Damage Resistance"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleDamageResistance88",
+     "level": 88,
+     "cost": 35,
+     "effects": [
+      "+10% Vehicle Damage Resistance"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleFuelEfficiency6",
+     "level": 6,
+     "cost": 2,
+     "effects": [
+      "+5% Vehicle Fuel Efficiency"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleFuelEfficiency35",
+     "level": 35,
+     "cost": 15,
+     "effects": [
+      "+5% Vehicle Fuel Efficiency"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleFuelEfficiency55",
+     "level": 55,
+     "cost": 20,
+     "effects": [
+      "+5% Vehicle Fuel Efficiency"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleFuelEfficiency65",
+     "level": 65,
+     "cost": 25,
+     "effects": [
+      "+5% Vehicle Fuel Efficiency"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleFuelEfficiency85",
+     "level": 85,
+     "cost": 30,
+     "effects": [
+      "+5% Vehicle Fuel Efficiency"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleHeatDiddipation48",
+     "level": 48,
+     "cost": 20,
+     "effects": [
+      "+5% Heat Dissipation Rate"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleHeatDiddipation68",
+     "level": 68,
+     "cost": 25,
+     "effects": [
+      "+5% Heat Dissipation Rate"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleHeatDiddipation83",
+     "level": 83,
+     "cost": 30,
+     "effects": [
+      "+5% Heat Dissipation Rate"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleSpeedBonus20",
+     "level": 20,
+     "cost": 5,
+     "effects": [
+      "+15% Vehicle Speed"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_Hat75",
+     "level": 75,
+     "cost": 30,
+     "effects": [
+      "Explorer\u2019s Helm Variant"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gathering",
+   "xp_curve": [
+    0,
+    100,
+    205,
+    315,
+    431,
+    553,
+    681,
+    816,
+    958,
+    1107,
+    1264,
+    1428,
+    1599,
+    1777,
+    1963,
+    2157,
+    2359,
+    2570,
+    2790,
+    3019,
+    3258,
+    3504,
+    3757,
+    4017,
+    4285,
+    4561,
+    4845,
+    5137,
+    5438,
+    5748,
+    6067,
+    6393,
+    6727,
+    7069,
+    7419,
+    7777,
+    8143,
+    8518,
+    8902,
+    9295,
+    9697,
+    10107,
+    10525,
+    10951,
+    11385,
+    11827,
+    12277,
+    12736,
+    13204,
+    13681,
+    14167,
+    14661,
+    15163,
+    15673,
+    16191,
+    16717,
+    17251,
+    17794,
+    18346,
+    18907,
+    19477,
+    20052,
+    20632,
+    21217,
+    21807,
+    22402,
+    23002,
+    23608,
+    24220,
+    24838,
+    25462,
+    26086,
+    26710,
+    27334,
+    27958,
+    28582,
+    29206,
+    29830,
+    30454,
+    31078,
+    31702,
+    32326,
+    32950,
+    33574,
+    34198,
+    34822,
+    35446,
+    36070,
+    36694,
+    37318,
+    37942,
+    38566,
+    39190,
+    39814,
+    40438,
+    41062,
+    41686,
+    42310,
+    42934,
+    43558,
+    44182
+   ],
+   "passives": [
+    {
+     "name": "Mining Yield",
+     "percentage": true,
+     "decimals": 1,
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       100.0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "name": "Static Compactor Yield",
+     "percentage": true,
+     "decimals": 1,
+     "points": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       100.0,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "perks": [
+    {
+     "id": "Gathering_GatheringKeystone_BonusBlood3",
+     "level": 3,
+     "cost": 2,
+     "effects": [
+      "+100% Blood Extraction Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_BonusWater2",
+     "level": 2,
+     "cost": 2,
+     "effects": [
+      "+20% Water Harvesting Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_PickupYield15",
+     "level": 15,
+     "cost": 5,
+     "effects": [
+      "+100% Pickup Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_PickupYield55",
+     "level": 55,
+     "cost": 20,
+     "effects": [
+      "+100% Pickup Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ScrapObjectsYield1",
+     "level": 1,
+     "cost": 2,
+     "effects": [
+      "+30% Bonus Yield Chance (Scrap)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ScrapObjectsYield35",
+     "level": 35,
+     "cost": 15,
+     "effects": [
+      "+10% Bonus Yield Chance (Scrap)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage7",
+     "level": 7,
+     "cost": 2,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage17",
+     "level": 17,
+     "cost": 5,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage23",
+     "level": 23,
+     "cost": 10,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage28",
+     "level": 28,
+     "cost": 10,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage38",
+     "level": 38,
+     "cost": 15,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage43",
+     "level": 43,
+     "cost": 15,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage48",
+     "level": 48,
+     "cost": 20,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage53",
+     "level": 53,
+     "cost": 20,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage68",
+     "level": 68,
+     "cost": 25,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ByproductSalvage83",
+     "level": 83,
+     "cost": 35,
+     "effects": [
+      "+5% Bonus Yield Chance (Mineral)"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorRange13",
+     "level": 13,
+     "cost": 5,
+     "effects": [
+      "+10% Static Compactor Area"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorRange33",
+     "level": 33,
+     "cost": 15,
+     "effects": [
+      "+10% Static Compactor Area"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorRange63",
+     "level": 63,
+     "cost": 25,
+     "effects": [
+      "+10% Static Compactor Area"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorRange78",
+     "level": 78,
+     "cost": 30,
+     "effects": [
+      "+10% Static Compactor Area"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorRange74",
+     "level": 74,
+     "cost": 30,
+     "effects": [
+      "+40% Static Compactor Area"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorThreat8",
+     "level": 8,
+     "cost": 5,
+     "effects": [
+      "-5% Static Compactor Threat"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorThreat25",
+     "level": 25,
+     "cost": 10,
+     "effects": [
+      "-5% Static Compactor Threat"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorThreat65",
+     "level": 65,
+     "cost": 25,
+     "effects": [
+      "-5% Static Compactor Threat"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorThreat86",
+     "level": 86,
+     "cost": 35,
+     "effects": [
+      "-5% Static Compactor Threat"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_CompactorThreat96",
+     "level": 96,
+     "cost": 35,
+     "effects": [
+      "-5% Static Compactor Threat"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_NewCorpseType58",
+     "level": 58,
+     "cost": 25,
+     "effects": [
+      "-50% Corpse Volume"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ToolPowerCostReduction5",
+     "level": 5,
+     "cost": 2,
+     "effects": [
+      "-10% Tool Power Drain"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ToolPowerCostReduction45",
+     "level": 45,
+     "cost": 20,
+     "effects": [
+      "-5% Tool Power Drain"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_ToolPowerCostReduction93",
+     "level": 93,
+     "cost": 35,
+     "effects": [
+      "-10% Tool Power Drain"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot10",
+     "level": 10,
+     "cost": 5,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot20",
+     "level": 20,
+     "cost": 10,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot30",
+     "level": 30,
+     "cost": 10,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot40",
+     "level": 40,
+     "cost": 15,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot50",
+     "level": 50,
+     "cost": 20,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot61",
+     "level": 61,
+     "cost": 25,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot71",
+     "level": 71,
+     "cost": 30,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot81",
+     "level": 81,
+     "cost": 30,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot90",
+     "level": 90,
+     "cost": 35,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_YieldJackpot100",
+     "level": 100,
+     "cost": 40,
+     "effects": [
+      "+2.5% Jackpot Yield Chance"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_Hat75",
+     "level": 75,
+     "cost": 30,
+     "effects": [
+      "Gatherer's Helm Variant"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sabotage",
+   "xp_curve": [
+    0,
+    100,
+    205,
+    315,
+    431,
+    553,
+    681,
+    816,
+    958,
+    1107,
+    1264,
+    1428,
+    1599,
+    1777,
+    1963,
+    2157,
+    2359,
+    2570,
+    2790,
+    3019,
+    3258,
+    3504,
+    3757,
+    4017,
+    4285,
+    4561,
+    4845,
+    5137,
+    5438,
+    5748,
+    6067,
+    6393,
+    6727,
+    7069,
+    7419,
+    7777,
+    8143,
+    8518,
+    8902,
+    9295,
+    9697,
+    10107,
+    10525,
+    10951,
+    11385,
+    11827,
+    12277,
+    12736,
+    13204,
+    13681,
+    14167,
+    14661,
+    15163,
+    15673,
+    16191,
+    16717,
+    17251,
+    17794,
+    18346,
+    18907,
+    19477,
+    20052,
+    20632,
+    21217,
+    21807,
+    22402,
+    23002,
+    23608,
+    24220,
+    24838,
+    25462,
+    26086,
+    26710,
+    27334,
+    27958,
+    28582,
+    29206,
+    29830,
+    30454,
+    31078,
+    31702,
+    32326,
+    32950,
+    33574,
+    34198,
+    34822,
+    35446,
+    36070,
+    36694,
+    37318,
+    37942,
+    38566,
+    39190,
+    39814,
+    40438,
+    41062,
+    41686,
+    42310,
+    42934,
+    43558,
+    44182
+   ],
+   "passives": [
+    {
+     "name": "Damage to Staggered Targets",
+     "percentage": true,
+     "decimals": 1,
+     "points": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       100.0,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "perks": [
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadBribeCost29",
+     "level": 29,
+     "cost": 10,
+     "effects": [
+      "-5% Landsraad Bribe Cost"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadBribeCost58",
+     "level": 58,
+     "cost": 20,
+     "effects": [
+      "-5% Landsraad Bribe Cost"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadBribeCost78",
+     "level": 78,
+     "cost": 30,
+     "effects": [
+      "-5% Landsraad Bribe Cost"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadBribeCost95",
+     "level": 95,
+     "cost": 35,
+     "effects": [
+      "-5% Landsraad Bribe Cost"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadContribution19",
+     "level": 19,
+     "cost": 5,
+     "effects": [
+      "+5% Landsraad Contribution"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadContribution43",
+     "level": 43,
+     "cost": 15,
+     "effects": [
+      "+10% Landsraad Contribution"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadContribution53",
+     "level": 53,
+     "cost": 20,
+     "effects": [
+      "+5% Landsraad Contribution"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadContribution72",
+     "level": 72,
+     "cost": 25,
+     "effects": [
+      "+5% Landsraad Contribution"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadContribution88",
+     "level": 88,
+     "cost": 35,
+     "effects": [
+      "+5% Landsraad Contribution"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadBribeCost17",
+     "level": 17,
+     "cost": 5,
+     "effects": [
+      "-10% Landsraad Bribe Cost"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ExtraLootOnCorpses40",
+     "level": 40,
+     "cost": 15,
+     "effects": [
+      "Extra Loot On Corpses"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HouseCreditsBonus60",
+     "level": 60,
+     "cost": 25,
+     "effects": [
+      "+5% House Scrip Bonus"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HeadshotDamage1",
+     "level": 1,
+     "cost": 2,
+     "effects": [
+      "+5% Headshot Damage"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HeadshotDamage27",
+     "level": 27,
+     "cost": 10,
+     "effects": [
+      "+5% Headshot Damage"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HeadshotDamage50",
+     "level": 50,
+     "cost": 20,
+     "effects": [
+      "+5% Headshot Damage"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HeadshotDamage74",
+     "level": 74,
+     "cost": 30,
+     "effects": [
+      "+5% Headshot Damage"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HeadshotDamage100",
+     "level": 100,
+     "cost": 40,
+     "effects": [
+      "+5% Headshot Damage"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ExplosiveBarrels8",
+     "level": 8,
+     "cost": 2,
+     "effects": [
+      "+100% Explosive Barrel Damage"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HouseCreditsBonus3",
+     "level": 3,
+     "cost": 2,
+     "effects": [
+      "+5% House Scrip Bonus"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HouseCreditsBonus22",
+     "level": 22,
+     "cost": 10,
+     "effects": [
+      "+2% House Scrip Bonus"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HouseCreditsBonus45",
+     "level": 45,
+     "cost": 15,
+     "effects": [
+      "+2% House Scrip Bonus"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HouseCreditsBonus85",
+     "level": 85,
+     "cost": 30,
+     "effects": [
+      "+5% House Scrip Bonus"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ScanningResistance12",
+     "level": 12,
+     "cost": 5,
+     "effects": [
+      "+15% Scanned Range Requirement"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ScanningResistance32",
+     "level": 32,
+     "cost": 10,
+     "effects": [
+      "+15% Scanned Range Requirement"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ScanningResistance55",
+     "level": 55,
+     "cost": 20,
+     "effects": [
+      "+15% Scanned Range Requirement"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ScanningResistance69",
+     "level": 69,
+     "cost": 25,
+     "effects": [
+      "+15% Scanned Range Requirement"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ScanningResistance98",
+     "level": 98,
+     "cost": 35,
+     "effects": [
+      "+15% Scanned Range Requirement"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_RecognitionSpeedReduction15",
+     "level": 15,
+     "cost": 5,
+     "effects": [
+      "-10% Enemy Recognition Speed"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_RecognitionSpeedReduction65",
+     "level": 65,
+     "cost": 25,
+     "effects": [
+      "-25% Enemy Recognition Speed"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_AggroRangeReduction5",
+     "level": 5,
+     "cost": 2,
+     "effects": [
+      "-15% Enemy Detection Range"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_AggroRangeReduction93",
+     "level": 93,
+     "cost": 35,
+     "effects": [
+      "-15% Enemy Detection Range"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ReducedScannedTime24",
+     "level": 24,
+     "cost": 10,
+     "effects": [
+      "-15% Scanned Duration Reduction"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ReducedScannedTime35",
+     "level": 35,
+     "cost": 15,
+     "effects": [
+      "-15% Scanned Duration Reduction"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ReducedScannedTime48",
+     "level": 48,
+     "cost": 20,
+     "effects": [
+      "-15% Scanned Duration Reduction"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ReducedScannedTime63",
+     "level": 63,
+     "cost": 25,
+     "effects": [
+      "-15% Scanned Duration Reduction"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_ReducedScannedTime81",
+     "level": 81,
+     "cost": 30,
+     "effects": [
+      "-15% Scanned Duration Reduction"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HeadshotDamage10",
+     "level": 10,
+     "cost": 5,
+     "effects": [
+      "+5% Headshot Damage"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_HouseCreditsBonus37",
+     "level": 37,
+     "cost": 15,
+     "effects": [
+      "+5% House Scrip Bonus"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_LandsraadBribeCost90",
+     "level": 90,
+     "cost": 35,
+     "effects": [
+      "-10% Landsraad Bribe Cost"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_IncreasedTrapTimer2",
+     "level": 2,
+     "cost": 2,
+     "effects": [
+      "+100% Trap Trigger Delay"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_Hat75",
+     "level": 75,
+     "cost": 30,
+     "effects": [
+      "Saboteur\u2019s Helm Variant"
+     ]
+    }
+   ]
+  }
+ ]
+}

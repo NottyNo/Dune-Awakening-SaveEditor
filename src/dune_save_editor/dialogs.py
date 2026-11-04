@@ -1,0 +1,383 @@
+"""Tkinter helpers: tooltips plus the Mods & Loadouts and Backups dialogs."""
+
+from __future__ import annotations
+
+import tkinter as tk
+from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
+from tkinter import messagebox, simpledialog, ttk
+
+from dune_save_editor.catalog import CatalogItem
+from dune_save_editor.loadouts import (
+    MAX_AUGMENT_GRADE,
+    Augment,
+    augment_fits,
+    delete_preset,
+    list_backups,
+    load_presets,
+    max_augment_slots,
+    save_preset,
+)
+from dune_save_editor.save_file import DuneSave, InventoryItem, SaveError
+
+
+class Tooltip:
+    """Hover help for a widget (shown after a short delay)."""
+
+    def __init__(self, widget: tk.Misc, text: str) -> None:
+        self.widget, self.text = widget, text
+        self.window: tk.Toplevel | None = None
+        self.job: str | None = None
+        widget.bind("<Enter>", self._schedule, add="+")
+        widget.bind("<Leave>", self._hide, add="+")
+        widget.bind("<ButtonPress>", self._hide, add="+")
+
+    def _schedule(self, _event: tk.Event) -> None:
+        self.job = self.widget.after(500, self._show)
+
+    def _show(self) -> None:
+        x = self.widget.winfo_rootx() + 12
+        y = self.widget.winfo_rooty() + self.widget.winfo_height() + 4
+        self.window = tk.Toplevel(self.widget)
+        self.window.wm_overrideredirect(True)
+        self.window.wm_geometry(f"+{x}+{y}")
+        tk.Label(
+            self.window,
+            text=self.text,
+            justify=tk.LEFT,
+            wraplength=340,
+            padx=8,
+            pady=5,
+            background="#242B34",
+            foreground="#E7E9ED",
+            relief=tk.SOLID,
+            borderwidth=1,
+        ).pack()
+
+    def _hide(self, _event: tk.Event | None = None) -> None:
+        if self.job:
+            self.widget.after_cancel(self.job)
+            self.job = None
+        if self.window:
+            self.window.destroy()
+            self.window = None
+
+
+class ScrollFrame(ttk.Frame):
+    """A frame whose ``body`` scrolls both ways when the window is smaller than its content.
+
+    Like a web page: when there is room the body fills the frame (so expanding widgets still
+    stretch), otherwise it keeps its natural size and scrollbars appear.
+    """
+
+    SELF_SCROLLING = ("Treeview", "Text", "Listbox", "TCombobox", "TSpinbox")
+
+    def __init__(
+        self,
+        parent: tk.Misc,
+        background: str,
+        padding: int = 0,
+        min_size: tuple[int, int] | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.min_size = min_size
+        self.canvas = tk.Canvas(self, background=background, highlightthickness=0)
+        vertical = ttk.Scrollbar(self, orient=tk.VERTICAL, command=self.canvas.yview)
+        horizontal = ttk.Scrollbar(self, orient=tk.HORIZONTAL, command=self.canvas.xview)
+        self.canvas.configure(yscrollcommand=vertical.set, xscrollcommand=horizontal.set)
+        self.columnconfigure(0, weight=1)
+        self.rowconfigure(0, weight=1)
+        self.canvas.grid(row=0, column=0, sticky="nsew")
+        self.vertical, self.horizontal = vertical, horizontal
+        self.body = ttk.Frame(self.canvas, padding=padding)
+        self.window = self.canvas.create_window(0, 0, window=self.body, anchor="nw")
+        self.body.bind("<Configure>", lambda _e: self._resize())
+        self.canvas.bind("<Configure>", lambda _e: self._resize())
+        self.bind("<Enter>", self._bind_wheel)
+        self.bind("<Leave>", self._unbind_wheel)
+
+    def _resize(self) -> None:
+        # min_size replaces the natural size for pages whose lists scroll by themselves.
+        natural = self.min_size or (self.body.winfo_reqwidth(), self.body.winfo_reqheight())
+        width = max(self.canvas.winfo_width(), natural[0])
+        height = max(self.canvas.winfo_height(), natural[1])
+        self.canvas.itemconfigure(self.window, width=width, height=height)
+        self.canvas.configure(scrollregion=(0, 0, width, height))
+        needs_vertical = height > self.canvas.winfo_height()
+        needs_horizontal = width > self.canvas.winfo_width()
+        self._show(self.vertical, needs_vertical, row=0, column=1, sticky="ns")
+        self._show(self.horizontal, needs_horizontal, row=1, column=0, sticky="ew")
+
+    @staticmethod
+    def _show(bar: ttk.Scrollbar, needed: bool, **grid: object) -> None:
+        if needed and not bar.winfo_ismapped():
+            bar.grid(**grid)
+        elif not needed and bar.winfo_ismapped():
+            bar.grid_remove()
+
+    def _bind_wheel(self, _event: tk.Event) -> None:
+        self.bind_all("<MouseWheel>", self._wheel)
+        self.bind_all("<Shift-MouseWheel>", self._shift_wheel)
+
+    def _unbind_wheel(self, event: tk.Event) -> None:
+        # Leave also fires when the pointer moves onto a child; only unbind when truly outside.
+        inside = self.winfo_containing(event.x_root, event.y_root)
+        if inside is None or not str(inside).startswith(str(self)):
+            self.unbind_all("<MouseWheel>")
+            self.unbind_all("<Shift-MouseWheel>")
+
+    def _scrolls_itself(self, event: tk.Event) -> bool:
+        target = self.winfo_containing(event.x_root, event.y_root)
+        return target is not None and target.winfo_class() in self.SELF_SCROLLING
+
+    @staticmethod
+    def _steps(event: tk.Event) -> int:
+        return -1 * (event.delta // 120 or (1 if event.delta > 0 else -1))
+
+    def _wheel(self, event: tk.Event) -> None:
+        if not self._scrolls_itself(event) and self.vertical.winfo_ismapped():
+            self.canvas.yview_scroll(
+                -1 * (event.delta // 120 or (1 if event.delta > 0 else -1)), "units"
+            )
+
+    def _shift_wheel(self, event: tk.Event) -> None:
+        if self.horizontal.winfo_ismapped():
+            self.canvas.xview_scroll(
+                -1 * (event.delta // 120 or (1 if event.delta > 0 else -1)), "units"
+            )
+
+
+def tip(widget: tk.Misc, text: str) -> None:
+    Tooltip(widget, text)
+
+
+class ModsDialog:
+    """Edit the augments (mods) on one weapon or armor piece and manage loadout presets."""
+
+    def __init__(
+        self,
+        parent: tk.Misc,
+        save: DuneSave,
+        record: InventoryItem,
+        item: CatalogItem,
+        augments: dict[str, Augment],
+        names: Callable[[str], str],
+        on_change: Callable[[], None],
+    ) -> None:
+        self.save, self.record, self.item, self.on_change = save, record, item, on_change
+        self.names = names
+        self.fitting = sorted(
+            (key for key, augment in augments.items() if augment_fits(augment.tags, item.tags)),
+            key=lambda key: names(key).casefold(),
+        )
+        self.augments = augments
+        self.max_slots = max_augment_slots(item.tags)
+        self.slots: list[tuple[str, int]] = save.item_augments(record.item_id)
+        self.search = tk.StringVar()
+        self.grade = tk.IntVar(value=MAX_AUGMENT_GRADE)
+
+        self.window = tk.Toplevel(parent)
+        self.window.title(f"Mods & Loadouts - {item.display_name}")
+        self.window.geometry("760x540")
+        self.window.transient(parent)
+        ttk.Label(
+            self.window,
+            text=(
+                "Mods are written in the same layout the game uses for gear you modded yourself, "
+                "but the game has not been tested with edited gear. Test on a copy of your save. "
+                f"Limit here: {self.max_slots} mods (what the game allowed in a real save)."
+            ),
+            style="Warning.TLabel",
+            wraplength=720,
+            padding=8,
+        ).pack(fill=tk.X)
+        scroll = ScrollFrame(self.window, "#111419", padding=8)
+        scroll.pack(fill=tk.BOTH, expand=True)
+        body = scroll.body
+        body.columnconfigure((0, 1), weight=1)
+        body.rowconfigure(1, weight=1)
+
+        ttk.Label(body, text=f"Compatible mods ({len(self.fitting)})").grid(
+            row=0, column=0, sticky=tk.W
+        )
+        ttk.Label(body, text=f"Installed (max {self.max_slots})").grid(row=0, column=1, sticky=tk.W)
+        left = ttk.Frame(body)
+        left.grid(row=1, column=0, sticky="nsew", padx=(0, 6))
+        search = ttk.Entry(left, textvariable=self.search)
+        search.pack(fill=tk.X, pady=(0, 4))
+        tip(search, "Type part of a mod name to filter the list. Double-click a mod to add it.")
+        self.search.trace_add("write", lambda *_: self._fill_available())
+        self.available = ttk.Treeview(left, columns=("name",), show="headings", height=14)
+        self.available.heading("name", text="Mod")
+        self.available.pack(fill=tk.BOTH, expand=True)
+        self.available.bind("<Double-1>", lambda _e: self._add())
+
+        right = ttk.Frame(body)
+        right.grid(row=1, column=1, sticky="nsew")
+        self.installed = ttk.Treeview(right, columns=("name", "grade"), show="headings", height=6)
+        self.installed.heading("name", text="Mod")
+        self.installed.heading("grade", text="Grade")
+        self.installed.column("grade", width=60, stretch=False)
+        self.installed.pack(fill=tk.X)
+        grade_row = ttk.Frame(right)
+        grade_row.pack(fill=tk.X, pady=6)
+        ttk.Label(grade_row, text="Grade to add:").pack(side=tk.LEFT)
+        ttk.Spinbox(
+            grade_row, from_=1, to=MAX_AUGMENT_GRADE, width=4, textvariable=self.grade
+        ).pack(side=tk.LEFT, padx=6)
+        ttk.Button(right, text="Add Selected Mod", command=self._add, style="Accent.TButton").pack(
+            fill=tk.X
+        )
+        ttk.Button(right, text="Remove Selected Mod", command=self._remove).pack(fill=tk.X, pady=4)
+        ttk.Button(right, text="Clear All Mods", command=self._clear).pack(fill=tk.X)
+
+        presets = ttk.Labelframe(right, text="Loadout presets", padding=6)
+        presets.pack(fill=tk.X, pady=(10, 0))
+        self.preset_box = ttk.Combobox(presets, state="readonly")
+        self.preset_box.pack(fill=tk.X)
+        tip(self.preset_box, "Presets are stored on this computer and fit any gear the mods suit.")
+        ttk.Button(presets, text="Apply Preset to Slots", command=self._apply_preset).pack(
+            fill=tk.X, pady=(4, 0)
+        )
+        ttk.Button(presets, text="Save Current Slots as Preset...", command=self._save_preset).pack(
+            fill=tk.X, pady=4
+        )
+        ttk.Button(presets, text="Delete Preset", command=self._delete_preset).pack(fill=tk.X)
+        ttk.Button(
+            self.window, text="Write Mods to Item", command=self._commit, style="Accent.TButton"
+        ).pack(fill=tk.X, padx=8, pady=8)
+        self._fill_available()
+        self._fill_installed()
+        self._fill_presets()
+
+    def _fill_available(self) -> None:
+        self.available.delete(*self.available.get_children())
+        needle = self.search.get().strip().casefold()
+        for key in self.fitting:
+            if needle in f"{self.names(key)} {key}".casefold():
+                self.available.insert("", tk.END, iid=key, values=(self.names(key),))
+
+    def _fill_installed(self) -> None:
+        self.installed.delete(*self.installed.get_children())
+        for index, (key, grade) in enumerate(self.slots):
+            self.installed.insert("", tk.END, iid=str(index), values=(self.names(key), grade))
+
+    def _fill_presets(self) -> None:
+        self.presets = load_presets()
+        self.preset_box.configure(values=sorted(self.presets))
+        self.preset_box.set("")
+
+    def _add(self) -> None:
+        selected = self.available.selection()
+        if not selected:
+            return
+        if len(self.slots) >= self.max_slots:
+            messagebox.showinfo(
+                "Slots full", f"At most {self.max_slots} mods can be set.", parent=self.window
+            )
+            return
+        self.slots.append((selected[0], max(1, min(MAX_AUGMENT_GRADE, self.grade.get()))))
+        self._fill_installed()
+
+    def _remove(self) -> None:
+        selected = self.installed.selection()
+        if selected:
+            self.slots.pop(int(selected[0]))
+            self._fill_installed()
+
+    def _clear(self) -> None:
+        self.slots = []
+        self._fill_installed()
+
+    def _apply_preset(self) -> None:
+        preset = self.presets.get(self.preset_box.get())
+        if preset is None:
+            return
+        valid = set(self.fitting)
+        self.slots = [
+            (entry["template_id"], int(entry["grade"]))
+            for entry in preset
+            if entry.get("template_id") in valid
+        ][: self.max_slots]
+        skipped = len(preset) - len(self.slots)
+        self._fill_installed()
+        if skipped:
+            messagebox.showinfo(
+                "Some mods skipped", f"{skipped} mod(s) do not fit this item.", parent=self.window
+            )
+
+    def _save_preset(self) -> None:
+        name = simpledialog.askstring("Save preset", "Preset name:", parent=self.window)
+        if not name or not name.strip():
+            return
+        save_preset(name, [{"template_id": k, "grade": g} for k, g in self.slots])
+        self._fill_presets()
+
+    def _delete_preset(self) -> None:
+        name = self.preset_box.get()
+        if name and messagebox.askyesno(
+            "Delete preset", f"Delete preset '{name}'?", parent=self.window
+        ):
+            delete_preset(name)
+            self._fill_presets()
+
+    def _commit(self) -> None:
+        try:
+            self.save.set_item_augments(
+                self.record.item_id,
+                [(key, grade, self.augments[key].stat_count) for key, grade in self.slots],
+            )
+        except SaveError as exc:
+            messagebox.showerror("Could not write mods", str(exc), parent=self.window)
+            return
+        self.on_change()
+        self.window.destroy()
+
+
+class BackupsDialog:
+    """List the automatic backups of the open save and restore one."""
+
+    def __init__(self, parent: tk.Misc, save_path: Path, restore: Callable[[Path], None]) -> None:
+        self.restore = restore
+        self.window = tk.Toplevel(parent)
+        self.window.title("Backups")
+        self.window.geometry("640x340")
+        self.window.transient(parent)
+        ttk.Label(
+            self.window,
+            text=(
+                "A backup is made automatically every time you press Save Changes. "
+                "Restoring replaces the save file and keeps your current file as a safety copy."
+            ),
+            wraplength=600,
+            padding=8,
+        ).pack(fill=tk.X)
+        self.tree = ttk.Treeview(self.window, columns=("when", "size"), show="headings")
+        self.tree.heading("when", text="Backup made")
+        self.tree.heading("size", text="Size (KB)")
+        self.tree.pack(fill=tk.BOTH, expand=True, padx=8)
+        self.paths: dict[str, Path] = {}
+        for path in list_backups(save_path):
+            stat = path.stat()
+            when = datetime.fromtimestamp(stat.st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+            self.paths[self.tree.insert("", tk.END, values=(when, stat.st_size // 1024))] = path
+        ttk.Button(
+            self.window,
+            text="Restore Selected Backup",
+            command=self._restore,
+            style="Accent.TButton",
+        ).pack(fill=tk.X, padx=8, pady=8)
+
+    def _restore(self) -> None:
+        selected = self.tree.selection()
+        if not selected:
+            messagebox.showinfo("Select a backup", "Select a backup first.", parent=self.window)
+            return
+        if messagebox.askyesno(
+            "Restore backup?",
+            "Close the game first. Replace the save with this backup?",
+            parent=self.window,
+        ):
+            self.restore(self.paths[selected[0]])
+            self.window.destroy()

@@ -2,15 +2,16 @@
 
 ![Dune: Awakening Save Editor logo](src/dune_save_editor/assets/app_logo.png)
 
-Edit your Dune: Awakening PC solo save. **Alpha 3 (`1.0.0a3`)** - experimental, so always test on a copy.
+Edit your Dune: Awakening PC solo save. **Alpha 4 (`1.0.0a4`)** - experimental, so always test on a copy.
 
 ## What you can edit
 
-- **Inventories:** add, remove, or change items in your backpack and owned vehicles, including Grade 1-5 gear.
-- **Character Statistics:** health, hydration, heat, spice, and more.
-- **Specializations & Level:** XP and level for all five tracks.
+- **Inventories:** add, remove, or change items in your backpack and owned vehicles, including Grade 1-5 gear. Filter by category and grade, edit several stacks at once, and attach mods with saved loadout presets.
+- **Character Statistics:** health, Intel Points, hydration, heat, spice, and more, plus a save overview.
+- **Specializations & Level:** XP and level for all five tracks, a perk overview with bonus totals, and perk unlocking.
 - **Faction Reputation:** Atreides, Harkonnen, and Smuggler levels and points.
 - **Quests:** browse every quest and finish single objectives.
+- **Research:** unlock schematics, buildings and sets from the research tree, sorted by tier.
 
 ## How to use
 
@@ -28,6 +29,10 @@ Changes stay in memory until you save. The editor refuses to overwrite a save th
 
 ## Good to know
 
+- Inventory filters by category and grade; select several stacks to change quantities in bulk.
+- **Mods & Loadouts** (weapons/armor) writes mods in the same layout the game uses, but edited gear is untested in game. Save presets are stored in `~/.dune_save_editor_loadouts.json`.
+- **Specializations** can unlock perks (no skill-point cost) and **Research** can unlock schematics (no Intel cost); both only change the save in memory until you save.
+- **Backups...** restores any backup made when you saved.
 - Items are added to the game's inventory as-is; there is no check that an item works in game.
 - Quest rewards are shown for reference. The game delivers them, the editor does not.
 - Player level and faction rank come from specialization XP and reputation, so edit those.

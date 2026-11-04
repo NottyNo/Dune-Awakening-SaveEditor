@@ -1,0 +1,810 @@
+{
+ "augments": {
+  "T6_Augment_Acuracy1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_Armor1": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor10": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor11": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor12": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor13": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor14": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor16": {
+   "stats": 4,
+   "tags": [
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor17": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor2": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor3": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor4": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor5": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor6": {
+   "stats": 1,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor8": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor9": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_BR1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
+   ]
+  },
+  "T6_Augment_BR2": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
+   ]
+  },
+  "T6_Augment_BR3": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
+   ]
+  },
+  "T6_Augment_BR4": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
+   ]
+  },
+  "T6_Augment_BR8": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
+   ]
+  },
+  "T6_Augment_Ch5_Armor1": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Ch5_Armor2": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Ch5_Armor3": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Ch5_Armor4": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Ch5_Armor5": {
+   "stats": 2,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Ch5_Armor6": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Ch5_BR1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
+   ]
+  },
+  "T6_Augment_Ch5_ColdProtection1": {
+   "stats": 1,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Ch5_Fireballer1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Fireballer"
+   ]
+  },
+  "T6_Augment_Ch5_Flamethrower1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Flamethrower"
+   ]
+  },
+  "T6_Augment_Ch5_Heavypistol1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Pistol"
+   ]
+  },
+  "T6_Augment_Ch5_LMG1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.LMG"
+   ]
+  },
+  "T6_Augment_Ch5_Lasgun1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Lasgun"
+   ]
+  },
+  "T6_Augment_Ch5_Maulapistol1": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
+  "T6_Augment_Ch5_Melee1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_Melee2": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_Melee3": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_Melee4": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_Melee5": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_Melee6": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_RocketLauncher1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.RocketLauncher"
+   ]
+  },
+  "T6_Augment_Ch5_SMG1": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
+  "T6_Augment_Ch5_Scattergun1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun",
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Ch5_Shotgun1": {
+   "stats": 6,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun"
+   ]
+  },
+  "T6_Augment_Ch5_Spitdart1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_Ch5_Volume1": {
+   "stats": 1,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Damage1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_Damage2": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_DeathDurabilityOff": {
+   "stats": 1,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor",
+    "Items.Holsters.RangedWeapons",
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Fireballer1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Fireballer"
+   ]
+  },
+  "T6_Augment_Fireballer2": {
+   "stats": 6,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Fireballer"
+   ]
+  },
+  "T6_Augment_Flamethrower1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Flamethrower"
+   ]
+  },
+  "T6_Augment_Flamethrower2": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Flamethrower"
+   ]
+  },
+  "T6_Augment_Flamethrower3": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Flamethrower"
+   ]
+  },
+  "T6_Augment_Flamethrower4": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Flamethrower"
+   ]
+  },
+  "T6_Augment_Headshotdamage1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_HeavyPistol1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Pistol"
+   ]
+  },
+  "T6_Augment_HeavyPistol2": {
+   "stats": 6,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Pistol"
+   ]
+  },
+  "T6_Augment_HeavyPistol3": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Pistol"
+   ]
+  },
+  "T6_Augment_HeavyPistol4": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Pistol"
+   ]
+  },
+  "T6_Augment_HeavyPistol5": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Pistol"
+   ]
+  },
+  "T6_Augment_Lasgun1": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Lasgun"
+   ]
+  },
+  "T6_Augment_Lasgun2": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Lasgun"
+   ]
+  },
+  "T6_Augment_Lasgun3": {
+   "stats": 7,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Lasgun"
+   ]
+  },
+  "T6_Augment_Lasgun4": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Lasgun"
+   ]
+  },
+  "T6_Augment_Lmg1": {
+   "stats": 6,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.LMG"
+   ]
+  },
+  "T6_Augment_Lmg4": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.LMG"
+   ]
+  },
+  "T6_Augment_Lmg5": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.LMG"
+   ]
+  },
+  "T6_Augment_Lmg6": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.LMG"
+   ]
+  },
+  "T6_Augment_Magazinecapacity1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_MaulaPistol1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
+  "T6_Augment_MaulaPistol2": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
+  "T6_Augment_MaulaPistol3": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
+  "T6_Augment_MaulaPistol4": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
+  "T6_Augment_MaulaPistol5": {
+   "stats": 7,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
+  "T6_Augment_Melee1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee2": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee3": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee4": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee5": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee6": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee7": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee8": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Melee9": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Range1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_Rateoffire1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_Recoil1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_ReloadSpeed1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_RocketLauncher1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.RocketLauncher"
+   ]
+  },
+  "T6_Augment_RocketLauncher2": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.RocketLauncher"
+   ]
+  },
+  "T6_Augment_RocketLauncher3": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.RocketLauncher"
+   ]
+  },
+  "T6_Augment_RocketLauncher4": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.RocketLauncher"
+   ]
+  },
+  "T6_Augment_Scattergun2": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Scattergun4": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Scattergun5": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Scattergun6": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Scattergun7": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Scattergun8": {
+   "stats": 6,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Shielddamage1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "T6_Augment_Shotgun1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun"
+   ]
+  },
+  "T6_Augment_Shotgun2": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun"
+   ]
+  },
+  "T6_Augment_Shotgun3": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun"
+   ]
+  },
+  "T6_Augment_Shotgun4": {
+   "stats": 6,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun"
+   ]
+  },
+  "T6_Augment_Shotgun5": {
+   "stats": 7,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun"
+   ]
+  },
+  "T6_Augment_Smg5": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
+  "T6_Augment_SpitdartRifle5": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_SpitdartRifle6": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_SpitdartRifle7": {
+   "stats": 7,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_SpitdartRifle8": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_Spitdartrifle2": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_Spitdartrifle3": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_smg1": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
+  "T6_Augment_smg2": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
+  "T6_Augment_smg3": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
+  "T6_Augment_smg4": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
+  "T6_Augment_smg7": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
+  "WeakArmorAugment": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "WeakArmorBoost": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "WeakDamageAugment": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "WeakDamageBoost": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  },
+  "testaugment": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.RangedWeapons"
+   ]
+  }
+ },
+ "format_version": 2
+}

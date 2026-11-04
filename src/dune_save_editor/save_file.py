@@ -767,6 +767,224 @@ class DuneSave:
             for row in rows
         ]
 
+    def item_augments(self, item_id: int) -> list[tuple[str, int]]:
+        """Augments recorded on an item as (augment template ID, grade)."""
+        row = self._db.execute("SELECT json(stats) FROM items WHERE id = ?", (item_id,)).fetchone()
+        try:
+            values = json.loads(row[0])["FAugmentedItemStats"][1]
+            return [
+                (str(name["Name"]), int(grade))
+                for name, grade in zip(
+                    values["AppliedAugments"], values["AppliedAugmentQualities"], strict=False
+                )
+            ]
+        except (TypeError, KeyError, IndexError, ValueError, json.JSONDecodeError):
+            return []
+
+    def set_item_augments(self, item_id: int, augments: list[tuple[str, int, int]]) -> None:
+        """Replace an item's applied augments with (template ID, grade, stat count) entries.
+
+        The layout matches augmented gear in a real save: names as {"Name": id}, grades, and
+        one roll entry per stat with the maximum roll 1.0. An existing AugmentedItemHash (origin
+        unknown) is kept as is.
+        """
+        row = self._db.execute("SELECT json(stats) FROM items WHERE id = ?", (item_id,)).fetchone()
+        if not row:
+            raise InventoryError("Item no longer exists")
+        try:
+            payload = json.loads(row[0])
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise InventoryError("Item data is invalid") from exc
+        previous = payload.get("FAugmentedItemStats")
+        values: dict[str, Any] = {}
+        if isinstance(previous, list) and len(previous) > 1 and isinstance(previous[1], dict):
+            values = previous[1]
+        values["AppliedAugments"] = [{"Name": name} for name, _, _ in augments]
+        values["AppliedAugmentQualities"] = [int(grade) for _, grade, _ in augments]
+        values["AppliedAugmentRollData"] = [
+            {"StatRolls": [1.0] * count, "AppliedEffectIndices": []} for _, _, count in augments
+        ]
+        payload["FAugmentedItemStats"] = [[], values]
+        encoded = json.dumps(payload, separators=(",", ":"))
+        with self._db:
+            self._db.execute("UPDATE items SET stats = ? WHERE id = ?", (encoded, item_id))
+        self.dirty = True
+
+    def purchased_keystones(self, player_row_id: int) -> set[str]:
+        controller_id = self._player_actor_ids(player_row_id)["controller"]
+        rows = self._db.execute(
+            """
+            SELECT m.name FROM purchased_specialization_keystones p
+            JOIN specialization_keystones_map m ON m.id = p.keystone_id WHERE p.player_id = ?
+            """,
+            (controller_id,),
+        )
+        return {str(r[0]) for r in rows}
+
+    def unlock_keystones(self, player_row_id: int, names: list[str]) -> int:
+        """Mark specialization perks as purchased; returns how many were newly added."""
+        controller_id = self._player_actor_ids(player_row_id)["controller"]
+        ids = {
+            str(name): int(key)
+            for key, name in self._db.execute("SELECT id, name FROM specialization_keystones_map")
+        }
+        unknown = [name for name in names if name not in ids]
+        if unknown:
+            raise StatError(f"This save does not know perk {unknown[0]}")
+        before = self._db.total_changes
+        with self._db:
+            self._db.executemany(
+                "INSERT OR IGNORE INTO purchased_specialization_keystones VALUES (?, ?)",
+                [(controller_id, ids[name]) for name in names],
+            )
+        added = self._db.total_changes - before
+        if added:
+            self.dirty = True
+        return added
+
+    def research_states(self, player_row_id: int) -> dict[str, str]:
+        """Research entries the pawn knows, as ItemKey -> 'Purchased' or 'NotPurchased'."""
+        pawn_id = self._player_actor_ids(player_row_id)["pawn"]
+        entries = self._research_entries(self._actor_documents(pawn_id)["properties"])
+        return {str(entry["ItemKey"]): str(entry["UnlockedState"]) for entry in entries}
+
+    @staticmethod
+    def _research_entries(properties: dict[str, Any]) -> list[dict[str, Any]]:
+        try:
+            entries = properties["TechKnowledgePlayerComponent"]["m_TechKnowledge"][
+                "m_TechKnowledgeData"
+            ]
+        except (KeyError, TypeError) as exc:
+            raise StatError("This save does not contain research data") from exc
+        if not isinstance(entries, list):
+            raise StatError("This save has unsupported research data")
+        return entries
+
+    def unlock_research(self, player_row_id: int, keys: list[str]) -> int:
+        """Mark research entries Purchased; returns how many research entries changed.
+
+        In a real save a purchased schematic (RCP_x) is also in the pawn's known-recipe list and
+        a purchased building (BLD_x) is also in building_progression_learned_building_sets, so
+        both are kept in step.
+        """
+        pawn_id = self._player_actor_ids(player_row_id)["pawn"]
+        properties = self._actor_documents(pawn_id)["properties"]
+        entries = self._research_entries(properties)
+        known = {entry["ItemKey"]: entry for entry in entries}
+        recipes = properties.setdefault("CraftingRecipesLibraryActorComponent", {}).setdefault(
+            "m_KnownItemRecipes", []
+        )
+        known_recipes = {r.get("BaseRecipeId", {}).get("Name") for r in recipes}
+        buildings: list[tuple[int, str]] = []
+        changed = 0
+        for key in dict.fromkeys(keys):
+            entry = known.get(key)
+            if entry is None:
+                entries.append({"ItemKey": key, "UnlockedState": "Purchased", "bIsNewEntry": False})
+                changed += 1
+            elif entry.get("UnlockedState") != "Purchased":
+                entry["UnlockedState"] = "Purchased"
+                changed += 1
+            if key.startswith("RCP_") and key[4:] not in known_recipes:
+                recipes.append(
+                    {
+                        "BaseRecipeId": {"Name": key[4:]},
+                        "m_QualityLevel": 0,
+                        "m_bIsNew": False,
+                        "m_NumberOfRecipeUses": 0,
+                        "m_bIsLimitedUseRecipe": False,
+                        "m_Source": "SchematicPickup",
+                    }
+                )
+                changed += 1
+            elif key.startswith("BLD_"):
+                buildings.append((player_row_id, key[4:]))
+        if changed or buildings:
+            with self._db:
+                self._db.execute(
+                    "UPDATE actors SET properties = jsonb(?) WHERE id = ?",
+                    (json.dumps(properties, separators=(",", ":")), pawn_id),
+                )
+                self._db.executemany(
+                    "INSERT OR IGNORE INTO building_progression_learned_building_sets "
+                    "(character_id, learned_building_set) VALUES (?, ?)",
+                    buildings,
+                )
+            self.dirty = True
+        return changed
+
+    def character_overview(self, player_row_id: int) -> dict[str, str]:
+        """Read-only facts about the character; entries missing from older saves are skipped."""
+        actor_ids = self._player_actor_ids(player_row_id)
+        overview: dict[str, str] = {}
+
+        def query(sql: str, *args: Any) -> Any:
+            try:
+                row = self._db.execute(sql, args).fetchone()
+            except sqlite3.Error:
+                return None
+            return row[0] if row else None
+
+        name = query("SELECT character_name FROM player_state WHERE id = ?", player_row_id)
+        if name is not None:
+            overview["Character name"] = str(name)
+        login = query("SELECT last_login_time FROM player_state WHERE id = ?", player_row_id)
+        if login:
+            when = datetime.fromtimestamp(int(login)).strftime("%Y-%m-%d %H:%M")
+            overview["Last login"] = when
+        counts = {
+            "Schematics known (crafting)": (
+                "known_recipes",
+                None,
+            ),
+            "Learned building sets": (
+                "SELECT COUNT(*) FROM building_progression_learned_building_sets "
+                "WHERE character_id = ?",
+                player_row_id,
+            ),
+            "Specialization perks bought": (
+                "SELECT COUNT(*) FROM purchased_specialization_keystones WHERE player_id = ?",
+                actor_ids["controller"],
+            ),
+            "Dungeons completed": (
+                "SELECT COUNT(*) FROM dungeon_completion_players WHERE player_id = ?",
+                player_row_id,
+            ),
+            "Map markers": (
+                "SELECT COUNT(*) FROM player_markers WHERE player_id = ?",
+                player_row_id,
+            ),
+        }
+        properties = self._actor_documents(actor_ids["pawn"])["properties"]
+        for label, (sql, arg) in counts.items():
+            if sql == "known_recipes":
+                recipes = self._path_value(
+                    properties, ("CraftingRecipesLibraryActorComponent", "m_KnownItemRecipes")
+                )
+                value = len(recipes) if isinstance(recipes, list) else None
+            else:
+                value = query(sql, arg) if arg is not None else query(sql)
+            if value is not None:
+                overview[label] = f"{value:,}"
+        custom = self._path_value(
+            properties,
+            ("CustomizationLibraryActorComponent", "m_UnlockedCustomizationSerializableList"),
+        )
+        ids = custom.get("m_UnlockedCustomizationIds") if isinstance(custom, dict) else None
+        if isinstance(ids, list):
+            overview["Customizations unlocked"] = f"{len(ids):,}"
+        for label, path in (
+            ("Contract upgrade level", ("ContractsCoordinatorComponent", "m_ContractUpgradeIndex")),
+            (
+                "Research upgrade step",
+                ("TechKnowledgePlayerComponent", "m_NextTechTreeUpgradeIndex"),
+            ),
+        ):
+            value = self._path_value(properties, path)
+            if value is not None:
+                overview[label] = str(value)
+        return overview
+
     def stats_for_template(self, template_id: str) -> str | None:
         row = self._db.execute(
             "SELECT stats FROM items WHERE template_id = ? ORDER BY id DESC LIMIT 1",

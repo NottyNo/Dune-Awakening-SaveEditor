@@ -37,7 +37,7 @@ CHARACTER_STATS: tuple[StatDefinition, ...] = (
     ),
     StatDefinition(
         "tech_knowledge_points",
-        "Tech knowledge points",
+        "Intel Points",
         "Progression",
         "pawn",
         "properties",
@@ -181,6 +181,16 @@ CHARACTER_STATS: tuple[StatDefinition, ...] = (
         "properties",
         ("BP_DunePlayerCharacter_C", "m_bHeatstroke"),
         "boolean",
+    ),
+    StatDefinition(
+        "show_helmet",
+        "Show helmet",
+        "Status Flags",
+        "pawn",
+        "properties",
+        ("BP_DunePlayerCharacter_C", "m_bShowHelmet"),
+        "boolean",
+        help_text="Whether the character shows their helmet.",
     ),
 )
 
