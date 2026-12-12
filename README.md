@@ -2,14 +2,14 @@
 
 ![Dune: Awakening Save Editor logo](src/dune_save_editor/assets/app_logo.png)
 
-Edit your Dune: Awakening PC solo save. **Alpha 4 (`1.0.0a4`)** - experimental, so always test on a copy.
+Edit your Dune: Awakening PC solo save. **Alpha 5 (`1.0.0a5`)** - experimental, so always test on a copy.
 
 ## What you can edit
 
 - **Inventories:** add, remove, or change items in your backpack and owned vehicles, including Grade 1-5 gear. Filter by category and grade, edit several stacks at once, and attach mods with saved loadout presets.
-- **Character Statistics:** health, Intel Points, hydration, heat, spice, and more, plus a save overview.
+- **Character Statistics:** character name, health, Intel Points, hydration, heat, spice, and more, plus a save overview.
 - **Specializations & Level:** XP and level for all five tracks, a perk overview with bonus totals, and perk unlocking.
-- **Faction Reputation:** Atreides, Harkonnen, and Smuggler levels and points.
+- **Faction Reputation:** Atreides, Harkonnen, and Smuggler levels and points, plus your House Scrip balance.
 - **Quests:** browse every quest and finish single objectives.
 - **Research:** unlock schematics, buildings and sets from the research tree, sorted by tier.
 
@@ -39,12 +39,37 @@ Changes stay in memory until you save. The editor refuses to overwrite a save th
 - Player level and faction rank come from specialization XP and reputation, so edit those.
 - The editor tells you when a newer release is available.
 
+## Patch Notes
+
+Every release lists what changed in its patch notes on the [Releases page](https://github.com/NottyNo/Dune-Awakening-SaveEditor/releases). The newest are the [Alpha 5 patch notes](https://github.com/NottyNo/Dune-Awakening-SaveEditor/releases/tag/v1.0.0-alpha.5).
+
 ## Development
 
 ```
 python -m pytest
 python -m ruff check .
-python tools/build_item_catalog.py "C:\path\to\DuneSandbox\Content\Dune\Systems\Items"
 ```
 
-The last command rebuilds the bundled item catalog from an FModel export; players never need it.
+Players never need the steps below. To refresh the bundled catalogs after a game patch, export the
+game data with the CUE4Parse tool in `tools/pak_export`. It needs the .NET 9 SDK and the .NET 10
+runtime, a `.usmap` mappings file for the current build, and the oodle and zlib-ng DLLs from FModel's
+`Output\.data` folder. The game uses no AES key. The tool writes FModel-format JSON into
+`game-exports\`, which Git ignores:
+
+```
+dotnet build tools/pak_export
+tools\pak_export\bin\Debug\net9.0\PakExport.exe "<Steam>\steamapps\common\DuneAwakening\DuneSandbox\Content\Paks" game-exports\<mappings>.usmap game-exports "<FModel>\Output\.data" DuneSandbox/Content/Dune/Systems/ DuneSandbox/Content/Dune/Localization/
+```
+
+Then rebuild the catalogs. Build the item catalog first, because the quest and research catalogs
+take item names from it:
+
+```
+$env:PYTHONPATH = "src"
+$sys = "game-exports\DuneSandbox\Content\Dune\Systems"
+python tools/build_item_catalog.py "$sys\Items"
+python tools/build_augment_catalog.py "$sys\Items"
+python tools/build_quest_catalog.py "$sys\MnemonicRecall\Data\JourneyCards"
+python tools/build_research_catalog.py "$sys\TechKnowledge\Data"
+python tools/build_specialization_catalog.py "$sys\Specialization"
+```

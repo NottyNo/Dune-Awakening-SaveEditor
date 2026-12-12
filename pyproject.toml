@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dune-awakening-save-editor"
-version = "1.0.0a4"
+version = "1.0.0a5"
 description = "Offline inventory and character editor for Dune: Awakening solo saves"
 readme = "README.md"
 requires-python = ">=3.11"
