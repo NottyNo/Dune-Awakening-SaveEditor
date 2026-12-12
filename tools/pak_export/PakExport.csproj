@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- CUE4Parse ships net10.0 only; this builds with the .NET 9 SDK against the .NET 10 targeting pack
+       and runs on the installed .NET 10 runtime. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssetTargetFallback>net10.0</AssetTargetFallback>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>NU1701;NU1702</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Update="Microsoft.NETCore.App" TargetingPackVersion="10.0.13" RuntimeFrameworkVersion="10.0.13" />
+    <PackageReference Include="CUE4Parse" Version="1.2.2.202612" />
+    <None Include="map_struct_types.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

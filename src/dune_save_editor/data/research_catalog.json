@@ -2,6 +2,15 @@
  "format_version": 1,
  "nodes": [
   {
+   "key": "RCP_HealthPack_Channeled_2_Recipe",
+   "name": "Healkit Mk2",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
    "key": "RCP_HealthPackRecipe",
    "name": "Health Pack",
    "kind": "Schematic",
@@ -17,6 +26,135 @@
    "category": "Combat",
    "tier": 0,
    "cost": 2,
+   "members": []
+  },
+  {
+   "key": "RCP_T1_MeleeKindjal0_Recipe",
+   "name": "Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 2,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_HeavyArmorT2",
+   "name": "Kirab Heavy Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": [
+    "RCP_T2_Combat_Choam_Heavy02_Top_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Boots_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Bottom_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Gloves_Recipe",
+    "RCP_T2_Combat_Choam_Heavy02_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Boots_Recipe",
+   "name": "Kirab Heavy Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Gloves_Recipe",
+   "name": "Kirab Heavy Gauntlet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Helmet_Recipe",
+   "name": "Kirab Heavy Headwrap",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Top_Recipe",
+   "name": "Kirab Heavy Jerkin",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Heavy02_Bottom_Recipe",
+   "name": "Kirab Heavy Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_LightArmorT2",
+   "name": "Kirab Scout Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": [
+    "RCP_T2_Combat_Choam_Light02_Top_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Bottom_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Gloves_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Helmet_Recipe",
+    "RCP_T2_Combat_Choam_Light02_Boots_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Boots_Recipe",
+   "name": "Kirab Scout Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Gloves_Recipe",
+   "name": "Kirab Scout Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Helmet_Recipe",
+   "name": "Kirab Scout Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Top_Recipe",
+   "name": "Kirab Scout Jacket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_Combat_Choam_Light02_Bottom_Recipe",
+   "name": "Kirab Scout Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
    "members": []
   },
   {
@@ -110,6 +248,78 @@
    "members": []
   },
   {
+   "key": "RCP_T2_RangedWeapon_SMG_Recipe",
+   "name": "Standard Disruptor M11",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T3_RangedWeapon_Scattergun1_Recipe",
+   "name": "Standard GRDA 44",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_HarkAr3_Recipe",
+   "name": "Standard Karpov 38",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_KindjalRecipe",
+   "name": "Standard Kindjal",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T5_RangedWeapon_MaulaPistol3_Recipe",
+   "name": "Standard Maula Pistol",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_T2_MeleeWeapon_ChoamSword_Recipe",
+   "name": "Standard Sword",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_Crysknife_Recipe",
+   "name": "Unfixed Crysknife",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_AmmoContainer_Patent",
+   "name": "Ammunition Chest",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
    "key": "RCP_BaseBackupTool_Recipe",
    "name": "Base Reconstruction Tool",
    "kind": "Schematic",
@@ -189,6 +399,15 @@
    "members": []
   },
   {
+   "key": "BLD_IceRefinery_Patent",
+   "name": "Ice Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
    "key": "RCP_MiningTool_1h_StandardRecipe",
    "name": "Improvised Cutteray",
    "kind": "Schematic",
@@ -201,6 +420,87 @@
    "key": "RCP_T2_MiscEquipment_PowerPack_Recipe",
    "name": "Improvised Power Pack",
    "kind": "Schematic",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_SuperCooler_Patent",
+   "name": "Industrial Cooling System",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_IsotopeGenerator_Patent",
+   "name": "Isotope Generator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "BLD_MedicalContainer_Patent",
+   "name": "Medical Storage Bin",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_OreContainer_Patent",
+   "name": "Mineral Vault",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_PolarFabricator_Patent",
+   "name": "Polar Fabricator",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_FastRefinery_Patent",
+   "name": "Rapid Refinery",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_ComponentsContainer_Patent",
+   "name": "Salvage Locker",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_SandContainer_Patent",
+   "name": "Sand Silo",
+   "kind": "Building",
+   "category": "Construction",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_SchematicContainer_Patent",
+   "name": "Schematic Archive",
+   "kind": "Building",
    "category": "Construction",
    "tier": 0,
    "cost": 0,
@@ -276,6 +576,342 @@
    "category": "Exploration",
    "tier": 0,
    "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumGenerator_PolarCap_6_Recipe",
+   "name": "Assault Ornithopter Polar PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumWaterStorage_1_Recipe",
+   "name": "Assault Ornithopter Water Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyMining_Polarcap_6_Recipe",
+   "name": "Buggy Ice Cutteray Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyGenerator_PolarCap_6_Recipe",
+   "name": "Buggy Polar PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyWaterStorage_1_Recipe",
+   "name": "Buggy Water Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterTransportGenerator_PolarCap_6_Recipe",
+   "name": "Carrier Ornithopter Polar PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_WaterContainerVehicle_Recipe",
+   "name": "Carrier Ornithopter Water Container",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ChromiumBuggy",
+   "name": "Chromium Buggy",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": [
+    "RCP_BuggyChassis_7_Recipe",
+    "RCP_BuggyEngine_7_Recipe",
+    "RCP_BuggyHullBack_7_Recipe",
+    "RCP_BuggyHullBackExtra_7_Recipe",
+    "RCP_BuggyHullFront_7_Recipe",
+    "RCP_BuggyLocomotion_7_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_BuggyBoost_7_Recipe",
+   "name": "Chromium Buggy Booster",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyChassis_7_Recipe",
+   "name": "Chromium Buggy Chassis",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyEngine_7_Recipe",
+   "name": "Chromium Buggy Engine",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullFront_7_Recipe",
+   "name": "Chromium Buggy Front Hull",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBack_7_Recipe",
+   "name": "Chromium Buggy Rear Hull",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyInventory_7_Recipe",
+   "name": "Chromium Buggy Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyLocomotion_7_Recipe",
+   "name": "Chromium Buggy Tread",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullBackExtra_7_Recipe",
+   "name": "Chromium Buggy Utility Rear Hull",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 60,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_ChromiumSandbike",
+   "name": "Chromium Sandbike",
+   "kind": "Set",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": [
+    "RCP_SandbikeChassis_7_Recipe",
+    "RCP_SandbikeEngine_7_Recipe",
+    "RCP_SandbikeHull_7_Recipe",
+    "RCP_SandbikeLocomotion_7_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_SandbikeBoost_7_Recipe",
+   "name": "Chromium Sandbike Booster",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeChassis_7_Recipe",
+   "name": "Chromium Sandbike Chassis",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeEngine_7_Recipe",
+   "name": "Chromium Sandbike Engine",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeHull_7_Recipe",
+   "name": "Chromium Sandbike Hull",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeScanner_7_Recipe",
+   "name": "Chromium Sandbike Scanner",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeInventory_7_Recipe",
+   "name": "Chromium Sandbike Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeLocomotion_7_Recipe",
+   "name": "Chromium Sandbike Tread",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumWaterStorage_Unique_1_Recipe",
+   "name": "Deepwell Assault Ornithopter Water Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyWaterStorage_Unique_1_Recipe",
+   "name": "Deepwell Buggy Water Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightWaterStorage_Unique_1_Recipe",
+   "name": "Deepwell Scout Ornithopter Water Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterMediumHullFront_Insulated_6_Recipe",
+   "name": "Insulated Assault Ornithopter Cockpit Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_BuggyHullFront_Insulated_6_Recipe",
+   "name": "Insulated Buggy Cockpit Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterTransportHullFront_Insulated_6_Recipe",
+   "name": "Insulated Carrier Ornithopter Main Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeHull_Insulated_6_Recipe",
+   "name": "Insulated Sandbike Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightHullFront_Insulated_6_Recipe",
+   "name": "Insulated Scout Ornithopter Cockpit Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_TreadwheelHull_Insulated_6_Recipe",
+   "name": "Insulated Treadwheel Hull Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_SandbikeGenerator_PolarCap_6_Recipe",
+   "name": "Sandbike Polar PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightGenerator_PolarCap_6_Recipe",
+   "name": "Scout Ornithopter Polar PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_OrnithopterLightWaterStorage_1_Recipe",
+   "name": "Scout Ornithopter Water Storage",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
    "members": []
   },
   {
@@ -454,6 +1090,15 @@
    "members": []
   },
   {
+   "key": "RCP_TreadwheelGenerator_PolarCap_6_Recipe",
+   "name": "Treadwheel Polar PSU Mk6",
+   "kind": "Schematic",
+   "category": "Vehicles",
+   "tier": 0,
+   "cost": 40,
+   "members": []
+  },
+  {
    "key": "RCP_TreadwheelGenerator_4_Recipe",
    "name": "Treadwheel PSU Mk4",
    "kind": "Schematic",
@@ -571,6 +1216,15 @@
    "category": "WaterDiscipline",
    "tier": 0,
    "cost": 0,
+   "members": []
+  },
+  {
+   "key": "BLD_WaterTower_Patent",
+   "name": "Water Tower",
+   "kind": "Building",
+   "category": "WaterDiscipline",
+   "tier": 0,
+   "cost": 40,
    "members": []
   },
   {
@@ -891,207 +1545,6 @@
    "category": "WaterDiscipline",
    "tier": 1,
    "cost": 3,
-   "members": []
-  },
-  {
-   "key": "RCP_HealthPack_Channeled_2_Recipe",
-   "name": "Healkit Mk2",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T1_MeleeKindjal0_Recipe",
-   "name": "Kindjal",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 2,
-   "members": []
-  },
-  {
-   "key": "DA_GRP_HeavyArmorT2",
-   "name": "Kirab Heavy Armor",
-   "kind": "Set",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 0,
-   "members": [
-    "RCP_T2_Combat_Choam_Heavy02_Top_Recipe",
-    "RCP_T2_Combat_Choam_Heavy02_Boots_Recipe",
-    "RCP_T2_Combat_Choam_Heavy02_Bottom_Recipe",
-    "RCP_T2_Combat_Choam_Heavy02_Gloves_Recipe",
-    "RCP_T2_Combat_Choam_Heavy02_Helmet_Recipe"
-   ]
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Heavy02_Boots_Recipe",
-   "name": "Kirab Heavy Boots",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Heavy02_Gloves_Recipe",
-   "name": "Kirab Heavy Gauntlet",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Heavy02_Helmet_Recipe",
-   "name": "Kirab Heavy Headwrap",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Heavy02_Top_Recipe",
-   "name": "Kirab Heavy Jerkin",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Heavy02_Bottom_Recipe",
-   "name": "Kirab Heavy Pants",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "DA_GRP_LightArmorT2",
-   "name": "Kirab Scout Armor",
-   "kind": "Set",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 0,
-   "members": [
-    "RCP_T2_Combat_Choam_Light02_Top_Recipe",
-    "RCP_T2_Combat_Choam_Light02_Bottom_Recipe",
-    "RCP_T2_Combat_Choam_Light02_Gloves_Recipe",
-    "RCP_T2_Combat_Choam_Light02_Helmet_Recipe",
-    "RCP_T2_Combat_Choam_Light02_Boots_Recipe"
-   ]
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Light02_Boots_Recipe",
-   "name": "Kirab Scout Boots",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Light02_Gloves_Recipe",
-   "name": "Kirab Scout Gloves",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Light02_Helmet_Recipe",
-   "name": "Kirab Scout Helmet",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Light02_Top_Recipe",
-   "name": "Kirab Scout Jacket",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_Combat_Choam_Light02_Bottom_Recipe",
-   "name": "Kirab Scout Pants",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_RangedWeapon_SMG_Recipe",
-   "name": "Standard Disruptor M11",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T3_RangedWeapon_Scattergun1_Recipe",
-   "name": "Standard GRDA 44",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_HarkAr3_Recipe",
-   "name": "Standard Karpov 38",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_KindjalRecipe",
-   "name": "Standard Kindjal",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T5_RangedWeapon_MaulaPistol3_Recipe",
-   "name": "Standard Maula Pistol",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_T2_MeleeWeapon_ChoamSword_Recipe",
-   "name": "Standard Sword",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 5,
-   "members": []
-  },
-  {
-   "key": "RCP_Crysknife_Recipe",
-   "name": "Unfixed Crysknife",
-   "kind": "Schematic",
-   "category": "Combat",
-   "tier": 2,
-   "cost": 0,
    "members": []
   },
   {
@@ -2172,6 +2625,15 @@
    "category": "Combat",
    "tier": 4,
    "cost": 5,
+   "members": []
+  },
+  {
+   "key": "RCP_HoltzmanShieldActiveDrain4_Recipe",
+   "name": "Holtzman Shield Mk6",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 4,
+   "cost": 40,
    "members": []
   },
   {
@@ -3747,6 +4209,56 @@
    "members": []
   },
   {
+   "key": "DA_GRP_ExplorationSuit_Choam_06",
+   "name": "Insulated Stillsuit",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": [
+    "RCP_ExplorationSuit_Choam_06_Top_Recipe",
+    "RCP_ExplorationSuit_Choam_06_Boots_Recipe",
+    "RCP_ExplorationSuit_Choam_06_Gloves_Recipe",
+    "RCP_ExplorationSuit_Choam_06_Mask_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_ExplorationSuit_Choam_06_Boots_Recipe",
+   "name": "Insulated Stillsuit Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_ExplorationSuit_Choam_06_Top_Recipe",
+   "name": "Insulated Stillsuit Garment",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_ExplorationSuit_Choam_06_Gloves_Recipe",
+   "name": "Insulated Stillsuit Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_ExplorationSuit_Choam_06_Mask_Recipe",
+   "name": "Insulated Stillsuit Mask",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
    "key": "RCP_T6_RocketAmmoRecipe",
    "name": "Missile",
    "kind": "Schematic",
@@ -3891,6 +4403,126 @@
    "members": []
   },
   {
+   "key": "DA_GRP_Insulated_Combat_Choam_Heavy06",
+   "name": "Water Shipper Heavy Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_Insulated_Combat_Choam_Heavy06_Top_Recipe",
+    "RCP_Insulated_Combat_Choam_Heavy06_Shoes_Recipe",
+    "RCP_Insulated_Combat_Choam_Heavy06_Bottom_Recipe",
+    "RCP_Insulated_Combat_Choam_Heavy06_Gloves_Recipe",
+    "RCP_Insulated_Combat_Choam_Heavy06_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Heavy06_Shoes_Recipe",
+   "name": "Water Shipper Heavy Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Heavy06_Top_Recipe",
+   "name": "Water Shipper Heavy Chestplate",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Heavy06_Gloves_Recipe",
+   "name": "Water Shipper Heavy Gauntlets",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Heavy06_Helmet_Recipe",
+   "name": "Water Shipper Heavy Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Heavy06_Bottom_Recipe",
+   "name": "Water Shipper Heavy Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "DA_GRP_Insulated_Combat_Choam_Light06",
+   "name": "Water Shipper Scout Armor",
+   "kind": "Set",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": [
+    "RCP_Insulated_Combat_Choam_Light06_Top_Recipe",
+    "RCP_Insulated_Combat_Choam_Light06_Boots_Recipe",
+    "RCP_Insulated_Combat_Choam_Light06_Bottom_Recipe",
+    "RCP_Insulated_Combat_Choam_Light06_Gloves_Recipe",
+    "RCP_Insulated_Combat_Choam_Light06_Helmet_Recipe"
+   ]
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Light06_Boots_Recipe",
+   "name": "Water Shipper Scout Boots",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Light06_Gloves_Recipe",
+   "name": "Water Shipper Scout Gloves",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Light06_Helmet_Recipe",
+   "name": "Water Shipper Scout Helmet",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Light06_Top_Recipe",
+   "name": "Water Shipper Scout Jacket",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
+   "key": "RCP_Insulated_Combat_Choam_Light06_Bottom_Recipe",
+   "name": "Water Shipper Scout Pants",
+   "kind": "Schematic",
+   "category": "Combat",
+   "tier": 6,
+   "cost": 0,
+   "members": []
+  },
+  {
    "key": "BLD_AdvancedWearablesFabricator_Patent",
    "name": "Advanced Garment Fabricator",
    "kind": "Building",
@@ -4031,6 +4663,24 @@
    "category": "Exploration",
    "tier": 6,
    "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_B1C4_Unique_Consumable_T2_Recipe",
+   "name": "Potent Thermo-cap",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 6,
+   "cost": 40,
+   "members": []
+  },
+  {
+   "key": "RCP_B1C4_Unique_Consumable_Recipe",
+   "name": "Thermo-cap",
+   "kind": "Schematic",
+   "category": "Exploration",
+   "tier": 6,
+   "cost": 20,
    "members": []
   },
   {

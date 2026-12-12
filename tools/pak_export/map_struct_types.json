@@ -1,0 +1,1522 @@
+{
+ "AbilityAndBoostTypeMap": {
+  "Key": "EItemTemplateID",
+  "Value": null
+ },
+ "AcousticTextureParamsMap": {
+  "Key": "Guid",
+  "Value": "AkAcousticTextureParams"
+ },
+ "ActionInstanceData": {
+  "Key": null,
+  "Value": "InputActionInstance"
+ },
+ "AkGeometryMap": {
+  "Key": null,
+  "Value": "AkGeometrySurfacePropertiesToMap"
+ },
+ "AllianceColors": {
+  "Key": null,
+  "Value": "LinearColor"
+ },
+ "AnimBpPhysicsAssets": {
+  "Key": null,
+  "Value": "AnimBpGeneratedPhysicsAssets"
+ },
+ "AssignmentMaterialsById": {
+  "Key": "HoudiniMaterialIdentifier",
+  "Value": null
+ },
+ "AttachedInstanceComponents": {
+  "Key": null,
+  "Value": "Transform"
+ },
+ "AttributeCurves": {
+  "Key": "AnimationAttributeIdentifier",
+  "Value": "AttributeCurve"
+ },
+ "AutomaticMapValidationLists": {
+  "Key": null,
+  "Value": "AutomaticMapValidationList"
+ },
+ "AuxBusLanguageMap": {
+  "Key": "WwiseLanguageCookedData",
+  "Value": "WwiseAuxBusCookedData"
+ },
+ "BakedOutputObjects": {
+  "Key": "HoudiniBakedOutputObjectIdentifier",
+  "Value": "HoudiniBakedOutputObject"
+ },
+ "BakedWorkResultObjectOutputs": {
+  "Key": null,
+  "Value": "HoudiniPDGWorkResultObjectBakedOutput"
+ },
+ "BigMomentsData": {
+  "Key": "GameplayTag",
+  "Value": "BigMomentData"
+ },
+ "BindingGroups": {
+  "Key": null,
+  "Value": "MovieSceneObjectBindingIDs"
+ },
+ "BindingIdToReferences": {
+  "Key": "Guid",
+  "Value": "LevelSequenceBindingReferenceArray"
+ },
+ "BoneRotationOffsets": {
+  "Key": null,
+  "Value": "Quat"
+ },
+ "BoundActorComponents": {
+  "Key": "Guid",
+  "Value": null
+ },
+ "BreakEventRegistrations": {
+  "Key": null,
+  "Value": "BreakEventCallbackWrapper"
+ },
+ "CachedInputNodes": {
+  "Key": "Guid",
+  "Value": "Guid"
+ },
+ "CachedOutputNodes": {
+  "Key": "HoudiniOutputObjectIdentifier",
+  "Value": "Guid"
+ },
+ "CellMap": {
+  "Key": "IntPoint",
+  "Value": "RVTGridCellData"
+ },
+ "ChainSettings": {
+  "Key": null,
+  "Value": "TargetChainSettings"
+ },
+ "ChallengeRoomAudioEvents": {
+  "Key": null,
+  "Value": "ChallengeRoomAudioEventData"
+ },
+ "ChannelDefinitionMap": {
+  "Key": null,
+  "Value": "ChannelDefinition"
+ },
+ "ChannelsTracks": {
+  "Key": null,
+  "Value": "RichCurves"
+ },
+ "ClientPerSignificanceSettings": {
+  "Key": null,
+  "Value": "ComponentSignificanceOptimizationSettings"
+ },
+ "CollisionEventRegistrations": {
+  "Key": null,
+  "Value": "ChaosHandlerSet"
+ },
+ "CommonInputPlatformData": {
+  "Key": null,
+  "Value": "CommonInputPlatformBaseData"
+ },
+ "ContextSteeringParameters": {
+  "Key": null,
+  "Value": "MercunaContextualSteeringActorParameters"
+ },
+ "ContractAnchors": {
+  "Key": null,
+  "Value": "GameplayTagQuery"
+ },
+ "ControlChannelMap": {
+  "Key": null,
+  "Value": "ChannelMapInfo"
+ },
+ "ControlCustomizations": {
+  "Key": "RigElementKey",
+  "Value": "RigControlElementCustomization"
+ },
+ "CookedComponentInstancingData": {
+  "Key": null,
+  "Value": "BlueprintCookedComponentInstancingData"
+ },
+ "CookedPropertyGuids": {
+  "Key": null,
+  "Value": "Guid"
+ },
+ "CrumblingEventRegistrations": {
+  "Key": null,
+  "Value": "CrumblingEventCallbackWrapper"
+ },
+ "CurrentEntryAmount": {
+  "Key": "Guid",
+  "Value": null
+ },
+ "CurveConversionAssetMap": {
+  "Key": null,
+  "Value": "SoftObjectPath"
+ },
+ "CurveData": {
+  "Key": null,
+  "Value": "RichCurve"
+ },
+ "CustomLODMapping": {
+  "Key": null,
+  "Value": "LODMappingData"
+ },
+ "CustomizableObjectParametersTags": {
+  "Key": null,
+  "Value": "ParameterTags"
+ },
+ "DamageMitigationStats": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "DataInterfaceStorage": {
+  "Key": "NiagaraVariableBase",
+  "Value": null
+ },
+ "DefaultInputBakeSettings": {
+  "Key": null,
+  "Value": "GLTFOverrideMaterialBakeSettings"
+ },
+ "Dependencies": {
+  "Key": "RigVMGraphFunctionIdentifier",
+  "Value": null
+ },
+ "DeviceOverrideData": {
+  "Key": null,
+  "Value": "AudioBasedVibrationData"
+ },
+ "DirectorInstances": {
+  "Key": "MovieSceneSequenceID",
+  "Value": null
+ },
+ "DisableVirtualLayers": {
+  "Key": null,
+  "Value": "MultilayerProjectorLayer"
+ },
+ "DrinkFillableGameplayEffect": {
+  "Key": "EFillableType",
+  "Value": null
+ },
+ "DrinkFillableHydrateFactor": {
+  "Key": "EFillableType",
+  "Value": null
+ },
+ "EditLayers": {
+  "Key": null,
+  "Value": "HoudiniClearedTargetLayer"
+ },
+ "EntityComponentFields": {
+  "Key": null,
+  "Value": "MovieSceneEntityComponentField"
+ },
+ "Entries": {
+  "Key": null,
+  "Value": "CustomizedToolMenuEntry"
+ },
+ "EntryOrder": {
+  "Key": null,
+  "Value": "CustomizedToolMenuNameArray"
+ },
+ "EventLanguageMap": {
+  "Key": "WwiseLanguageCookedData",
+  "Value": "WwiseEventCookedData"
+ },
+ "EventTracks": {
+  "Key": null,
+  "Value": "CacheEventTrack"
+ },
+ "ExpansionStates": {
+  "Key": null,
+  "Value": "MovieSceneExpansionState"
+ },
+ "ExpiredPooledShakesMap": {
+  "Key": null,
+  "Value": "PooledCameraShakes"
+ },
+ "FilterOptionsByMarkerTag": {
+  "Key": "GameplayTag",
+  "Value": "MarkerFilterOptions"
+ },
+ "FloatyBitsRotationMap": {
+  "Key": null,
+  "Value": "Rotator"
+ },
+ "FunctionsMetaData": {
+  "Key": null,
+  "Value": "StructCookedMetaDataStore"
+ },
+ "GPUScriptParameterInfos": {
+  "Key": "NiagaraCompileHash",
+  "Value": "NDIDataChannel_GPUScriptParameterAccessInfo"
+ },
+ "GamepadInputOverrides": {
+  "Key": null,
+  "Value": "CommonInputTypeInfo"
+ },
+ "GraphAssetPlayerInformation": {
+  "Key": null,
+  "Value": "GraphAssetPlayerInformation"
+ },
+ "GraphBlendOptions": {
+  "Key": null,
+  "Value": "AnimGraphBlendOptions"
+ },
+ "GraphNameAssetPlayers": {
+  "Key": null,
+  "Value": "GraphAssetPlayerInformation"
+ },
+ "GroundAgentTypes": {
+  "Key": null,
+  "Value": "MercunaGroundAgentProperties"
+ },
+ "Groups": {
+  "Key": null,
+  "Value": "ResourceNodePointGroup"
+ },
+ "HLODActors": {
+  "Key": null,
+  "Value": "HLODProxyMesh"
+ },
+ "HardwareCursors": {
+  "Key": null,
+  "Value": "HardwareCursorReference"
+ },
+ "HashToStreamableBlock": {
+  "Key": null,
+  "Value": "MutableStreamableBlock"
+ },
+ "Hierarchies": {
+  "Key": null,
+  "Value": "MovieSceneSequenceHierarchy"
+ },
+ "Hierarchy": {
+  "Key": "MovieSceneSequenceID",
+  "Value": "MovieSceneSequenceHierarchyNode"
+ },
+ "InColors": {
+  "Key": null,
+  "Value": "LinearColor"
+ },
+ "Ingredients": {
+  "Key": "EItemTemplateID",
+  "Value": "CraftingRecipeIngredient"
+ },
+ "Inputs": {
+  "Key": null,
+  "Value": "GLTFOverrideMaterialBakeSettings"
+ },
+ "InputsInjectedThisTick": {
+  "Key": null,
+  "Value": "InjectedInputArray"
+ },
+ "Inputs_Bool": {
+  "Key": null,
+  "Value": "MovieSceneBoolChannel"
+ },
+ "Inputs_Float": {
+  "Key": null,
+  "Value": "MovieSceneFloatChannel"
+ },
+ "Inputs_Int": {
+  "Key": null,
+  "Value": "MovieSceneIntegerChannel"
+ },
+ "Inputs_String": {
+  "Key": null,
+  "Value": "MovieSceneStringChannel"
+ },
+ "Inputs_Trigger": {
+  "Key": null,
+  "Value": "MovieSceneAudioTriggerChannel"
+ },
+ "InstancedOutputs": {
+  "Key": "HoudiniOutputObjectIdentifier",
+  "Value": "HoudiniInstancedOutput"
+ },
+ "InstancedStaticMeshComponents": {
+  "Key": "HLODInstancingKey",
+  "Value": null
+ },
+ "InverseMap": {
+  "Key": "ESpiceFieldType",
+  "Value": "EMapMarker"
+ },
+ "ItemCosts": {
+  "Key": "EItemTemplateID",
+  "Value": null
+ },
+ "KeyToIndex": {
+  "Key": "RigElementKey",
+  "Value": null
+ },
+ "KeysPressedThisTick": {
+  "Key": "Key",
+  "Value": "Vector"
+ },
+ "Map": {
+  "Key": null,
+  "Value": "MeshSectionInfo"
+ },
+ "MapOverrideSettings": {
+  "Key": null,
+  "Value": "OptimizationSettings"
+ },
+ "MarkerTypeSurveyingConfig": {
+  "Key": "EMapMarker",
+  "Value": "MarkerTypeSurveyConfiguration"
+ },
+ "MeleeAnimSets": {
+  "Key": null,
+  "Value": "MeleeAnimSet"
+ },
+ "MiningYieldTiersMap": {
+  "Key": null,
+  "Value": "MiningYieldTierData"
+ },
+ "ModulationMappings": {
+  "Key": null,
+  "Value": "SourceEffectMotionFilterModulationSettings"
+ },
+ "ModuleData": {
+  "Key": "GameplayTag",
+  "Value": "ModuleDynamicData"
+ },
+ "MultilayerProjectors": {
+  "Key": null,
+  "Value": "MultilayerProjector"
+ },
+ "NewSetByCallerValues": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "NodeColorsMap": {
+  "Key": null,
+  "Value": "NodeColors"
+ },
+ "NodeTypeMap": {
+  "Key": null,
+  "Value": "AnimNodeStructData"
+ },
+ "NotificationAudioEvents": {
+  "Key": "ENotificationType",
+  "Value": null
+ },
+ "Operands": {
+  "Key": null,
+  "Value": "RigVMOperand"
+ },
+ "OrderedSavedPoseIndicesMap": {
+  "Key": null,
+  "Value": "CachedPoseIndices"
+ },
+ "OriginDataMap": {
+  "Key": "GameplayTag",
+  "Value": "ItemOriginGUIData"
+ },
+ "OrnithopterFlightModeDamageMitigation": {
+  "Key": null,
+  "Value": "DamageMitigationMap"
+ },
+ "OutGoals": {
+  "Key": null,
+  "Value": "IKRigGoal"
+ },
+ "Outcome": {
+  "Key": "EItemTemplateID",
+  "Value": "CraftingRecipeOutcome"
+ },
+ "OutputObjects": {
+  "Key": "HoudiniOutputObjectIdentifier",
+  "Value": "HoudiniOutputObject"
+ },
+ "OutputTextureLinkData": {
+  "Key": null,
+  "Value": "Guid"
+ },
+ "Outputs": {
+  "Key": "HoudiniOutputObjectIdentifier",
+  "Value": "HoudiniAssetBlueprintOutput"
+ },
+ "ParameterOptions": {
+  "Key": null,
+  "Value": "PopulationClassParameterOptions"
+ },
+ "ParameterUIDataMap": {
+  "Key": null,
+  "Value": "ParameterUIData"
+ },
+ "ParametersMappings": {
+  "Key": null,
+  "Value": "ParameterRenamedValues"
+ },
+ "PendingEventsByRootInstance": {
+  "Key": "MovieSceneEvaluationInstanceKey",
+  "Value": "MovieSceneEvaluationHookEventContainer"
+ },
+ "PerActorSettings": {
+  "Key": null,
+  "Value": "ActorOptimizationSettings"
+ },
+ "PerAgentTypeModifiers": {
+  "Key": "MercunaAgentType",
+  "Value": "MercunaModifier"
+ },
+ "PerComponentSettings": {
+  "Key": null,
+  "Value": "ComponentOptimizationSettings"
+ },
+ "PerDeviceOverrides": {
+  "Key": null,
+  "Value": "ForceFeedbackEffectOverridenChannelDetails"
+ },
+ "PerLevelPrereqModuleTags": {
+  "Key": null,
+  "Value": "GameplayTagContainer"
+ },
+ "PerkData": {
+  "Key": "GameplayTag",
+  "Value": "PerkDynamicData"
+ },
+ "PerkUnlocks": {
+  "Key": null,
+  "Value": "ModulePerkUIData"
+ },
+ "Perks": {
+  "Key": null,
+  "Value": "ModulePerk"
+ },
+ "PhysicsAssetsMergingParameters": {
+  "Key": null,
+  "Value": "AssetMergingParameters"
+ },
+ "PlaceableCategories": {
+  "Key": "EBuildableStructureCategoryType",
+  "Value": "BuildingStructureCollectionPlaceableArray"
+ },
+ "PlayerControllerMap": {
+  "Key": "UniqueNetIdRepl",
+  "Value": null
+ },
+ "PossessedObjects": {
+  "Key": null,
+  "Value": "LevelSequenceObject"
+ },
+ "PreallocatedInstances": {
+  "Key": null,
+  "Value": "GameplayCueNotifyActorArray"
+ },
+ "PrevModuleData": {
+  "Key": "GameplayTag",
+  "Value": "ModuleDynamicData"
+ },
+ "PrevPerkData": {
+  "Key": "GameplayTag",
+  "Value": "PerkDynamicData"
+ },
+ "PreviousNameMap": {
+  "Key": "RigElementKey",
+  "Value": "RigElementKey"
+ },
+ "Profiles": {
+  "Key": null,
+  "Value": "RetargetProfile"
+ },
+ "Progress Background Map": {
+  "Key": null,
+  "Value": "LinearColor"
+ },
+ "PropertiesMetaData": {
+  "Key": null,
+  "Value": "FieldCookedMetaDataStore"
+ },
+ "PurchasedLimitedItemAmounts": {
+  "Key": "EItemTemplateID",
+  "Value": null
+ },
+ "RecentlyKilledVictims": {
+  "Key": "UniqueID",
+  "Value": "Timespan"
+ },
+ "Recipe": {
+  "Key": "EItemTemplateID",
+  "Value": null
+ },
+ "RegisteredTabsByID": {
+  "Key": null,
+  "Value": "CommonRegisteredTabInfo"
+ },
+ "RemovalEventRegistrations": {
+  "Key": null,
+  "Value": "RemovalEventCallbackWrapper"
+ },
+ "RenderPassData": {
+  "Key": "MoviePipelinePassIdentifier",
+  "Value": "MoviePipelineRenderPassOutputData"
+ },
+ "ReplacementMaterialsById": {
+  "Key": "HoudiniMaterialIdentifier",
+  "Value": null
+ },
+ "RequiredSkillTags": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "ResourceTierMap": {
+  "Key": "EItemTemplateID",
+  "Value": null
+ },
+ "RestrictionStatuses": {
+  "Key": "EBuildableStructureCategoryType",
+  "Value": null
+ },
+ "RetargetPoses": {
+  "Key": null,
+  "Value": "IKRetargetPose"
+ },
+ "ReturnValue": {
+  "Key": "EntityId",
+  "Value": "LinearColor"
+ },
+ "RollbackNetStartupActors": {
+  "Key": null,
+  "Value": "RollbackNetStartupActorInfo"
+ },
+ "Sections": {
+  "Key": null,
+  "Value": "CustomizedToolMenuSection"
+ },
+ "ServerPerLodSettings": {
+  "Key": null,
+  "Value": "ComponentLODOptimizationSettings"
+ },
+ "ServerWidgets": {
+  "Key": "ServerID",
+  "Value": null
+ },
+ "SetByCallerTagMagnitudes": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "Settings": {
+  "Key": null,
+  "Value": "DuneArmorItemAudioSetting"
+ },
+ "SettingsMap": {
+  "Key": null,
+  "Value": "PlatformSettingsInstances"
+ },
+ "ShareSetLanguageMap": {
+  "Key": "WwiseLanguageCookedData",
+  "Value": "WwiseShareSetCookedData"
+ },
+ "SoftwareCursors": {
+  "Key": null,
+  "Value": "SoftClassPath"
+ },
+ "SoundBankLanguageMap": {
+  "Key": "WwiseLanguageCookedData",
+  "Value": "WwiseSoundBankCookedData"
+ },
+ "SourceItems": {
+  "Key": null,
+  "Value": "NodeItem"
+ },
+ "SourceRetargetPoses": {
+  "Key": null,
+  "Value": "IKRetargetPose"
+ },
+ "SpawnedEntryAmountDuringVision": {
+  "Key": "Guid",
+  "Value": null
+ },
+ "SpecificItemsThatPlayerCanBuy": {
+  "Key": "EItemTemplateID",
+  "Value": "VendorIndividualItemData"
+ },
+ "SpecificItemsThatPlayerCanSell": {
+  "Key": "EItemTemplateID",
+  "Value": "VendorIndividualItemData"
+ },
+ "SpiceFieldTypeToMarkerTypeMap": {
+  "Key": "EMapMarker",
+  "Value": "ESpiceFieldType"
+ },
+ "SpiceSaturationBarOutlineMap": {
+  "Key": null,
+  "Value": "LinearColor"
+ },
+ "SpiceYieldByType": {
+  "Key": "ESpiceFieldType",
+  "Value": null
+ },
+ "StateUIDataMap": {
+  "Key": null,
+  "Value": "ParameterUIData"
+ },
+ "StaticMeshSurfaceOverride": {
+  "Key": null,
+  "Value": "AkGeometrySurfaceOverride"
+ },
+ "StrToStruct": {
+  "Key": null,
+  "Value": "StructSerializerBuiltinTestStruct"
+ },
+ "StrToVec": {
+  "Key": null,
+  "Value": "Vector"
+ },
+ "SubContentBlocksSettings": {
+  "Key": "SoftObjectPath",
+  "Value": "TerrainBlockTemplateSubLevelContentBlockSettings"
+ },
+ "SubLevelGroupsSettings": {
+  "Key": null,
+  "Value": "TerrainBlockTemplateSubLevelGroupSettings"
+ },
+ "SubLevelsGroups": {
+  "Key": null,
+  "Value": "TerrainBlockTemplateSubLevelGroupSettings"
+ },
+ "SubSectionRanges": {
+  "Key": "Guid",
+  "Value": "MovieSceneFrameRange"
+ },
+ "SubSequences": {
+  "Key": "MovieSceneSequenceID",
+  "Value": "MovieSceneSubSequenceData"
+ },
+ "SurfaceAgentTypes": {
+  "Key": null,
+  "Value": "MercunaSurfaceAgentProperties"
+ },
+ "Systems": {
+  "Key": null,
+  "Value": "NiagaraOutlinerSystemData"
+ },
+ "TagSources": {
+  "Key": null,
+  "Value": "GameplayTagSource"
+ },
+ "TagsToTierDataMap": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "TargetItems": {
+  "Key": null,
+  "Value": "NodeItem"
+ },
+ "TargetRetargetPoses": {
+  "Key": null,
+  "Value": "IKRetargetPose"
+ },
+ "TextureLayerParameterToRefArray": {
+  "Key": "Guid",
+  "Value": null
+ },
+ "Textures": {
+  "Key": null,
+  "Value": "MaskOutTexture"
+ },
+ "TierIconsMap": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "ToastData": {
+  "Key": "ENotificationType",
+  "Value": null
+ },
+ "TrackSignatureToTrackIdentifier": {
+  "Key": "Guid",
+  "Value": "MovieSceneTrackIdentifier"
+ },
+ "TrackTemplateFields": {
+  "Key": null,
+  "Value": "MovieSceneEvaluationField"
+ },
+ "TrackTemplates": {
+  "Key": null,
+  "Value": "MovieSceneEvaluationTemplate"
+ },
+ "Tracks": {
+  "Key": "MovieSceneTrackIdentifier",
+  "Value": "MovieSceneEvaluationTrack"
+ },
+ "TransitionTiles": {
+  "Key": "BiomeNeighborhood",
+  "Value": "TiledLandscapeTileWithLODs"
+ },
+ "TranslationNameToIndexMap": {
+  "Key": null,
+  "Value": "GameplayCueTranslatorNodeIndex"
+ },
+ "Types": {
+  "Key": "MercunaAgentType",
+  "Value": null
+ },
+ "UnfilteredMontageAnimNotifies": {
+  "Key": null,
+  "Value": "AnimNotifyArray"
+ },
+ "UniqueTileDetailsByNameMap": {
+  "Key": null,
+  "Value": "IntPoint"
+ },
+ "UserParameterRedirects": {
+  "Key": "NiagaraVariable",
+  "Value": "NiagaraVariable"
+ },
+ "VariableIndices": {
+  "Key": "NiagaraVariableBase",
+  "Value": null
+ },
+ "VectorParameterValues": {
+  "Key": null,
+  "Value": "LinearColor"
+ },
+ "WeakUserWidgetData": {
+  "Key": null,
+  "Value": "SequenceTickManagerWidgetData"
+ },
+ "WeightMaps": {
+  "Key": null,
+  "Value": "PointWeightMap"
+ },
+ "WorldData": {
+  "Key": null,
+  "Value": "NiagaraOutlinerWorldData"
+ },
+ "WorldParticleSystemPools": {
+  "Key": null,
+  "Value": "NCPool"
+ },
+ "m_AbandonedDecayCurves": {
+  "Key": null,
+  "Value": "RuntimeFloatCurve"
+ },
+ "m_Abilities": {
+  "Key": "ENpcCombatAbilityName",
+  "Value": "NpcAbilityInfo"
+ },
+ "m_Actions": {
+  "Key": "EInputAction",
+  "Value": null
+ },
+ "m_ActiveFractureLines": {
+  "Key": null,
+  "Value": "InterpCurveVector"
+ },
+ "m_ActorToSpawn": {
+  "Key": null,
+  "Value": "SpiceVisionActorTuningArray"
+ },
+ "m_AddictionStateConfigs": {
+  "Key": null,
+  "Value": "SpiceAddictionStateConfig"
+ },
+ "m_AllianceColors": {
+  "Key": null,
+  "Value": "LinearColor"
+ },
+ "m_AreaDefineMeshComponents": {
+  "Key": "MapAreaId",
+  "Value": null
+ },
+ "m_AssetReferencerCollection": {
+  "Key": "EItemTemplateID",
+  "Value": "ItemReferencerRecord"
+ },
+ "m_AssignedBehaviorInfo": {
+  "Key": "EModularAIBehaviorName",
+  "Value": "ModularAiBehaviorInfo"
+ },
+ "m_Bindings": {
+  "Key": null,
+  "Value": "CinematicsBindings"
+ },
+ "m_BinocularsInWorldMarkers": {
+  "Key": "MarkerId",
+  "Value": null
+ },
+ "m_BiomeSequenceDataCache": {
+  "Key": null,
+  "Value": "BiomeSequenceDataCache"
+ },
+ "m_BiomesPerRadiationLevel": {
+  "Key": null,
+  "Value": "RadiationBiome"
+ },
+ "m_BodyPartValues": {
+  "Key": null,
+  "Value": "CCValidFloatValues"
+ },
+ "m_BotPawns": {
+  "Key": "Guid",
+  "Value": null
+ },
+ "m_BucketConfiguration": {
+  "Key": null,
+  "Value": "PlayerActionBucketTypeInfo"
+ },
+ "m_BuildableTierData": {
+  "Key": "EBuildableTier",
+  "Value": "BuildableTierData"
+ },
+ "m_BuildableTypesCache": {
+  "Key": "EBuildableType",
+  "Value": null
+ },
+ "m_BuildingPieces": {
+  "Key": "EBuildableType",
+  "Value": "BuildingBlueprintBuildingItemContainer"
+ },
+ "m_CachedChatMessages": {
+  "Key": "Guid",
+  "Value": null
+ },
+ "m_CachedDimensionInfos": {
+  "Key": null,
+  "Value": "DimensionInfoContainer"
+ },
+ "m_CachedFeedbackItems": {
+  "Key": "EInputContext",
+  "Value": null
+ },
+ "m_CachedInvites": {
+  "Key": "UniqueID",
+  "Value": "PartyInvitation"
+ },
+ "m_CachedMemberToPartyId": {
+  "Key": "UniqueID",
+  "Value": "UniqueID"
+ },
+ "m_CachedOutcomeInventories": {
+  "Key": "InventoryTypeFilter",
+  "Value": "InventoriesList"
+ },
+ "m_CachedParties": {
+  "Key": "UniqueID",
+  "Value": "Party"
+ },
+ "m_CameraModifiers": {
+  "Key": "EPostProcessCameraModifierName",
+  "Value": "PostProcessCameraModifierData"
+ },
+ "m_CameraSpringOffsets": {
+  "Key": null,
+  "Value": "CameraSpringOffsetConfig"
+ },
+ "m_CategorySetupData": {
+  "Key": null,
+  "Value": "SocialFriendsListCategorySetupData"
+ },
+ "m_ChangedCustomizationInfo": {
+  "Key": null,
+  "Value": "VehicleCustomizationInfo"
+ },
+ "m_CheckpointStateMap": {
+  "Key": null,
+  "Value": "CheckpointState"
+ },
+ "m_Checkpoints": {
+  "Key": null,
+  "Value": "GenericCheckpoint"
+ },
+ "m_CircuitElements": {
+  "Key": "EntityId",
+  "Value": null
+ },
+ "m_ClothingModifierEffects": {
+  "Key": "UniqueID",
+  "Value": "ActiveGameplayEffectHandle"
+ },
+ "m_Clusters": {
+  "Key": null,
+  "Value": "WorldLayoutClusterEntry"
+ },
+ "m_ColorMap": {
+  "Key": null,
+  "Value": "LinearColor"
+ },
+ "m_CombatAbilityDecisionSets": {
+  "Key": "ENPCCombatBehaviorSetName",
+  "Value": "NpcAbilitySetData"
+ },
+ "m_Conditions": {
+  "Key": null,
+  "Value": "LandsraadUIConditionInfo"
+ },
+ "m_ContentTypeToConfiguration": {
+  "Key": null,
+  "Value": "ContentConfiguration"
+ },
+ "m_ContractListEntriesData": {
+  "Key": "ContractInfoKey",
+  "Value": null
+ },
+ "m_CurrentFeedbackItems": {
+  "Key": "EInputContext",
+  "Value": null
+ },
+ "m_CurrentHighlightedActors": {
+  "Key": null,
+  "Value": "HighlightActorData"
+ },
+ "m_CustomizationData": {
+  "Key": null,
+  "Value": "WeaponCustomizationData"
+ },
+ "m_DamageMitigationStats": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "m_DangerZoneMovementInfo": {
+  "Key": null,
+  "Value": "DangerZoneLocationAndVelocity"
+ },
+ "m_Data": {
+  "Key": null,
+  "Value": "NpcDialogueData"
+ },
+ "m_DefaultBuildingDamageMitigation": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "m_DefaultDamageMitigation": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "m_DefaultMitigationStats": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "m_DefaultPlaceableDamageMitigation": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "m_DefaultShieldDamageMitigation": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "m_DefaultShowrooms": {
+  "Key": null,
+  "Value": "ShowroomDefinition"
+ },
+ "m_DefaultTimerIntervals": {
+  "Key": null,
+  "Value": "TimerIntervalPerLod"
+ },
+ "m_DesiredEntryClassMapping": {
+  "Key": "ENotificationType",
+  "Value": null
+ },
+ "m_DisplacementState": {
+  "Key": null,
+  "Value": "DynamicVolumeState"
+ },
+ "m_DuneS2SControllerActorsMap": {
+  "Key": null,
+  "Value": "PerServerSetRankBulkData"
+ },
+ "m_DynamicBTMap": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_DynamicBTs": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_DynamicMarkerDataMap": {
+  "Key": "EntityId",
+  "Value": "DynamicMarkerData"
+ },
+ "m_EncounterGroupMapping": {
+  "Key": null,
+  "Value": "EncounterNodeGroupSettings"
+ },
+ "m_EquipmentSlotBoundsMap": {
+  "Key": null,
+  "Value": "BoxSphereBounds"
+ },
+ "m_ExplorationVolumeToJourneyNodeNameMap": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_ExternalConditions": {
+  "Key": null,
+  "Value": "ExternalContractConditionData"
+ },
+ "m_FactionMarkerMap": {
+  "Key": "EFaction",
+  "Value": null
+ },
+ "m_FactionScoreMap": {
+  "Key": "EFaction",
+  "Value": null
+ },
+ "m_FactionTagToDisplayName": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_FactionsMap": {
+  "Key": "EFaction",
+  "Value": null
+ },
+ "m_FractureLineGroupMap": {
+  "Key": null,
+  "Value": "FractureLineGroup"
+ },
+ "m_FriendInvitesCategoriesToPlayerEntries": {
+  "Key": null,
+  "Value": "PlayerInfoEntries"
+ },
+ "m_FriendsListCategoriesToPlayerEntries": {
+  "Key": null,
+  "Value": "PlayerInfoEntries"
+ },
+ "m_GUIAudioEvents": {
+  "Key": "EGUIAudioEventsType",
+  "Value": null
+ },
+ "m_GenericActorsTemplates": {
+  "Key": null,
+  "Value": "GenericActorTemplateRowBase"
+ },
+ "m_GhostsData": {
+  "Key": null,
+  "Value": "SimilarPositionBuildableGhostArray"
+ },
+ "m_GroupedContractData": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_Groups": {
+  "Key": null,
+  "Value": "ResourceNodePointGroup"
+ },
+ "m_GruntEvents": {
+  "Key": "EDunePlayerVoiceGrunt",
+  "Value": "DunePlayerVoiceGrunt"
+ },
+ "m_HitSweeps": {
+  "Key": null,
+  "Value": "Transform"
+ },
+ "m_InWorldMarkers": {
+  "Key": "MarkerId",
+  "Value": null
+ },
+ "m_InputActionWidgets": {
+  "Key": "EInputAction",
+  "Value": null
+ },
+ "m_InputContextWidgets": {
+  "Key": "EInputContext",
+  "Value": null
+ },
+ "m_InstancesContent": {
+  "Key": null,
+  "Value": "EncounterContent"
+ },
+ "m_InstancesResourceNode": {
+  "Key": null,
+  "Value": "ResourceNodeInfo"
+ },
+ "m_IntersectingIndices": {
+  "Key": null,
+  "Value": "Vector"
+ },
+ "m_ItemDataToEntryDataMap": {
+  "Key": null,
+  "Value": "SettingsEntryRef"
+ },
+ "m_ItemTemplateLootDistributionLink": {
+  "Key": "EItemTemplateID",
+  "Value": "ItemTemplateLootDistributionLink"
+ },
+ "m_ItemTiers": {
+  "Key": null,
+  "Value": "ItemTierData"
+ },
+ "m_JourneyCategories": {
+  "Key": null,
+  "Value": "JourneyCategory"
+ },
+ "m_JourneyNodeToMarkerIdMap": {
+  "Key": null,
+  "Value": "MarkerId"
+ },
+ "m_JourneyProgressionStatePresets": {
+  "Key": "GameplayTag",
+  "Value": "JourneyProgressionStatePreset"
+ },
+ "m_JourneyStoryEventComponentMap": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_KeybindsIgnoreMap": {
+  "Key": null,
+  "Value": "KeybindNameList"
+ },
+ "m_LandsraadTaskProgressPerFaction": {
+  "Key": "EFaction",
+  "Value": "LandsraadBoardTaskProgress"
+ },
+ "m_LandsraadTaskStatePerFaction": {
+  "Key": "EFaction",
+  "Value": "LandsraadBoardTaskState"
+ },
+ "m_ListItemsData": {
+  "Key": "UniqueID",
+  "Value": null
+ },
+ "m_ListenActions": {
+  "Key": null,
+  "Value": "ListenActionArray"
+ },
+ "m_LoadedLevelSequenceMap": {
+  "Key": null,
+  "Value": "LevelSequenceData"
+ },
+ "m_LoadedModularAIBehaviorsMap": {
+  "Key": "EModularAIBehaviorName",
+  "Value": "LoadedModularAIBehavior"
+ },
+ "m_MapStartEvents": {
+  "Key": "EDuneMapId",
+  "Value": null
+ },
+ "m_Maps": {
+  "Key": "EDuneMapId",
+  "Value": "MapFeaturesEntry"
+ },
+ "m_MarkerIdToJourneyNodeMap": {
+  "Key": "MarkerId",
+  "Value": null
+ },
+ "m_MarkerMap": {
+  "Key": "MarkerId",
+  "Value": "MapMarkerSPSItem"
+ },
+ "m_MarkerTypeScalars": {
+  "Key": "EMapMarker",
+  "Value": "MarkerTypeScalarSetting"
+ },
+ "m_MarkerWidgets": {
+  "Key": "MarkerId",
+  "Value": null
+ },
+ "m_MarkersFromOlderTransfer": {
+  "Key": "MarkerId",
+  "Value": "MapMarkerSPSItem"
+ },
+ "m_MasteringModes": {
+  "Key": null,
+  "Value": "DuneAudioMasteringMode"
+ },
+ "m_MaterialParameterTotals": {
+  "Key": null,
+  "Value": "MaterialParameterTotalData"
+ },
+ "m_MaterialParameterTrackContainers": {
+  "Key": null,
+  "Value": "MaterialParameterTrackContainer"
+ },
+ "m_MentatVisionArchetypeIcons": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_ModeGameplayTags": {
+  "Key": null,
+  "Value": "GameplayTag"
+ },
+ "m_ModularSquadAIBehaviors": {
+  "Key": "EModularAIBehaviorName",
+  "Value": "ModularAiBehaviorInstance"
+ },
+ "m_ModuleSubTypes": {
+  "Key": "EVehicleModuleSubType",
+  "Value": "VehicleCustomizationModule"
+ },
+ "m_ModuleTypes": {
+  "Key": null,
+  "Value": "VehicleCustomizationModule"
+ },
+ "m_Modules": {
+  "Key": "EVehicleModuleTemplateID",
+  "Value": "EVehicleModuleTemplateID"
+ },
+ "m_MutableFloatParameters": {
+  "Key": null,
+  "Value": "CCValidFloatValues"
+ },
+ "m_MutableIntParameters": {
+  "Key": null,
+  "Value": "CCValidOptionValues"
+ },
+ "m_MutableParametersMetadata": {
+  "Key": null,
+  "Value": "CCScreenMutableParameter"
+ },
+ "m_NameToExecutionBase": {
+  "Key": null,
+  "Value": "CachedShortCommandExecutionEntries"
+ },
+ "m_NearHitAnimations": {
+  "Key": null,
+  "Value": "AnimMontageHolder"
+ },
+ "m_NotificationAudioEvents": {
+  "Key": "ENotificationType",
+  "Value": null
+ },
+ "m_NotificationEntriesData": {
+  "Key": "ENotificationType",
+  "Value": "NotificationEntryWidgetData"
+ },
+ "m_NpcAbilityData": {
+  "Key": "ENpcCombatAbilityName",
+  "Value": "NpcAbilityData"
+ },
+ "m_OnTargetCustomizationInfo": {
+  "Key": null,
+  "Value": "VehicleCustomizationInfo"
+ },
+ "m_OppositeFactionMap": {
+  "Key": "EFaction",
+  "Value": "EFaction"
+ },
+ "m_OverridingSfxSwitchStates": {
+  "Key": null,
+  "Value": "EAudioSwitchState_Character"
+ },
+ "m_PendingConfirmationInteractions": {
+  "Key": null,
+  "Value": "Guid"
+ },
+ "m_PerMapSettings": {
+  "Key": "EDuneMapId",
+  "Value": "PerMapCartographySettings"
+ },
+ "m_PerMapSystemSettings": {
+  "Key": null,
+  "Value": "SpiceSystemSettings"
+ },
+ "m_PermissionConfiguration": {
+  "Key": null,
+  "Value": "PermissionTypeConfiguration"
+ },
+ "m_Placeables": {
+  "Key": "EBuildableType",
+  "Value": "BuildingBlueprintPlaceableItemContainer"
+ },
+ "m_PlacementCosts": {
+  "Key": "EItemTemplateID",
+  "Value": null
+ },
+ "m_PlacementHelperBrushes": {
+  "Key": "EBuildableType",
+  "Value": null
+ },
+ "m_PlayerCallbackMap": {
+  "Key": null,
+  "Value": "LevelSequenceTriggerVolumeEventPlayerCallbackData"
+ },
+ "m_PlayersOverLifetimeMetrics": {
+  "Key": null,
+  "Value": "SpiceFieldPlayerMetrics"
+ },
+ "m_PresetsByBodyType": {
+  "Key": null,
+  "Value": "CCScreenPresetList"
+ },
+ "m_PriceStatsMap": {
+  "Key": "EItemTemplateID",
+  "Value": "DEItemPriceStats"
+ },
+ "m_PrimaryMarkers": {
+  "Key": "EMapMarker",
+  "Value": "CompassMarkerShrinkConfig"
+ },
+ "m_ProgressTrackingAssets": {
+  "Key": "EMapMarker",
+  "Value": "FullscreenMapMarkerRowBase"
+ },
+ "m_QualitySettings": {
+  "Key": null,
+  "Value": "CharacterCreationQualitySettings"
+ },
+ "m_ReceivingEntriesMap": {
+  "Key": "GmeUserIdWrapper",
+  "Value": "VoiceChatIndicatorEntryWithHideTimer"
+ },
+ "m_RecipeGuiDataClientCache": {
+  "Key": "EItemCraftingRecipeId",
+  "Value": null
+ },
+ "m_RegisteredEncounterActors": {
+  "Key": "UniqueID",
+  "Value": null
+ },
+ "m_ResourceDefinitionMapping": {
+  "Key": "EItemTemplateID",
+  "Value": "ResourceTypeDefinition"
+ },
+ "m_RotationSettings": {
+  "Key": null,
+  "Value": "AimAssistRotationSettings"
+ },
+ "m_RotationSettingsADS": {
+  "Key": null,
+  "Value": "AimAssistRotationSettings"
+ },
+ "m_SandwormAttackDifficultyGroupSettings": {
+  "Key": null,
+  "Value": "SandwormAttackDifficultyGroupSettings"
+ },
+ "m_SecondaryMarkers": {
+  "Key": "EMapMarker",
+  "Value": "CompassMarkerShrinkConfig"
+ },
+ "m_SenseConfigObjects": {
+  "Key": null,
+  "Value": "NpcSenseConfigStorage"
+ },
+ "m_ServerInteractions": {
+  "Key": "Guid",
+  "Value": null
+ },
+ "m_SkillTreeCategoryGUIDataMap": {
+  "Key": null,
+  "Value": "SkillTreeCategoryGUIData"
+ },
+ "m_SocketComponentToModules": {
+  "Key": null,
+  "Value": "BuildingSocketDataContainer"
+ },
+ "m_SocketModuleAssignments": {
+  "Key": null,
+  "Value": "EVehicleModuleTemplateID"
+ },
+ "m_SolarisAmountToTagMapping": {
+  "Key": "GameplayTag",
+  "Value": null
+ },
+ "m_SpawnedInstances": {
+  "Key": null,
+  "Value": "TerrainBlockInstance"
+ },
+ "m_SpiceFieldBiomes": {
+  "Key": null,
+  "Value": "SpiceFieldBiome"
+ },
+ "m_SpiceFieldTypeSettings": {
+  "Key": "ESpiceFieldType",
+  "Value": "SpiceFieldTypeSettings"
+ },
+ "m_SpiceVisionVisualData": {
+  "Key": null,
+  "Value": "SpiceVisionData"
+ },
+ "m_StabilizationDamageMitigationStats": {
+  "Key": "EDamageMitigationFloatStatID",
+  "Value": null
+ },
+ "m_StatusMap": {
+  "Key": null,
+  "Value": "FloatRange"
+ },
+ "m_StorableVehicleExtents": {
+  "Key": null,
+  "Value": "Vector"
+ },
+ "m_SubLevelGroupsSettings": {
+  "Key": null,
+  "Value": "TerrainBlockTemplateSubLevelGroupSettings"
+ },
+ "m_TabsData": {
+  "Key": null,
+  "Value": "PlaceableTabsDataEntry"
+ },
+ "m_TargetCandidates": {
+  "Key": "EntityId",
+  "Value": "PerceivedActor"
+ },
+ "m_TeamDebugColors": {
+  "Key": null,
+  "Value": "Color"
+ },
+ "m_TeleportToLocations": {
+  "Key": null,
+  "Value": "Vector"
+ },
+ "m_Templates": {
+  "Key": null,
+  "Value": "VehicleTemplateModules"
+ },
+ "m_TerminalMap": {
+  "Key": "UniqueID",
+  "Value": null
+ },
+ "m_ThreatGeneratedPerSpiceHarvestedMap": {
+  "Key": "ESpiceFieldType",
+  "Value": null
+ },
+ "m_TierLootDistribution": {
+  "Key": "GameplayTag",
+  "Value": "LootDistributionTierData"
+ },
+ "m_TimeOfDayRegionBiomeAreas": {
+  "Key": "Guid",
+  "Value": "TimeOfDayRegionBiomeAreas"
+ },
+ "m_ToastLevelSoundMap": {
+  "Key": null,
+  "Value": "EGUIAudioEventsType"
+ },
+ "m_TotemInvoicesMap": {
+  "Key": "UniqueID",
+  "Value": "TaxationDialogContentTotemData"
+ },
+ "m_TutorialIdToIndexMap": {
+  "Key": "ETutorialEnum",
+  "Value": null
+ },
+ "m_VFXToSpawn": {
+  "Key": null,
+  "Value": "SpiceVisionVFXTuningArray"
+ },
+ "m_Variations": {
+  "Key": null,
+  "Value": "VariationDetailsEntry"
+ },
+ "m_VehicleMeshes": {
+  "Key": null,
+  "Value": "VehicleModuleMesh"
+ },
+ "m_VehicleSlots": {
+  "Key": null,
+  "Value": "VehicleModuleSlot"
+ },
+ "m_VignetteStyles": {
+  "Key": null,
+  "Value": "DamageVignetteStyle"
+ },
+ "m_VisiblePresetTexturesByBodyType": {
+  "Key": null,
+  "Value": "CCVisibleScreenPresetTextureArray"
+ },
+ "m_VoiceSets": {
+  "Key": null,
+  "Value": "DunePlayerVoiceSet"
+ },
+ "m_WeaponMuzzleOffsetMap": {
+  "Key": null,
+  "Value": "Vector"
+ },
+ "m_WorldLayoutsPerWorld": {
+  "Key": null,
+  "Value": "WorldLayoutCollection"
+ },
+ "m_bCustomMinBuildableDistanceFromServerBorder": {
+  "Key": "EDuneMapId",
+  "Value": null
+ }
+}
