@@ -26,6 +26,7 @@ from dune_save_editor.research import (
     load_research_catalog,
 )
 from dune_save_editor.save_file import DuneSave, Inventory, InventoryItem, SaveError
+from dune_save_editor.save_locations import detect_save_locations
 from dune_save_editor.specialization import load_specialization_catalog, total_bonuses
 from dune_save_editor.stats import (
     CHARACTER_STATS,
@@ -509,9 +510,9 @@ class SaveEditorApp:
             style="Accent.TButton",
         )
         self.save_button.pack(side=tk.RIGHT)
-        open_button = ttk.Button(header, text="Open game.db…", command=self.open_save)
-        open_button.pack(side=tk.RIGHT, padx=(0, 8))
-        tip(open_button, "Open a save file (Ctrl+O).")
+        self.open_button = ttk.Button(header, text="Open game.db…", command=self.open_save)
+        self.open_button.pack(side=tk.RIGHT, padx=(0, 8))
+        tip(self.open_button, "Open a Steam or Xbox save file (Ctrl+O).")
         self.backups_button = ttk.Button(
             header, text="Backups…", command=self.show_backups, state=tk.DISABLED
         )
@@ -585,8 +586,8 @@ class SaveEditorApp:
         ttk.Label(
             center,
             text=(
-                "Pick the game.db of your solo world. It usually lives in\n"
-                "%LOCALAPPDATA%\\DuneSandbox\\Saved\\Cloud\\PlayerClientStorage\\FLS_retail"
+                "Pick the game.db of your solo world. The editor finds the Steam\n"
+                "and Xbox / Game Pass save folders and lets you choose between them."
             ),
             style="Intro.TLabel",
             justify=tk.CENTER,
@@ -1579,11 +1580,6 @@ class SaveEditorApp:
             f"{revealed} follow-up node(s) revealed. Save to write the change."
         )
 
-    def _suggested_save_dir(self) -> Path:
-        local = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
-        candidate = local / "DuneSandbox" / "Saved" / "Cloud" / "PlayerClientStorage" / "FLS_retail"
-        return candidate if candidate.exists() else Path.home()
-
     def _discard_allowed(self) -> bool:
         return (
             not self.save
@@ -1596,10 +1592,43 @@ class SaveEditorApp:
     def open_save(self) -> None:
         if not self._discard_allowed():
             return
+        locations = detect_save_locations()
+        if len(locations) < 2:
+            self._browse_for_save(*next(iter(locations.items()), ("", (Path.home(), None))))
+            return
+        menu = tk.Menu(
+            self.root,
+            tearoff=False,
+            background=DARK_COLORS["surface_raised"],
+            foreground=DARK_COLORS["text"],
+            activebackground=DARK_COLORS["accent_dark"],
+            activeforeground=DARK_COLORS["text"],
+        )
+        for label, location in locations.items():
+            menu.add_command(
+                label=f"{label} save…",
+                command=lambda label=label, location=location: self._browse_for_save(
+                    label, location
+                ),
+            )
+        menu.add_separator()
+        menu.add_command(
+            label="Other location…", command=lambda: self._browse_for_save("", (Path.home(), None))
+        )
+        button = self.open_button
+        menu.tk_popup(button.winfo_rootx(), button.winfo_rooty() + button.winfo_height())
+
+    def _browse_for_save(self, platform: str, location: tuple[Path, Path | None]) -> None:
+        folder, game_db = location
+        # Xbox saves are GUID-named files without an extension, so "All files" comes first there.
+        save_types = ("Dune save", "*.db")
+        all_files = ("All files", "*.*")
+        xbox = platform.startswith("Xbox")
         filename = filedialog.askopenfilename(
-            title="Select Dune: Awakening game.db",
-            initialdir=self._suggested_save_dir(),
-            filetypes=(("Dune save", "*.db"), ("All files", "*.*")),
+            title=f"Select Dune: Awakening game.db{f' ({platform})' if platform else ''}",
+            initialdir=folder,
+            initialfile=game_db.name if game_db else "",
+            filetypes=(all_files, save_types) if xbox else (save_types, all_files),
         )
         if filename:
             self._open_path(filename)
