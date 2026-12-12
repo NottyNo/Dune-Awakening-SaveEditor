@@ -26,6 +26,11 @@ SQLITE_HEADER = b"SQLite format 3\x00"
 WRAPPER_TAG = 1
 MAX_PACKED_SIZE = 256 * 1024 * 1024
 MAX_DATABASE_SIZE = 1024 * 1024 * 1024
+# EVirtualWallet in the game binary declares Solaris, HouseCredit, MAX, so HouseCredit is 1.
+HOUSE_SCRIP_CURRENCY_ID = 1
+# shortcut: the column is int64; capped at int32 in case the UI uses 32-bit, raise if confirmed.
+MAX_HOUSE_SCRIP = 2_147_483_647
+_WALLET_TABLE = "player_virtual_currency_balances"
 
 
 class SaveError(RuntimeError):
@@ -317,6 +322,20 @@ class DuneSave:
                 )
         self.dirty = True
 
+    def rename_player(self, player_row_id: int, name: str) -> str:
+        """Set the character name; it is stored only in player_state.character_name."""
+        name = name.strip()
+        if not 1 <= len(name) <= 20 or not name.isprintable():
+            raise StatError("Character name must be 1-20 printable characters")
+        with self._db:
+            cursor = self._db.execute(
+                "UPDATE player_state SET character_name = ? WHERE id = ?", (name, player_row_id)
+            )
+        if cursor.rowcount != 1:
+            raise StatError("The selected player does not exist")
+        self.dirty = True
+        return name
+
     def specializations(self, player_row_id: int) -> list[Specialization]:
         actor_ids = self._player_actor_ids(player_row_id)
         controller_id = actor_ids["controller"]
@@ -428,6 +447,41 @@ class DuneSave:
             if isinstance(name, str) and isinstance(amount, int) and not isinstance(amount, bool):
                 amounts[name.casefold()] = amount
         return amounts
+
+    def house_scrip(self, player_row_id: int) -> int | None:
+        """House Scrip balance, 0 when no row exists, None when the save has no wallet table."""
+        if not self._table_has_columns(
+            _WALLET_TABLE, {"player_controller_id", "currency_id", "balance"}
+        ):
+            return None
+        controller_id = self._player_actor_ids(player_row_id)["controller"]
+        row = self._db.execute(
+            f"SELECT balance FROM {_WALLET_TABLE} "
+            "WHERE player_controller_id = ? AND currency_id = ?",
+            (controller_id, HOUSE_SCRIP_CURRENCY_ID),
+        ).fetchone()
+        return int(row[0]) if row else 0
+
+    def set_house_scrip(self, player_row_id: int, amount: int) -> None:
+        if self.house_scrip(player_row_id) is None:
+            raise StatError("This save has no virtual currency table")
+        if isinstance(amount, bool) or not isinstance(amount, int):
+            raise StatError("House Scrip must be a whole number")
+        if not 0 <= amount <= MAX_HOUSE_SCRIP:
+            raise StatError(f"House Scrip must be between 0 and {MAX_HOUSE_SCRIP:,}")
+        controller_id = self._player_actor_ids(player_row_id)["controller"]
+        with self._db:
+            # Same upsert the game itself uses for this table.
+            self._db.execute(
+                f"""
+                INSERT INTO {_WALLET_TABLE} (player_controller_id, currency_id, balance)
+                VALUES (?, ?, ?)
+                ON CONFLICT(player_controller_id, currency_id) DO UPDATE SET
+                balance = excluded.balance
+                """,
+                (controller_id, HOUSE_SCRIP_CURRENCY_ID, amount),
+            )
+        self.dirty = True
 
     def update_faction_reputations(self, player_row_id: int, updates: dict[int, int]) -> None:
         controller_id = self._player_actor_ids(player_row_id)["controller"]

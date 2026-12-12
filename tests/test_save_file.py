@@ -300,6 +300,66 @@ def test_save_creates_backup_and_detects_external_change(tmp_path):
     save.close()
 
 
+def test_rename_player_round_trip_and_validation(tmp_path):
+    source = tmp_path / "game.db"
+    output = tmp_path / "renamed.db"
+    make_save(source)
+    save = DuneSave.open(source)
+
+    assert save.rename_player(1, "  Muad'Dib  ") == "Muad'Dib"
+    for bad in ("", "   ", "x" * 21, "tab\there"):
+        with pytest.raises(StatError, match="Character name"):
+            save.rename_player(1, bad)
+    with pytest.raises(StatError, match="does not exist"):
+        save.rename_player(999, "Nobody")
+    save.save(output)
+    save.close()
+
+    reopened = DuneSave.open(output)
+    assert reopened.players()[0].character_name == "Muad'Dib"
+    assert reopened.rename_player(1, "x" * 20) == "x" * 20  # the maximum length
+    reopened.close()
+
+
+def test_house_scrip_upsert_round_trip_and_validation(tmp_path):
+    source = tmp_path / "game.db"
+    output = tmp_path / "scrip.db"
+    make_save(source)
+    save = DuneSave.open(source)
+    assert save.house_scrip(1) is None  # minimal schema has no wallet table
+    with pytest.raises(StatError, match="no virtual currency table"):
+        save.set_house_scrip(1, 5)
+
+    # Real-save schema; Solaris (currency 0) must stay untouched.
+    save._db.executescript(
+        """
+        CREATE TABLE player_virtual_currency_balances (
+            player_controller_id INTEGER, currency_id INTEGER NOT NULL,
+            balance INTEGER NOT NULL, PRIMARY KEY(player_controller_id, currency_id)
+        ) STRICT, WITHOUT ROWID;
+        """
+    )
+    controller = save._player_actor_ids(1)["controller"]
+    save._db.execute(
+        "INSERT INTO player_virtual_currency_balances VALUES (?, 0, 77)", (controller,)
+    )
+    assert save.house_scrip(1) == 0
+    save.set_house_scrip(1, 1_500)  # insert
+    save.set_house_scrip(1, 2_500)  # update
+    for bad in (-1, 2_147_483_648, 1.5, True):
+        with pytest.raises(StatError, match="House Scrip"):
+            save.set_house_scrip(1, bad)
+    save.save(output)
+    save.close()
+
+    reopened = DuneSave.open(output)
+    assert reopened.house_scrip(1) == 2_500
+    assert reopened._db.execute(
+        "SELECT currency_id, balance FROM player_virtual_currency_balances ORDER BY 1"
+    ).fetchall() == [(0, 77), (1, 2_500)]
+    reopened.close()
+
+
 def test_edit_character_stats_and_round_trip(tmp_path):
     source = tmp_path / "game.db"
     output = tmp_path / "edited.db"

@@ -922,6 +922,17 @@ class SaveEditorApp:
             wraplength=950,
         ).pack(anchor=tk.W, pady=(0, 10))
 
+        name_row = ttk.Frame(parent)
+        name_row.pack(fill=tk.X, pady=(0, 6))
+        ttk.Label(name_row, text="Character name").pack(side=tk.LEFT)
+        self.name_variable = tk.StringVar()
+        name_entry = ttk.Entry(name_row, textvariable=self.name_variable, width=28)
+        name_entry.pack(side=tk.LEFT, padx=8)
+        name_entry.bind("<Return>", lambda _e: self.rename_character())
+        rename_button = ttk.Button(name_row, text="Rename", command=self.rename_character)
+        rename_button.pack(side=tk.LEFT)
+        tip(rename_button, "Changes the name of your character (1-20 characters). Save to keep it.")
+
         content = ttk.Frame(parent)
         content.pack(fill=tk.BOTH, expand=True)
         content.columnconfigure(0, weight=1)
@@ -1223,6 +1234,18 @@ class SaveEditorApp:
         self.faction_rows.pack(fill=tk.X)
         ttk.Label(self.faction_rows, text="Open a save to load factions.").grid(
             row=0, column=0, sticky=tk.W
+        )
+        currency = ttk.Labelframe(parent, text="Currency", padding=12)
+        currency.pack(fill=tk.X, pady=(12, 0))
+        ttk.Label(currency, text="House Scrip").grid(row=0, column=0, sticky=tk.W)
+        self.house_scrip_variable = tk.StringVar()
+        self.house_scrip_entry = ttk.Entry(
+            currency, textvariable=self.house_scrip_variable, width=20, state=tk.DISABLED
+        )
+        self.house_scrip_entry.grid(row=0, column=1, padx=(30, 0))
+        tip(
+            self.house_scrip_entry,
+            "Your House Scrip balance (whole number, 0 or more). Applied with the button below.",
         )
         ttk.Button(
             parent,
@@ -1715,6 +1738,7 @@ class SaveEditorApp:
         if not self.save or self.player_row_id is None:
             return
         self._populate_overview()
+        self.name_variable.set(self.save.players()[0].character_name)
         values = self.save.character_stats(self.player_row_id)
         self.available_stat_keys.clear()
         for definition in CHARACTER_STATS:
@@ -1849,6 +1873,9 @@ class SaveEditorApp:
         if not self.save or self.player_row_id is None:
             ttk.Label(self.faction_rows, text="Open a save to load factions.").grid(row=0, column=0)
             return
+        scrip = self.save.house_scrip(self.player_row_id)
+        self.house_scrip_entry.configure(state=tk.DISABLED if scrip is None else tk.NORMAL)
+        self.house_scrip_variable.set("Not stored in this save" if scrip is None else str(scrip))
         ttk.Label(self.faction_rows, text="Faction").grid(row=0, column=0, sticky=tk.W)
         ttk.Label(self.faction_rows, text="Level").grid(row=0, column=1, sticky=tk.W, padx=(30, 0))
         ttk.Label(self.faction_rows, text="Reputation points").grid(
@@ -1887,6 +1914,18 @@ class SaveEditorApp:
                 self.faction_rows,
                 text=f"Level {faction.max_level} / {faction.max_reputation:,} points",
             ).grid(row=row, column=3, sticky=tk.W, padx=(20, 0), pady=5)
+
+    def rename_character(self) -> None:
+        if not self.save or self.player_row_id is None:
+            messagebox.showinfo("Open a save", "Open a game.db file first.")
+            return
+        try:
+            name = self.save.rename_player(self.player_row_id, self.name_variable.get())
+        except SaveError as exc:
+            messagebox.showerror("Invalid character name", str(exc))
+            return
+        self._populate_stats()
+        self.status_text.set(f"Renamed character to {name} in memory (not saved yet)")
 
     def apply_stats(self) -> None:
         if not self.save or self.player_row_id is None:
@@ -1936,12 +1975,16 @@ class SaveEditorApp:
                 faction_id: int(amount.get())
                 for faction_id, (amount, _level) in self.faction_variables.items()
             }
+            current_scrip = self.save.house_scrip(self.player_row_id)
+            scrip = None if current_scrip is None else int(self.house_scrip_variable.get())
             self.save.update_faction_reputations(self.player_row_id, updates)
+            if scrip is not None and scrip != current_scrip:
+                self.save.set_house_scrip(self.player_row_id, scrip)
         except (SaveError, TypeError, ValueError, tk.TclError) as exc:
-            messagebox.showerror("Invalid faction reputation", str(exc))
+            messagebox.showerror("Invalid faction reputation or House Scrip", str(exc))
             return
         self._populate_factions()
-        self.status_text.set("Applied faction reputation in memory (not saved yet)")
+        self.status_text.set("Applied faction reputation and House Scrip in memory (not saved yet)")
 
     def _populate_inventory(self) -> None:
         for row_id in self.inventory_tree.get_children():
