@@ -180,6 +180,7 @@ class SaveEditorApp:
         self._configure_theme()
         self.app_icon_image: tk.PhotoImage | None = None
         self.toolbar_logo_image: tk.PhotoImage | None = None
+        self.welcome_logo_image: tk.PhotoImage | None = None
         self._load_brand_assets()
 
         self.save: DuneSave | None = None
@@ -277,6 +278,7 @@ class SaveEditorApp:
                 file=str(ASSET_DIRECTORY / "app_logo.png"),
             )
             self.toolbar_logo_image = logo.subsample(8, 8)
+            self.welcome_logo_image = logo.subsample(3, 3)
         except tk.TclError:
             self.toolbar_logo_image = None
 
@@ -312,6 +314,22 @@ class SaveEditorApp:
         style.configure(
             "Warning.TLabel", background=colors["background"], foreground=colors["warning"]
         )
+        style.configure("Header.TFrame", background=colors["surface"])
+        style.configure("Header.TLabel", background=colors["surface"], foreground=colors["text"])
+        style.configure(
+            "HeaderMuted.TLabel", background=colors["surface"], foreground=colors["muted"]
+        )
+        style.configure(
+            "Dirty.TLabel",
+            background=colors["accent_dark"],
+            foreground=colors["accent_active"],
+            padding=(8, 2),
+        )
+        style.configure(
+            "Intro.TLabel",
+            background=colors["background"],
+            foreground=colors["muted"],
+        )
         style.configure(
             "Status.TLabel",
             background=colors["surface"],
@@ -321,15 +339,15 @@ class SaveEditorApp:
         )
         style.configure(
             "TLabelframe",
-            background=colors["surface"],
+            background=colors["background"],
             bordercolor=colors["border"],
-            darkcolor=colors["surface"],
-            lightcolor=colors["surface"],
+            darkcolor=colors["background"],
+            lightcolor=colors["background"],
             relief=tk.SOLID,
         )
         style.configure(
             "TLabelframe.Label",
-            background=colors["surface"],
+            background=colors["background"],
             foreground=colors["accent_active"],
             font=("Segoe UI Semibold", 10),
         )
@@ -364,6 +382,8 @@ class SaveEditorApp:
             ],
             foreground=[("disabled", colors["muted"]), ("pressed", colors["text"])],
         )
+        style.configure("Compact.TButton", padding=(4, 6))
+        style.configure("Compact.Danger.TButton", padding=(4, 6))
         style.configure(
             "Danger.TButton",
             background=colors["danger"],
@@ -421,35 +441,46 @@ class SaveEditorApp:
             background=[("active", colors["border"])],
             foreground=[("active", colors["text"])],
         )
+        # Pages are listed in a sidebar on the left, like most modern desktop tools.
         style.configure(
             "TNotebook",
-            background=colors["background"],
-            bordercolor=colors["border"],
-            tabmargins=(0, 0, 0, 0),
+            background=colors["surface"],
+            bordercolor=colors["surface"],
+            lightcolor=colors["surface"],
+            darkcolor=colors["surface"],
+            tabposition="wn",
+            tabmargins=(0, 8, 0, 0),
         )
         style.configure(
             "TNotebook.Tab",
             background=colors["surface"],
             foreground=colors["muted"],
-            bordercolor=colors["border"],
-            padding=(14, 8),
-            font=("Segoe UI Semibold", 9),
+            bordercolor=colors["surface"],
+            lightcolor=colors["surface"],
+            darkcolor=colors["surface"],
+            padding=(18, 10),
+            width=16,
+            font=("Segoe UI Semibold", 10),
         )
         style.map(
             "TNotebook.Tab",
             background=[
-                ("selected", colors["accent_dark"]),
+                ("selected", colors["surface_raised"]),
                 ("active", colors["surface_raised"]),
             ],
             foreground=[
                 ("selected", colors["accent_active"]),
                 ("active", colors["text"]),
             ],
+            bordercolor=[("selected", colors["surface_raised"])],
+            lightcolor=[("selected", colors["surface_raised"])],
+            expand=[("selected", (0, 0, 0, 0))],
+            padding=[("selected", (18, 10))],
         )
-        style.configure("TCheckbutton", background=colors["surface"], foreground=colors["text"])
+        style.configure("TCheckbutton", background=colors["background"], foreground=colors["text"])
         style.map(
             "TCheckbutton",
-            background=[("active", colors["surface"])],
+            background=[("active", colors["background"])],
             foreground=[("disabled", colors["muted"])],
             indicatorcolor=[
                 ("selected", colors["accent"]),
@@ -468,54 +499,75 @@ class SaveEditorApp:
         style.configure("TPanedwindow", background=colors["background"], sashrelief=tk.FLAT)
 
     def _build_ui(self) -> None:
-        toolbar = ttk.Frame(self.root, padding=(10, 10, 10, 6))
-        toolbar.pack(fill=tk.X)
+        header = ttk.Frame(self.root, padding=(14, 10), style="Header.TFrame")
+        header.pack(fill=tk.X)
         if self.toolbar_logo_image is not None:
-            ttk.Label(toolbar, image=self.toolbar_logo_image).pack(
-                side=tk.LEFT,
-                padx=(0, 10),
+            ttk.Label(header, image=self.toolbar_logo_image, style="Header.TLabel").pack(
+                side=tk.LEFT, padx=(0, 10)
             )
-        ttk.Button(toolbar, text="Open game.db", command=self.open_save).pack(side=tk.LEFT)
+        ttk.Label(
+            header,
+            text="Dune: Awakening Save Editor",
+            style="Header.TLabel",
+            font=("Segoe UI Semibold", 12),
+        ).pack(side=tk.LEFT)
+        self.dirty_label = ttk.Label(
+            header, text="Unsaved changes", style="Dirty.TLabel", font=("Segoe UI Semibold", 9)
+        )
+
+        # Right to left, so the primary action sits at the far right.
         self.save_button = ttk.Button(
-            toolbar,
+            header,
             text="Save Changes",
             command=self.save_changes,
             state=tk.DISABLED,
             style="Accent.TButton",
         )
-        self.save_button.pack(side=tk.LEFT, padx=(8, 0))
-        backups_button = ttk.Button(toolbar, text="Backups...", command=self.show_backups)
-        backups_button.pack(side=tk.LEFT, padx=(8, 0))
-        tip(backups_button, "Every save makes a backup first. Use this to restore an earlier one.")
-        tip(self.save_button, "Writes your edits to the save. A backup is made automatically.")
-        ttk.Label(toolbar, textvariable=self.path_text).pack(side=tk.LEFT, padx=14)
-        ttk.Label(
-            toolbar,
-            text=f"Version {__version__}",
-            style="Muted.TLabel",
-        ).pack(side=tk.RIGHT, padx=(14, 0))
-
-        notice = ttk.Label(
-            self.root,
-            text=(
-                "Close the game before opening or saving. "
-                "All edits stay in memory until Save Changes."
-            ),
-            style="Warning.TLabel",
-            padding=(10, 0, 10, 8),
+        self.save_button.pack(side=tk.RIGHT)
+        open_button = ttk.Button(header, text="Open game.db…", command=self.open_save)
+        open_button.pack(side=tk.RIGHT, padx=(0, 8))
+        self.backups_button = ttk.Button(
+            header, text="Backups…", command=self.show_backups, state=tk.DISABLED
         )
-        notice.pack(fill=tk.X)
+        self.backups_button.pack(side=tk.RIGHT, padx=(0, 8))
+        tip(
+            self.backups_button,
+            "Every save makes a backup first. Use this to restore an earlier one.",
+        )
+        tip(self.save_button, "Writes your edits to the save. A backup is made automatically.")
+        # Packed after the buttons so a long path gives way before they do.
+        self.path_label = ttk.Label(header, textvariable=self.path_text, style="HeaderMuted.TLabel")
+        self.path_label.pack(side=tk.LEFT, padx=(16, 0))
+        tip(self.path_label, "The save file you are editing.")
+        # Every edit reports itself through the status bar, so it also refreshes the save state.
+        self.status_text.trace_add("write", lambda *_: self._refresh_save_state())
+
+        status = ttk.Label(
+            self.root,
+            textvariable=self.status_text,
+            anchor=tk.W,
+            padding=(14, 7),
+            style="Status.TLabel",
+        )
+        status.pack(fill=tk.X, side=tk.BOTTOM)
+        ttk.Label(
+            self.root,
+            text="Close the game before opening or saving. Edits stay in memory until you save.",
+            style="Warning.TLabel",
+            padding=(14, 6),
+        ).pack(fill=tk.X, side=tk.BOTTOM)
+
+        self.welcome = self._build_welcome(self.root)
+        self.welcome.pack(fill=tk.BOTH, expand=True)
 
         self.navigation = ttk.Notebook(self.root)
-        self.navigation.pack(fill=tk.BOTH, expand=True, padx=10)
-
         pages = (
-            ("Inventories", 0, (1000, 520), self._build_inventory_page),
-            ("Character Statistics", 12, None, self._build_stats_page),
-            ("Specializations & Level", 12, None, self._build_specializations_page),
-            ("Faction Reputation", 12, None, self._build_factions_page),
-            ("Quests", 8, (900, 520), self._build_quests_page),
-            ("Research", 8, (900, 520), self._build_unlocks_page),
+            ("Inventory", 12, (1000, 520), self._build_inventory_page),
+            ("Character", 16, None, self._build_stats_page),
+            ("Specializations", 16, None, self._build_specializations_page),
+            ("Factions", 16, None, self._build_factions_page),
+            ("Quests", 12, (900, 520), self._build_quests_page),
+            ("Research", 12, (900, 520), self._build_unlocks_page),
         )
         for title, padding, min_size, build in pages:
             # Each page scrolls like a web page when the window is smaller than its content.
@@ -523,14 +575,46 @@ class SaveEditorApp:
             self.navigation.add(page, text=title)
             build(page.body)
 
-        status = ttk.Label(
-            self.root,
-            textvariable=self.status_text,
-            anchor=tk.W,
-            padding=7,
-            style="Status.TLabel",
-        )
-        status.pack(fill=tk.X, side=tk.BOTTOM)
+    def _build_welcome(self, parent: tk.Misc) -> ttk.Frame:
+        """First screen: until a save is open, the only useful step is opening one."""
+        welcome = ttk.Frame(parent)
+        center = ttk.Frame(welcome)
+        center.place(relx=0.5, rely=0.45, anchor=tk.CENTER)
+        if self.welcome_logo_image is not None:
+            ttk.Label(center, image=self.welcome_logo_image).pack(pady=(0, 12))
+        ttk.Label(
+            center, text="Open a save to start editing", font=("Segoe UI Semibold", 18)
+        ).pack()
+        ttk.Label(
+            center,
+            text=(
+                "Pick the game.db of your solo world. It usually lives in\n"
+                "%LOCALAPPDATA%\\DuneSandbox\\Saved\\Cloud\\PlayerClientStorage\\FLS_retail"
+            ),
+            style="Intro.TLabel",
+            justify=tk.CENTER,
+        ).pack(pady=(8, 18))
+        ttk.Button(
+            center, text="Open game.db…", command=self.open_save, style="Accent.TButton"
+        ).pack(ipadx=18, ipady=2)
+        ttk.Label(
+            center,
+            text=(
+                f"Inventory, character, specializations, factions, quests and research.  "
+                f"{len(self.catalog):,} items in the catalog."
+            ),
+            style="Intro.TLabel",
+        ).pack(pady=(18, 0))
+        return welcome
+
+    def _refresh_save_state(self) -> None:
+        for button in (self.save_button, self.backups_button):
+            button.configure(state=tk.NORMAL if self.save else tk.DISABLED)
+        dirty = bool(self.save and self.save.dirty)
+        if dirty:
+            self.dirty_label.pack(side=tk.LEFT, padx=(12, 0), before=self.path_label)
+        else:
+            self.dirty_label.pack_forget()
 
     def _build_inventory_page(self, parent: ttk.Frame) -> None:
         selector = ttk.Frame(parent, padding=(0, 8, 0, 8))
@@ -608,27 +692,45 @@ class SaveEditorApp:
 
         inv_actions = ttk.Frame(left)
         inv_actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(8, 0))
-        quantity_button = ttk.Button(
-            inv_actions, text="Change Quantity (all selected)", command=self.edit_quantity
-        )
-        quantity_button.pack(fill=tk.X)
-        tip(quantity_button, "Hold Ctrl or Shift to select several stacks, then set one quantity.")
-        fill_button = ttk.Button(
-            inv_actions, text="Fill Selected to Max Stack", command=self.fill_to_max_stack
-        )
-        fill_button.pack(fill=tk.X, pady=(6, 0))
-        tip(fill_button, "Raises every selected stack to its maximum stack size.")
-        mods_button = ttk.Button(
-            inv_actions, text="Mods & Loadouts (weapon/armor)...", command=self.edit_mods
-        )
-        mods_button.pack(fill=tk.X, pady=(6, 0))
-        tip(mods_button, "Attach Grade 1-5 mods to the selected weapon or armor, or use a preset.")
-        ttk.Button(inv_actions, text="Change Durability", command=self.edit_durability).pack(
-            fill=tk.X, pady=(6, 0)
-        )
-        ttk.Button(
-            inv_actions, text="Remove", command=self.remove_item, style="Danger.TButton"
-        ).pack(fill=tk.X, pady=(6, 0))
+        for column, (text, command, hint, style) in enumerate(
+            (
+                (
+                    "Quantity…",
+                    self.edit_quantity,
+                    "Hold Ctrl or Shift to select several stacks, then set one quantity. "
+                    "Double-clicking a row does the same.",
+                    "Compact.TButton",
+                ),
+                (
+                    "Fill to Max",
+                    self.fill_to_max_stack,
+                    "Raises every selected stack to its maximum stack size.",
+                    "Compact.TButton",
+                ),
+                (
+                    "Mods…",
+                    self.edit_mods,
+                    "Attach Grade 1-5 mods to the selected weapon or armor, or use a preset.",
+                    "Compact.TButton",
+                ),
+                (
+                    "Durability…",
+                    self.edit_durability,
+                    "Change the durability of the selected items.",
+                    "Compact.TButton",
+                ),
+                (
+                    "Remove",
+                    self.remove_item,
+                    "Removes the selected stack.",
+                    "Compact.Danger.TButton",
+                ),
+            )
+        ):
+            button = ttk.Button(inv_actions, text=text, command=command, style=style)
+            button.grid(row=0, column=column, sticky=tk.EW, padx=(0 if column == 0 else 6, 0))
+            inv_actions.columnconfigure(column, weight=1)
+            tip(button, hint)
 
         inv_columns = tuple(column for column, _label, _width in INVENTORY_COLUMN_DEFINITIONS)
         inventory_table = ttk.Frame(left)
@@ -716,16 +818,18 @@ class SaveEditorApp:
 
         add_actions = ttk.Frame(right)
         add_actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(8, 0))
-        ttk.Label(add_actions, text="Quantity:").pack(anchor=tk.W)
+        ttk.Label(add_actions, text="Quantity:").pack(side=tk.LEFT)
         ttk.Spinbox(add_actions, from_=1, to=1_000_000, textvariable=self.quantity, width=9).pack(
-            fill=tk.X, pady=(4, 6)
+            side=tk.LEFT, padx=(6, 8)
         )
-        ttk.Button(
+        add_button = ttk.Button(
             add_actions,
-            text="Add Selected Item",
+            text="Add to Inventory",
             command=self.add_item,
             style="Accent.TButton",
-        ).pack(fill=tk.X)
+        )
+        add_button.pack(side=tk.LEFT, fill=tk.X, expand=True)
+        tip(add_button, "Adds the selected catalog item to the inventory on the left.")
 
         cat_columns = tuple(column for column, _label, _width in CATALOG_COLUMN_DEFINITIONS)
         catalog_table = ttk.Frame(right)
@@ -782,9 +886,10 @@ class SaveEditorApp:
         ttk.Label(
             parent,
             text=(
-                "These values come from the player pawn/controller actor data. "
-                "Unavailable fields are disabled for compatibility with other save versions."
+                "Your character's vitals, water, spice and status. Fields this save "
+                "does not have are greyed out."
             ),
+            style="Intro.TLabel",
             wraplength=950,
         ).pack(anchor=tk.W, pady=(0, 10))
 
@@ -833,10 +938,10 @@ class SaveEditorApp:
         ttk.Label(
             parent,
             text=(
-                "The save persists XP and level separately for each specialization. "
-                "The game derives the overall player level; there is no independent player-level "
-                "field in game.db. Keep XP and level consistent with the progression you want."
+                "Each specialization stores its own XP and level; the game works out your "
+                "overall level from them. Use Match XP to Level to keep the two in step."
             ),
+            style="Intro.TLabel",
             wraplength=950,
         ).pack(anchor=tk.W, pady=(0, 14))
         table = ttk.Labelframe(parent, text="Specialization tracks", padding=12)
@@ -937,6 +1042,7 @@ class SaveEditorApp:
                 "Points. Unlocking adds it to your research as already purchased and does not "
                 "spend Intel Points. Items found as unique drops are not part of this tree."
             ),
+            style="Intro.TLabel",
             wraplength=950,
         ).pack(anchor=tk.W, pady=(0, 8))
         filters = ttk.Frame(parent)
@@ -1081,6 +1187,7 @@ class SaveEditorApp:
                 "Faction level is derived from reputation points. Choose a level to set its "
                 "minimum required reputation, or enter an exact point total."
             ),
+            style="Intro.TLabel",
             wraplength=950,
         ).pack(anchor=tk.W, pady=(0, 14))
         self.faction_rows = ttk.Labelframe(parent, text="Faction reputation", padding=12)
@@ -1099,10 +1206,10 @@ class SaveEditorApp:
         ttk.Label(
             parent,
             text=(
-                "Quest names, rewards, and follow-up steps come from the bundled FModel "
-                "JourneyCards export. Completing a quest updates the same journey-node state "
-                "used by the game and reveals verified next steps."
+                "Pick a quest or objective to see its rewards and what comes next. "
+                "Finishing it here marks it done the same way the game does."
             ),
+            style="Intro.TLabel",
             wraplength=1100,
         ).pack(anchor=tk.W, pady=(0, 8))
 
@@ -1185,21 +1292,21 @@ class SaveEditorApp:
             wraplength=430,
         ).pack(anchor=tk.W, pady=(2, 8))
 
-        ttk.Label(detail_frame, text="Description").pack(anchor=tk.W)
-        self.quest_description = ttk.Label(detail_frame, text="", wraplength=430)
-        self.quest_description.pack(anchor=tk.W, fill=tk.X, pady=(2, 10))
-        ttk.Label(detail_frame, text="Direct rewards for selected node").pack(anchor=tk.W)
-        self.quest_rewards_text = self._quest_detail_text(detail_frame, height=7)
-        ttk.Label(detail_frame, text="Next quests / objectives").pack(anchor=tk.W, pady=(8, 0))
-        self.quest_next_text = self._quest_detail_text(detail_frame, height=5)
         self.complete_quest_button = ttk.Button(
             detail_frame,
-            text="Set Selected Node to Finished",
+            text="Mark as Finished",
             command=self._complete_selected_quest,
             style="Accent.TButton",
             state=tk.DISABLED,
         )
-        self.complete_quest_button.pack(anchor=tk.E, pady=(10, 0))
+        self.complete_quest_button.pack(side=tk.BOTTOM, anchor=tk.E, pady=(10, 0))
+        ttk.Label(detail_frame, text="Description").pack(anchor=tk.W)
+        self.quest_description = ttk.Label(detail_frame, text="", wraplength=430)
+        self.quest_description.pack(anchor=tk.W, fill=tk.X, pady=(2, 10))
+        ttk.Label(detail_frame, text="Rewards").pack(anchor=tk.W)
+        self.quest_rewards_text = self._quest_detail_text(detail_frame, height=7)
+        ttk.Label(detail_frame, text="Next quests / objectives").pack(anchor=tk.W, pady=(8, 0))
+        self.quest_next_text = self._quest_detail_text(detail_frame, height=5)
         self._populate_quests()
 
     @staticmethod
@@ -1212,6 +1319,9 @@ class SaveEditorApp:
             foreground=DARK_COLORS["text"],
             insertbackground=DARK_COLORS["text"],
             relief=tk.FLAT,
+            highlightthickness=1,
+            highlightbackground=DARK_COLORS["border"],
+            highlightcolor=DARK_COLORS["accent"],
             padx=7,
             pady=6,
         )
@@ -1485,8 +1595,11 @@ class SaveEditorApp:
         self.save = opened
         self.player_row_id = players[0].row_id
         self._set_inventory_options(inventories)
-        self.path_text.set(str(opened.path))
-        self.save_button.configure(state=tk.NORMAL)
+        path = str(opened.path)
+        self.path_text.set(path if len(path) <= 56 else f"…{path[-55:]}")
+        if self.welcome.winfo_manager():
+            self.welcome.pack_forget()
+            self.navigation.pack(fill=tk.BOTH, expand=True)
         self._populate_stats()
         self._populate_specializations()
         self._populate_factions()
