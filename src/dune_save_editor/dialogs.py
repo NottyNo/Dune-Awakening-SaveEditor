@@ -21,6 +21,23 @@ from dune_save_editor.loadouts import (
 )
 from dune_save_editor.save_file import DuneSave, InventoryItem, SaveError
 
+DARK_COLORS = {
+    "background": "#111419",
+    "surface": "#1A1F26",
+    "surface_raised": "#242B34",
+    "field": "#0D1014",
+    "border": "#343C47",
+    "field_border": "#66717F",  # 3.7:1 on background, so inputs stay findable (WCAG 1.4.11)
+    "text": "#E7E9ED",
+    "muted": "#9CA6B3",
+    "accent": "#C9A34A",
+    "accent_active": "#DDBB68",
+    "accent_dark": "#5A4824",
+    "danger": "#9B3D45",
+    "danger_active": "#B94A54",
+    "warning": "#E4B65E",
+}
+
 
 class Tooltip:
     """Hover help for a widget (shown after a short delay)."""
@@ -32,11 +49,16 @@ class Tooltip:
         widget.bind("<Enter>", self._schedule, add="+")
         widget.bind("<Leave>", self._hide, add="+")
         widget.bind("<ButtonPress>", self._hide, add="+")
+        if widget.winfo_class() in ("TButton", "TMenubutton"):
+            widget.bind("<FocusIn>", self._schedule, add="+")
+            widget.bind("<FocusOut>", self._hide, add="+")
 
     def _schedule(self, _event: tk.Event) -> None:
+        self._hide()
         self.job = self.widget.after(500, self._show)
 
     def _show(self) -> None:
+        self.job = None
         x = self.widget.winfo_rootx() + 12
         y = self.widget.winfo_rooty() + self.widget.winfo_height() + 4
         self.window = tk.Toplevel(self.widget)
@@ -49,8 +71,8 @@ class Tooltip:
             wraplength=340,
             padx=8,
             pady=5,
-            background="#242B34",
-            foreground="#E7E9ED",
+            background=DARK_COLORS["surface_raised"],
+            foreground=DARK_COLORS["text"],
             relief=tk.SOLID,
             borderwidth=1,
         ).pack()
@@ -117,15 +139,25 @@ class ScrollFrame(ttk.Frame):
             bar.grid_remove()
 
     def _bind_wheel(self, _event: tk.Event) -> None:
-        self.bind_all("<MouseWheel>", self._wheel)
-        self.bind_all("<Shift-MouseWheel>", self._shift_wheel)
+        for sequence, handler in self._wheel_bindings():
+            self.bind_all(sequence, handler)
 
     def _unbind_wheel(self, event: tk.Event) -> None:
         # Leave also fires when the pointer moves onto a child; only unbind when truly outside.
         inside = self.winfo_containing(event.x_root, event.y_root)
         if inside is None or not str(inside).startswith(str(self)):
-            self.unbind_all("<MouseWheel>")
-            self.unbind_all("<Shift-MouseWheel>")
+            for sequence, _handler in self._wheel_bindings():
+                self.unbind_all(sequence)
+
+    def _wheel_bindings(self) -> tuple[tuple[str, Callable[[tk.Event], None]], ...]:
+        return (
+            ("<MouseWheel>", self._wheel),
+            ("<Shift-MouseWheel>", self._shift_wheel),
+            ("<Button-4>", self._wheel),
+            ("<Button-5>", self._wheel),
+            ("<Shift-Button-4>", self._shift_wheel),
+            ("<Shift-Button-5>", self._shift_wheel),
+        )
 
     def _scrolls_itself(self, event: tk.Event) -> bool:
         target = self.winfo_containing(event.x_root, event.y_root)
@@ -133,19 +165,17 @@ class ScrollFrame(ttk.Frame):
 
     @staticmethod
     def _steps(event: tk.Event) -> int:
+        if event.num in (4, 5):  # X11 wheel buttons: 4 is up, 5 is down
+            return -1 if event.num == 4 else 1
         return -1 * (event.delta // 120 or (1 if event.delta > 0 else -1))
 
     def _wheel(self, event: tk.Event) -> None:
         if not self._scrolls_itself(event) and self.vertical.winfo_ismapped():
-            self.canvas.yview_scroll(
-                -1 * (event.delta // 120 or (1 if event.delta > 0 else -1)), "units"
-            )
+            self.canvas.yview_scroll(self._steps(event), "units")
 
     def _shift_wheel(self, event: tk.Event) -> None:
         if self.horizontal.winfo_ismapped():
-            self.canvas.xview_scroll(
-                -1 * (event.delta // 120 or (1 if event.delta > 0 else -1)), "units"
-            )
+            self.canvas.xview_scroll(self._steps(event), "units")
 
 
 def tip(widget: tk.Misc, text: str) -> None:
@@ -192,7 +222,7 @@ class ModsDialog:
             wraplength=720,
             padding=8,
         ).pack(fill=tk.X)
-        scroll = ScrollFrame(self.window, "#111419", padding=8)
+        scroll = ScrollFrame(self.window, DARK_COLORS["background"], padding=8)
         scroll.pack(fill=tk.BOTH, expand=True)
         body = scroll.body
         body.columnconfigure((0, 1), weight=1)

@@ -5,14 +5,14 @@ import queue
 import threading
 import tkinter as tk
 import webbrowser
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from dune_save_editor import __version__
 from dune_save_editor.catalog import CatalogItem, default_item_stats, load_catalog
-from dune_save_editor.dialogs import BackupsDialog, ModsDialog, ScrollFrame, tip
+from dune_save_editor.dialogs import DARK_COLORS, BackupsDialog, ModsDialog, ScrollFrame, tip
 from dune_save_editor.loadouts import (
     load_augment_catalog,
     restore_backup,
@@ -33,22 +33,6 @@ from dune_save_editor.stats import (
     faction_minimum_reputation,
 )
 from dune_save_editor.update_check import RELEASES_PAGE_URL, ReleaseInfo, check_for_update
-
-DARK_COLORS = {
-    "background": "#111419",
-    "surface": "#1A1F26",
-    "surface_raised": "#242B34",
-    "field": "#0D1014",
-    "border": "#343C47",
-    "text": "#E7E9ED",
-    "muted": "#9CA6B3",
-    "accent": "#C9A34A",
-    "accent_active": "#DDBB68",
-    "accent_dark": "#5A4824",
-    "danger": "#9B3D45",
-    "danger_active": "#B94A54",
-    "warning": "#E4B65E",
-}
 
 ASSET_DIRECTORY = Path(__file__).with_name("assets")
 ALL_CATEGORIES = "All categories"
@@ -241,6 +225,7 @@ class SaveEditorApp:
             for column, _label, _width in CATALOG_COLUMN_DEFINITIONS
         }
         self.tree_sorts: dict[ttk.Treeview, tuple[str, bool]] = {}
+        self._debounce_jobs: dict[Callable[[], None], str] = {}
         self.catalog_sort_column = "category"
         self.catalog_sort_reverse = False
         self.quantity = tk.IntVar(value=1)
@@ -254,6 +239,8 @@ class SaveEditorApp:
         self._build_ui()
         self._populate_catalog()
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
+        self.root.bind_all("<Control-s>", lambda _event: self.save_changes())
+        self.root.bind_all("<Control-o>", lambda _event: self.open_save())
         self.root.after(300, self._start_update_check)
 
     def _load_brand_assets(self) -> None:
@@ -381,7 +368,9 @@ class SaveEditorApp:
                 ("active", colors["accent_active"]),
             ],
             foreground=[("disabled", colors["muted"]), ("pressed", colors["text"])],
+            bordercolor=[("focus", colors["text"])],
         )
+        style.configure("Accent.TButton", focuscolor=colors["field"])
         style.configure("Compact.TButton", padding=(4, 6))
         style.configure("Compact.Danger.TButton", padding=(4, 6))
         style.configure(
@@ -393,16 +382,18 @@ class SaveEditorApp:
         style.map(
             "Danger.TButton",
             background=[("pressed", colors["danger"]), ("active", colors["danger_active"])],
+            bordercolor=[("focus", colors["text"])],
         )
+        style.configure("Danger.TButton", focuscolor=colors["text"])
         for widget_style in ("TEntry", "TSpinbox", "TCombobox"):
             style.configure(
                 widget_style,
                 fieldbackground=colors["field"],
                 foreground=colors["text"],
                 insertcolor=colors["text"],
-                bordercolor=colors["border"],
-                lightcolor=colors["border"],
-                darkcolor=colors["border"],
+                bordercolor=colors["field_border"],
+                lightcolor=colors["field_border"],
+                darkcolor=colors["field_border"],
                 padding=5,
             )
             style.map(
@@ -420,7 +411,7 @@ class SaveEditorApp:
             fieldbackground=colors["field"],
             foreground=colors["text"],
             bordercolor=colors["border"],
-            rowheight=28,
+            rowheight=round(28 * self.root.tk.call("tk", "scaling") / (96 / 72)),
         )
         style.map(
             "Treeview",
@@ -459,7 +450,7 @@ class SaveEditorApp:
             lightcolor=colors["surface"],
             darkcolor=colors["surface"],
             padding=(18, 10),
-            width=16,
+            width=14,
             font=("Segoe UI Semibold", 10),
         )
         style.map(
@@ -505,12 +496,6 @@ class SaveEditorApp:
             ttk.Label(header, image=self.toolbar_logo_image, style="Header.TLabel").pack(
                 side=tk.LEFT, padx=(0, 10)
             )
-        ttk.Label(
-            header,
-            text="Dune: Awakening Save Editor",
-            style="Header.TLabel",
-            font=("Segoe UI Semibold", 12),
-        ).pack(side=tk.LEFT)
         self.dirty_label = ttk.Label(
             header, text="Unsaved changes", style="Dirty.TLabel", font=("Segoe UI Semibold", 9)
         )
@@ -526,6 +511,7 @@ class SaveEditorApp:
         self.save_button.pack(side=tk.RIGHT)
         open_button = ttk.Button(header, text="Open game.db…", command=self.open_save)
         open_button.pack(side=tk.RIGHT, padx=(0, 8))
+        tip(open_button, "Open a save file (Ctrl+O).")
         self.backups_button = ttk.Button(
             header, text="Backups…", command=self.show_backups, state=tk.DISABLED
         )
@@ -534,8 +520,19 @@ class SaveEditorApp:
             self.backups_button,
             "Every save makes a backup first. Use this to restore an earlier one.",
         )
-        tip(self.save_button, "Writes your edits to the save. A backup is made automatically.")
-        # Packed after the buttons so a long path gives way before they do.
+        tip(
+            self.save_button,
+            "Writes your edits to the save (Ctrl+S). A backup is made automatically.",
+        )
+        # Packed after the buttons so the title and a long path give way before they do.
+        self.title_label = ttk.Label(
+            header,
+            text="Dune: Awakening Save Editor",
+            style="Header.TLabel",
+            font=("Segoe UI Semibold", 12),
+        )
+        self.title_label.pack(side=tk.LEFT)
+        header.bind("<Configure>", self._fit_header)
         self.path_label = ttk.Label(header, textvariable=self.path_text, style="HeaderMuted.TLabel")
         self.path_label.pack(side=tk.LEFT, padx=(16, 0))
         tip(self.path_label, "The save file you are editing.")
@@ -562,12 +559,12 @@ class SaveEditorApp:
 
         self.navigation = ttk.Notebook(self.root)
         pages = (
-            ("Inventory", 12, (1000, 520), self._build_inventory_page),
+            ("Inventory", 12, (720, 420), self._build_inventory_page),
             ("Character", 16, None, self._build_stats_page),
             ("Specializations", 16, None, self._build_specializations_page),
             ("Factions", 16, None, self._build_factions_page),
-            ("Quests", 12, (900, 520), self._build_quests_page),
-            ("Research", 12, (900, 520), self._build_unlocks_page),
+            ("Quests", 12, (700, 420), self._build_quests_page),
+            ("Research", 12, (700, 420), self._build_unlocks_page),
         )
         for title, padding, min_size, build in pages:
             # Each page scrolls like a web page when the window is smaller than its content.
@@ -606,6 +603,37 @@ class SaveEditorApp:
             style="Intro.TLabel",
         ).pack(pady=(18, 0))
         return welcome
+
+    def _debounce(self, action: Callable[[], None]) -> None:
+        """Run a heavy refilter once typing pauses instead of on every key."""
+        pending = self._debounce_jobs.pop(action, None)
+        if pending:
+            self.root.after_cancel(pending)
+        self._debounce_jobs[action] = self.root.after(200, action)
+
+    @staticmethod
+    def _wrap_inventory_actions(event: tk.Event) -> None:
+        # One row of five when there is room, otherwise three over two so labels never clip.
+        per_row = 5 if event.width >= 480 else 3
+        buttons = event.widget.winfo_children()
+        last_row = (len(buttons) - 1) // per_row
+        if buttons[-1].grid_info() and int(buttons[-1].grid_info()["row"]) == last_row:
+            return  # already laid out for this width
+        for index, button in enumerate(buttons):
+            row, column = divmod(index, per_row)
+            button.grid(
+                row=row, column=column, sticky=tk.EW, padx=(0 if column == 0 else 6, 0),
+                pady=(0 if row == 0 else 6, 0),
+            )  # fmt: skip
+        for column in range(5):
+            event.widget.columnconfigure(column, weight=1 if column < per_row else 0)
+
+    def _fit_header(self, event: tk.Event) -> None:
+        # Narrow windows drop the title instead of clipping it or the buttons.
+        if event.width < 760 and self.title_label.winfo_manager():
+            self.title_label.pack_forget()
+        elif event.width >= 760 and not self.title_label.winfo_manager():
+            self.title_label.pack(side=tk.LEFT, before=self.path_label)
 
     def _refresh_save_state(self) -> None:
         for button in (self.save_button, self.backups_button):
@@ -674,7 +702,7 @@ class SaveEditorApp:
             textvariable=self.inventory_category,
             values=self.catalog_categories,
             state="readonly",
-            width=18,
+            width=14,
         )
         inv_category_box.pack(side=tk.LEFT, padx=(6, 10))
         ttk.Label(inv_filter2, text="Grade:").pack(side=tk.LEFT)
@@ -692,45 +720,42 @@ class SaveEditorApp:
 
         inv_actions = ttk.Frame(left)
         inv_actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(8, 0))
-        for column, (text, command, hint, style) in enumerate(
+        for text, command, hint, style in (
             (
-                (
-                    "Quantity…",
-                    self.edit_quantity,
-                    "Hold Ctrl or Shift to select several stacks, then set one quantity. "
-                    "Double-clicking a row does the same.",
-                    "Compact.TButton",
-                ),
-                (
-                    "Fill to Max",
-                    self.fill_to_max_stack,
-                    "Raises every selected stack to its maximum stack size.",
-                    "Compact.TButton",
-                ),
-                (
-                    "Mods…",
-                    self.edit_mods,
-                    "Attach Grade 1-5 mods to the selected weapon or armor, or use a preset.",
-                    "Compact.TButton",
-                ),
-                (
-                    "Durability…",
-                    self.edit_durability,
-                    "Change the durability of the selected items.",
-                    "Compact.TButton",
-                ),
-                (
-                    "Remove",
-                    self.remove_item,
-                    "Removes the selected stack.",
-                    "Compact.Danger.TButton",
-                ),
-            )
+                "Quantity…",
+                self.edit_quantity,
+                "Hold Ctrl or Shift to select several stacks, then set one quantity. "
+                "Double-clicking a row does the same.",
+                "Compact.TButton",
+            ),
+            (
+                "Fill to Max",
+                self.fill_to_max_stack,
+                "Raises every selected stack to its maximum stack size.",
+                "Compact.TButton",
+            ),
+            (
+                "Mods…",
+                self.edit_mods,
+                "Attach Grade 1-5 mods to the selected weapon or armor, or use a preset.",
+                "Compact.TButton",
+            ),
+            (
+                "Durability…",
+                self.edit_durability,
+                "Change the durability of the selected items.",
+                "Compact.TButton",
+            ),
+            (
+                "Remove",
+                self.remove_item,
+                "Removes the selected stack (Delete key).",
+                "Compact.Danger.TButton",
+            ),
         ):
             button = ttk.Button(inv_actions, text=text, command=command, style=style)
-            button.grid(row=0, column=column, sticky=tk.EW, padx=(0 if column == 0 else 6, 0))
-            inv_actions.columnconfigure(column, weight=1)
             tip(button, hint)
+        inv_actions.bind("<Configure>", self._wrap_inventory_actions)
 
         inv_columns = tuple(column for column, _label, _width in INVENTORY_COLUMN_DEFINITIONS)
         inventory_table = ttk.Frame(left)
@@ -759,6 +784,7 @@ class SaveEditorApp:
         inv_vertical_scroll.grid(row=0, column=1, sticky="ns")
         self.inventory_horizontal_scroll.grid(row=1, column=0, sticky="ew")
         self.inventory_tree.bind("<Double-1>", lambda _event: self.edit_quantity())
+        self.inventory_tree.bind("<Delete>", lambda _event: self.remove_item())
         self._apply_inventory_columns()
 
         catalog_filter = ttk.Frame(right)
@@ -768,7 +794,7 @@ class SaveEditorApp:
         ttk.Label(search_row, text="Search:").pack(side=tk.LEFT)
         catalog_entry = ttk.Entry(search_row, textvariable=self.catalog_search)
         catalog_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(6, 0))
-        self.catalog_search.trace_add("write", lambda *_: self._populate_catalog())
+        self.catalog_search.trace_add("write", lambda *_: self._debounce(self._populate_catalog))
 
         category_row = ttk.Frame(catalog_filter)
         category_row.pack(fill=tk.X, pady=(6, 0))
@@ -778,7 +804,7 @@ class SaveEditorApp:
             textvariable=self.catalog_category,
             values=self.catalog_categories,
             state="readonly",
-            width=25,
+            width=18,
         )
         category_box.pack(side=tk.LEFT, padx=(6, 10))
         category_box.bind("<<ComboboxSelected>>", lambda _event: self._populate_catalog())
@@ -794,8 +820,9 @@ class SaveEditorApp:
         grade_box.bind("<<ComboboxSelected>>", lambda _event: self._populate_catalog())
         tip(category_box, "Show only one kind of item, such as Weapons or Armor.")
         tip(grade_box, "Grade is the item tier (1-5). 'Base' is the ungraded version.")
-        self.catalog_columns_button = ttk.Menubutton(category_row, text="Columns")
-        self.catalog_columns_button.pack(side=tk.LEFT)
+        # In the search row, like the inventory's, so the narrow filter row can't squeeze it out.
+        self.catalog_columns_button = ttk.Menubutton(search_row, text="Columns")
+        self.catalog_columns_button.pack(side=tk.RIGHT, padx=(8, 0), before=catalog_entry)
         self.catalog_columns_menu = tk.Menu(
             self.catalog_columns_button,
             tearoff=False,
@@ -812,9 +839,6 @@ class SaveEditorApp:
                 command=self._apply_catalog_columns,
             )
         self.catalog_columns_button.configure(menu=self.catalog_columns_menu)
-        ttk.Label(category_row, textvariable=self.catalog_count_text, style="Muted.TLabel").pack(
-            side=tk.RIGHT
-        )
 
         add_actions = ttk.Frame(right)
         add_actions.pack(side=tk.BOTTOM, fill=tk.X, pady=(8, 0))
@@ -827,6 +851,10 @@ class SaveEditorApp:
             text="Add to Inventory",
             command=self.add_item,
             style="Accent.TButton",
+        )
+        # The match count sits here: the filter row above has no room left at narrow widths.
+        ttk.Label(add_actions, textvariable=self.catalog_count_text, style="Muted.TLabel").pack(
+            side=tk.RIGHT, padx=(8, 0)
         )
         add_button.pack(side=tk.LEFT, fill=tk.X, expand=True)
         tip(add_button, "Adds the selected catalog item to the inventory on the left.")
@@ -1210,7 +1238,7 @@ class SaveEditorApp:
                 "Finishing it here marks it done the same way the game does."
             ),
             style="Intro.TLabel",
-            wraplength=1100,
+            wraplength=700,
         ).pack(anchor=tk.W, pady=(0, 8))
 
         filters = ttk.Frame(parent)
@@ -1218,7 +1246,7 @@ class SaveEditorApp:
         ttk.Label(filters, text="Search:").pack(side=tk.LEFT)
         search = ttk.Entry(filters, textvariable=self.quest_search, width=36)
         search.pack(side=tk.LEFT, padx=(6, 12))
-        search.bind("<KeyRelease>", lambda _event: self._populate_quests())
+        search.bind("<KeyRelease>", lambda _event: self._debounce(self._populate_quests))
         category = ttk.Combobox(
             filters,
             textvariable=self.quest_category,
@@ -1283,13 +1311,13 @@ class SaveEditorApp:
             detail_frame,
             textvariable=self.quest_name_text,
             font=("Segoe UI Semibold", 12),
-            wraplength=430,
+            wraplength=320,
         ).pack(anchor=tk.W)
         ttk.Label(
             detail_frame,
             textvariable=self.quest_path_text,
             style="Muted.TLabel",
-            wraplength=430,
+            wraplength=320,
         ).pack(anchor=tk.W, pady=(2, 8))
 
         self.complete_quest_button = ttk.Button(
@@ -1301,7 +1329,7 @@ class SaveEditorApp:
         )
         self.complete_quest_button.pack(side=tk.BOTTOM, anchor=tk.E, pady=(10, 0))
         ttk.Label(detail_frame, text="Description").pack(anchor=tk.W)
-        self.quest_description = ttk.Label(detail_frame, text="", wraplength=430)
+        self.quest_description = ttk.Label(detail_frame, text="", wraplength=320)
         self.quest_description.pack(anchor=tk.W, fill=tk.X, pady=(2, 10))
         ttk.Label(detail_frame, text="Rewards").pack(anchor=tk.W)
         self.quest_rewards_text = self._quest_detail_text(detail_frame, height=7)
@@ -1314,13 +1342,14 @@ class SaveEditorApp:
         widget = tk.Text(
             parent,
             height=height,
+            width=36,  # the default 80 columns would starve the quest list of width
             wrap=tk.WORD,
             background=DARK_COLORS["field"],
             foreground=DARK_COLORS["text"],
             insertbackground=DARK_COLORS["text"],
             relief=tk.FLAT,
             highlightthickness=1,
-            highlightbackground=DARK_COLORS["border"],
+            highlightbackground=DARK_COLORS["field_border"],
             highlightcolor=DARK_COLORS["accent"],
             padx=7,
             pady=6,
@@ -2320,6 +2349,14 @@ class SaveEditorApp:
 
 
 def main() -> None:
+    if os.name == "nt":
+        # Without this, Windows stretches the window bitmap at 125%+ display scaling (blurry).
+        try:
+            import ctypes
+
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except (AttributeError, OSError):
+            pass
     root = tk.Tk()
     try:
         SaveEditorApp(root)
