@@ -43,7 +43,28 @@ Changes stay in memory until you save. The editor refuses to overwrite a save th
 ```
 python -m pytest
 python -m ruff check .
-python tools/build_item_catalog.py "C:\path\to\DuneSandbox\Content\Dune\Systems\Items"
 ```
 
-The last command rebuilds the bundled item catalog from an FModel export; players never need it.
+Players never need the steps below. To refresh the bundled catalogs after a game patch, export the
+game data with the CUE4Parse tool in `tools/pak_export`. It needs the .NET 9 SDK and the .NET 10
+runtime, a `.usmap` mappings file for the current build, and the oodle and zlib-ng DLLs from FModel's
+`Output\.data` folder. The game uses no AES key. The tool writes FModel-format JSON into
+`game-exports\`, which Git ignores:
+
+```
+dotnet build tools/pak_export
+tools\pak_export\bin\Debug\net9.0\PakExport.exe "<Steam>\steamapps\common\DuneAwakening\DuneSandbox\Content\Paks" game-exports\<mappings>.usmap game-exports "<FModel>\Output\.data" DuneSandbox/Content/Dune/Systems/ DuneSandbox/Content/Dune/Localization/
+```
+
+Then rebuild the catalogs. Build the item catalog first, because the quest and research catalogs
+take item names from it:
+
+```
+$env:PYTHONPATH = "src"
+$sys = "game-exports\DuneSandbox\Content\Dune\Systems"
+python tools/build_item_catalog.py "$sys\Items"
+python tools/build_augment_catalog.py "$sys\Items"
+python tools/build_quest_catalog.py "$sys\MnemonicRecall\Data\JourneyCards"
+python tools/build_research_catalog.py "$sys\TechKnowledge\Data"
+python tools/build_specialization_catalog.py "$sys\Specialization"
+```
