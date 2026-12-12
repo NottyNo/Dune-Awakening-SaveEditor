@@ -129,3 +129,14 @@ def test_visible_inventory_columns_and_durability_summary():
     )
     assert effective_max_durability(record, None) == 50.5
     assert durability_summary(record, None) == "25.25/50.5"
+
+
+def test_scroll_steps_handle_windows_and_x11_wheel_events():
+    from types import SimpleNamespace
+
+    from dune_save_editor.dialogs import ScrollFrame
+
+    assert ScrollFrame._steps(SimpleNamespace(num="??", delta=120)) == -1
+    assert ScrollFrame._steps(SimpleNamespace(num="??", delta=-240)) == 2
+    assert ScrollFrame._steps(SimpleNamespace(num=4, delta=0)) == -1
+    assert ScrollFrame._steps(SimpleNamespace(num=5, delta=0)) == 1
