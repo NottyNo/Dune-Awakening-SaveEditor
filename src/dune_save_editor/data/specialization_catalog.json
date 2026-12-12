@@ -466,6 +466,54 @@
      "effects": [
       "Combatant's Helm Variant"
      ]
+    },
+    {
+     "id": "Combat_CombatKeystone_PrescienceDuration98",
+     "level": 98,
+     "cost": 35,
+     "effects": [
+      "+100% Prescience Duration"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SlowResistance5",
+     "level": 5,
+     "cost": 2,
+     "effects": [
+      "+5% Slow Resistance"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SlowResistance23",
+     "level": 23,
+     "cost": 10,
+     "effects": [
+      "+5% Slow Resistance"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SlowResistance50",
+     "level": 50,
+     "cost": 20,
+     "effects": [
+      "+5% Slow Resistance"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SlowResistance72",
+     "level": 72,
+     "cost": 25,
+     "effects": [
+      "+5% Slow Resistance"
+     ]
+    },
+    {
+     "id": "Combat_CombatKeystone_SlowResistance87",
+     "level": 87,
+     "cost": 35,
+     "effects": [
+      "+5% Slow Resistance"
+     ]
     }
    ]
   },
@@ -919,6 +967,56 @@
      "effects": [
       "Fragment Upgrading"
      ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_NoDurabilityOnAugmenting98",
+     "level": 98,
+     "cost": 35,
+     "effects": [
+      "-100% Augment Durability Loss"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_BetterIceRefiningRate6",
+     "level": 6,
+     "cost": 2,
+     "effects": [
+      "-20% Ice Refining Efficiency",
+      "+20% Bonus Yield Chance (Ice Refining)"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_BetterIceRefiningRate50",
+     "level": 50,
+     "cost": 20,
+     "effects": [
+      "-20% Ice Refining Efficiency",
+      "+20% Bonus Yield Chance (Ice Refining)"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_VehicleAugmentSlots9",
+     "level": 9,
+     "cost": 2,
+     "effects": [
+      "+1 Vehicle PSU Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_VehicleAugmentSlots81",
+     "level": 81,
+     "cost": 30,
+     "effects": [
+      "+1 Vehicle PSU Augmentation Limit"
+     ]
+    },
+    {
+     "id": "Crafting_CraftingKeystone_UtilityAugmentSlots11",
+     "level": 11,
+     "cost": 5,
+     "effects": [
+      "+1 Advanced Utility Tinkering"
+     ]
     }
    ]
   },
@@ -1371,6 +1469,54 @@
      "cost": 30,
      "effects": [
       "Explorer\u2019s Helm Variant"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_VehicleTravelDeterioration47",
+     "level": 47,
+     "cost": 20,
+     "effects": [
+      "-25% Vehicle Travel Deterioration"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ColdSurvivalResistance4",
+     "level": 4,
+     "cost": 2,
+     "effects": [
+      "+5 Cold Protection"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ColdSurvivalResistance21",
+     "level": 21,
+     "cost": 10,
+     "effects": [
+      "+5 Cold Protection"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ColdSurvivalResistance61",
+     "level": 61,
+     "cost": 25,
+     "effects": [
+      "+5 Cold Protection"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ColdSurvivalResistance86",
+     "level": 86,
+     "cost": 35,
+     "effects": [
+      "+5 Cold Protection"
+     ]
+    },
+    {
+     "id": "Exploration_ExplorationKeystone_ColdSurvivalResistance99",
+     "level": 99,
+     "cost": 35,
+     "effects": [
+      "+5 Cold Protection"
      ]
     }
    ]
@@ -1840,6 +1986,54 @@
      "effects": [
       "Gatherer's Helm Variant"
      ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_SandCrawlerEfficiency92",
+     "level": 92,
+     "cost": 35,
+     "effects": [
+      "+100% Sandcrawler Harvest Efficiency"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_IncreasedIceMiningYield6",
+     "level": 6,
+     "cost": 2,
+     "effects": [
+      "+5% Ice Mining Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_IncreasedIceMiningYield19",
+     "level": 19,
+     "cost": 10,
+     "effects": [
+      "+5% Ice Mining Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_IncreasedIceMiningYield51",
+     "level": 51,
+     "cost": 20,
+     "effects": [
+      "+5% Ice Mining Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_IncreasedIceMiningYield69",
+     "level": 69,
+     "cost": 25,
+     "effects": [
+      "+5% Ice Mining Yield"
+     ]
+    },
+    {
+     "id": "Gathering_GatheringKeystone_IncreasedIceMiningYield88",
+     "level": 88,
+     "cost": 35,
+     "effects": [
+      "+5% Ice Mining Yield"
+     ]
     }
    ]
   },
@@ -2292,6 +2486,54 @@
      "cost": 30,
      "effects": [
       "Saboteur\u2019s Helm Variant"
+     ]
+    },
+    {
+     "id": "Sabotage_ExplorationKeystone_SubFiefLimit4",
+     "level": 4,
+     "cost": 2,
+     "effects": [
+      "+1 Sub-fief Limit"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_VendorSellPrice31",
+     "level": 31,
+     "cost": 10,
+     "effects": [
+      "+10% Vendor Sell Price"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_VendorSellPrice56",
+     "level": 56,
+     "cost": 20,
+     "effects": [
+      "+10% Vendor Sell Price"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_VendorSellPrice68",
+     "level": 68,
+     "cost": 25,
+     "effects": [
+      "+10% Vendor Sell Price"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_VendorSellPrice92",
+     "level": 92,
+     "cost": 35,
+     "effects": [
+      "+10% Vendor Sell Price"
+     ]
+    },
+    {
+     "id": "Sabotage_SabotageKeystone_VendorSellPrice97",
+     "level": 97,
+     "cost": 35,
+     "effects": [
+      "+10% Vendor Sell Price"
      ]
     }
    ]

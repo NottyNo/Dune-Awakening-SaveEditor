@@ -8,7 +8,7 @@ def test_bundled_catalog_matches_game_data():
     assert combat.max_level == 100 and combat.xp_for_level(100) == 44182
     assert combat.level_for_xp(44182) == 100 and combat.level_for_xp(99) == 0
     assert combat.level_for_xp(100) == 1
-    assert sum(len(t.perks) for t in tracks.values()) == 205
+    assert sum(len(t.perks) for t in tracks.values()) == 235
 
 
 def test_passive_curve_interpolates_linearly():

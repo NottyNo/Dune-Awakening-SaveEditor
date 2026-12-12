@@ -64,3 +64,8 @@ backups/
 Save Editor Backups/
 exports/
 local-data/
+
+# Game asset exports (CUE4Parse/FModel JSON) and mappings; game data, not source
+game-exports/
+tools/pak_export/bin/
+tools/pak_export/obj/

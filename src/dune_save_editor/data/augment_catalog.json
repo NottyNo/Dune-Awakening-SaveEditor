@@ -7,85 +7,6 @@
    ]
   },
   "T6_Augment_Armor1": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Utility",
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor10": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Utility",
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor11": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Utility",
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor12": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Utility",
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor13": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Utility",
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor14": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Utility",
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor16": {
-   "stats": 4,
-   "tags": [
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor17": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor2": {
-   "stats": 2,
-   "tags": [
-    "Items.Clothes.Utility",
-    "Items.Clothes.Stillsuit",
-    "Items.Clothes.ScoutArmor",
-    "Items.Clothes.HeavyArmor"
-   ]
-  },
-  "T6_Augment_Armor3": {
    "stats": 3,
    "tags": [
     "Items.Clothes.Utility",
@@ -94,8 +15,87 @@
     "Items.Clothes.HeavyArmor"
    ]
   },
+  "T6_Augment_Armor10": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor11": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor12": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor13": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor14": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor16": {
+   "stats": 5,
+   "tags": [
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor17": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor2": {
+   "stats": 3,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
+  "T6_Augment_Armor3": {
+   "stats": 4,
+   "tags": [
+    "Items.Clothes.Utility",
+    "Items.Clothes.Stillsuit",
+    "Items.Clothes.ScoutArmor",
+    "Items.Clothes.HeavyArmor"
+   ]
+  },
   "T6_Augment_Armor4": {
-   "stats": 2,
+   "stats": 3,
    "tags": [
     "Items.Clothes.Utility",
     "Items.Clothes.Stillsuit",
@@ -104,7 +104,7 @@
    ]
   },
   "T6_Augment_Armor5": {
-   "stats": 2,
+   "stats": 3,
    "tags": [
     "Items.Clothes.Utility",
     "Items.Clothes.Stillsuit",
@@ -131,7 +131,7 @@
    ]
   },
   "T6_Augment_Armor9": {
-   "stats": 2,
+   "stats": 3,
    "tags": [
     "Items.Clothes.Utility",
     "Items.Clothes.Stillsuit",
@@ -179,7 +179,7 @@
    ]
   },
   "T6_Augment_Ch5_Armor2": {
-   "stats": 2,
+   "stats": 3,
    "tags": [
     "Items.Clothes.Utility",
     "Items.Clothes.Stillsuit",
@@ -197,7 +197,7 @@
    ]
   },
   "T6_Augment_Ch5_Armor4": {
-   "stats": 2,
+   "stats": 3,
    "tags": [
     "Items.Clothes.Utility",
     "Items.Clothes.Stillsuit",
@@ -229,6 +229,12 @@
     "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
    ]
   },
+  "T6_Augment_Ch5_BR2": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.BattleRifle"
+   ]
+  },
   "T6_Augment_Ch5_ColdProtection1": {
    "stats": 1,
    "tags": [
@@ -256,13 +262,31 @@
     "Items.Holsters.RangedWeapons.Heavy.Pistol"
    ]
   },
+  "T6_Augment_Ch5_Heavypistol2": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Pistol"
+   ]
+  },
   "T6_Augment_Ch5_LMG1": {
    "stats": 4,
    "tags": [
     "Items.Holsters.RangedWeapons.Heavy.LMG"
    ]
   },
+  "T6_Augment_Ch5_LMG2": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.LMG"
+   ]
+  },
   "T6_Augment_Ch5_Lasgun1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Lasgun"
+   ]
+  },
+  "T6_Augment_Ch5_Lasgun2": {
    "stats": 4,
    "tags": [
     "Items.Holsters.RangedWeapons.Heavy.Lasgun"
@@ -274,6 +298,18 @@
     "Items.Holsters.RangedWeapons.Light.Pistol"
    ]
   },
+  "T6_Augment_Ch5_Maulapistol2": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
+  "T6_Augment_Ch5_Maulapistol3": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Pistol"
+   ]
+  },
   "T6_Augment_Ch5_Melee1": {
    "stats": 2,
    "tags": [
@@ -281,7 +317,7 @@
    ]
   },
   "T6_Augment_Ch5_Melee2": {
-   "stats": 1,
+   "stats": 3,
    "tags": [
     "Items.Holsters.MeleeWeapons"
    ]
@@ -293,19 +329,31 @@
    ]
   },
   "T6_Augment_Ch5_Melee4": {
-   "stats": 2,
+   "stats": 3,
    "tags": [
     "Items.Holsters.MeleeWeapons"
    ]
   },
   "T6_Augment_Ch5_Melee5": {
-   "stats": 3,
+   "stats": 2,
    "tags": [
     "Items.Holsters.MeleeWeapons"
    ]
   },
   "T6_Augment_Ch5_Melee6": {
    "stats": 2,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_Melee7": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.MeleeWeapons"
+   ]
+  },
+  "T6_Augment_Ch5_Melee8": {
+   "stats": 3,
    "tags": [
     "Items.Holsters.MeleeWeapons"
    ]
@@ -322,10 +370,22 @@
     "Items.Holsters.RangedWeapons.Light.SMG"
    ]
   },
+  "T6_Augment_Ch5_SMG2": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.SMG"
+   ]
+  },
   "T6_Augment_Ch5_Scattergun1": {
    "stats": 4,
    "tags": [
     "Items.Holsters.RangedWeapons.Heavy.Shotgun",
+    "Items.Holsters.RangedWeapons.Light.Shotgun"
+   ]
+  },
+  "T6_Augment_Ch5_Scattergun2": {
+   "stats": 2,
+   "tags": [
     "Items.Holsters.RangedWeapons.Light.Shotgun"
    ]
   },
@@ -335,7 +395,19 @@
     "Items.Holsters.RangedWeapons.Heavy.Shotgun"
    ]
   },
+  "T6_Augment_Ch5_Shotgun2": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Heavy.Shotgun"
+   ]
+  },
   "T6_Augment_Ch5_Spitdart1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
+   ]
+  },
+  "T6_Augment_Ch5_Spitdart2": {
    "stats": 3,
    "tags": [
     "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
@@ -583,6 +655,30 @@
     "Items.Holsters.MeleeWeapons"
    ]
   },
+  "T6_Augment_Powerpack1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.UtilityTools.Power"
+   ]
+  },
+  "T6_Augment_Powerpack2": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.UtilityTools.Power"
+   ]
+  },
+  "T6_Augment_Powerpack3": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.UtilityTools.Power"
+   ]
+  },
+  "T6_Augment_Powerpack4": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.UtilityTools.Power"
+   ]
+  },
   "T6_Augment_Range1": {
    "stats": 1,
    "tags": [
@@ -667,6 +763,30 @@
     "Items.Holsters.RangedWeapons.Light.Shotgun"
    ]
   },
+  "T6_Augment_Shield1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.UtilityTools.Shield"
+   ]
+  },
+  "T6_Augment_Shield2": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.UtilityTools.Shield"
+   ]
+  },
+  "T6_Augment_Shield3": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.UtilityTools.Shield"
+   ]
+  },
+  "T6_Augment_Shield4": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.UtilityTools.Shield"
+   ]
+  },
   "T6_Augment_Shielddamage1": {
    "stats": 1,
    "tags": [
@@ -745,6 +865,239 @@
     "Items.Holsters.RangedWeapons.Light.Rifle.SpitDart"
    ]
   },
+  "T6_Augment_Vehicle_AirHandling1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_Armor1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_ColdProtection1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_CrawlerHarvest1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_Crawler_Wormthreat1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_DurabilityRecovery1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_DurabilityRecovery2": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_GroundHandling1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_HeatReduction1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_IceYield1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_IceYield2": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_InventorySlots1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_InventoryVolume1": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_MaxDurability1": {
+   "stats": 5,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_MaxHeat1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_MaxHeat2": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_MiningYield1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_MiningYield2": {
+   "stats": 3,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_OverheatCooldown1": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_OverheatCooldown2": {
+   "stats": 4,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_SandWormDetection1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_ScanningRange1": {
+   "stats": 2,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_TransportOrniSpeed1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU"
+   ]
+  },
+  "T6_Augment_Vehicle_WaterStorage1": {
+   "stats": 1,
+   "tags": [
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
+   ]
+  },
   "T6_Augment_smg1": {
    "stats": 5,
    "tags": [
@@ -802,7 +1155,13 @@
   "testaugment": {
    "stats": 1,
    "tags": [
-    "Items.Holsters.RangedWeapons"
+    "Items.Holsters.Deployables.VehicleBase.BuggyChoam.PSU",
+    "Items.Holsters.Deployables.VehicleBase.LightOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.MediumOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Sandbike.PSU",
+    "Items.Holsters.Deployables.VehicleBase.SandcrawlerCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.TransportOrniCHOAM.PSU",
+    "Items.Holsters.Deployables.VehicleBase.Treadwheel.PSU"
    ]
   }
  },
