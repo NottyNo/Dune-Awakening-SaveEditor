@@ -19,8 +19,9 @@ Edit your Dune: Awakening PC solo save. **Alpha 4 (`1.0.0a4`)** - experimental, 
 2. Start the editor:
    - **Windows:** double-click `Start Dune Save Editor.bat` (it installs Python for you if needed), or run `python run_editor.py`.
    - **Linux:** run `sh start-dune-save-editor.sh`, or run `python3 run_editor.py`. You need Python 3.11+ with Tk (`python3-tk` on Debian/Ubuntu).
-3. Click the top-left button and choose your `game.db`:
-   `C:\Users\<User>\AppData\Local\DuneSandbox\Saved\Cloud\PlayerClientStorage\FLS_retail\`
+3. Click **Open game.db…**. If both the Steam and the Xbox / Game Pass version are installed, pick which save to open; the file dialog starts in the right folder with the save selected.
+   - **Steam:** `C:\Users\<User>\AppData\Local\DuneSandbox\Saved\Cloud\PlayerClientStorage\FLS_retail\<id>\game.db`
+   - **Xbox / Game Pass:** `C:\Users\<User>\AppData\Local\Packages\FuncomOsloAS.ProjectSeabass_pkaskhy6cdq4g\SystemAppData\wgs\<user>\<folder>\`. The Xbox app renames every file to a GUID with no extension; the editor reads the container index to find which one is `game.db`.
    On Linux (Steam/Proton) it is in the same relative folder inside the game's `compatdata` prefix, under `drive_c/users/steamuser/AppData/Local/`.
 4. Make your changes (click **Apply** on a tab if it has that button).
 5. Click **Save**. A backup is created automatically in a `Save Editor Backups` folder next to your save.
